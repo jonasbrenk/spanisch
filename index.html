@@ -1,0 +1,3789 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spanisch Peru">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Spanisch Cheat Sheet Peru</title>
+<meta name="claude:search" content="Sprachführer und Vokabeltrainer für Spanisch auf Reisen in Peru und Südamerika. Nachschlagen nach Themen wie Sätze, Zahlen, Uhrzeit, Verben und Essen bestellen, oder Lernen mit Karteikarten im Anki-Stil mit Wiederholungsabständen, Tippmodus und Import von Anki-Decks. Optik wie eine iPhone-App, Texte auf Deutsch.">
+<style>
+/* Layout: iOS-Stil, gruppierte Listen, feste Suche + Kategorie-Chips oben */
+:root {
+  --bg: #f2f2f7;
+  --cell: #ffffff;
+  --text: #1c1c1e;
+  --text-2: #6c6c70;
+  --sep: rgba(60, 60, 67, 0.18);
+  --accent: #c8102e;
+  --accent-soft: rgba(200, 16, 46, 0.10);
+  --warn: #b25e00;
+  --warn-soft: rgba(255, 149, 0, 0.16);
+  --good: #1a7f3c;
+  --good-soft: rgba(52, 199, 89, 0.14);
+  --thumb: #ffffff;
+  --field: rgba(118, 118, 128, 0.12);
+  --bar: #f2f2f7;
+  --sw-off: rgba(120, 120, 128, 0.32);
+  --sw-on: #34c759;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --cell: #1c1c1e;
+    --text: #f2f2f7;
+    --text-2: #98989f;
+    --sep: rgba(84, 84, 88, 0.55);
+    --accent: #ff5468;
+    --accent-soft: rgba(255, 84, 104, 0.16);
+    --warn: #ffb340;
+    --warn-soft: rgba(255, 159, 10, 0.20);
+    --good: #30d158;
+    --good-soft: rgba(48, 209, 88, 0.18);
+    --thumb: #636366;
+    --field: rgba(118, 118, 128, 0.24);
+    --bar: #000000;
+    --sw-off: rgba(120, 120, 128, 0.36);
+    --sw-on: #30d158;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --cell: #1c1c1e;
+  --text: #f2f2f7;
+  --text-2: #98989f;
+  --sep: rgba(84, 84, 88, 0.55);
+  --accent: #ff5468;
+  --accent-soft: rgba(255, 84, 104, 0.16);
+  --warn: #ffb340;
+  --warn-soft: rgba(255, 159, 10, 0.20);
+  --good: #30d158;
+  --good-soft: rgba(48, 209, 88, 0.18);
+  --thumb: #636366;
+  --field: rgba(118, 118, 128, 0.24);
+  --bar: #000000;
+  --sw-off: rgba(120, 120, 128, 0.36);
+  --sw-on: #30d158;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+#app { height: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--bg); padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-left)) 8px max(16px, env(safe-area-inset-left));
+}
+h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-wrap: balance;
+}
+.backrow { padding: 0 max(16px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+.backbtn { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px 0 4px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 17px; cursor: pointer; }
+.backbtn svg { width: 11px; height: 18px; }
+.backbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.allbtn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; margin-top: 8px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--cell); color: inherit; font: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer; }
+.allbtn + section { margin-top: 12px; }
+.allbtn:active { opacity: 0.6; }
+.allbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.allbtn .nl { flex: 1; }
+.allbtn .nc { font-size: 15px; font-weight: 400; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.allbtn svg { flex: none; width: 8px; height: 14px; color: var(--text-2); opacity: 0.6; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 12px; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 124px; padding: 14px; border: 0; border-radius: 16px; background: var(--cell); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tile:active, .navrow:active { opacity: 0.6; }
+.tile:focus-visible, .navrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ticon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: var(--accent-soft); font-size: 22px; }
+.ttitle { font-size: 17px; font-weight: 600; line-height: 1.2; }
+.tdesc { margin-top: 3px; font-size: 13px; line-height: 1.3; color: var(--text-2); }
+.navrow { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 17px; text-align: left; cursor: pointer; }
+.navrow .nl { flex: 1; min-width: 0; }
+.navrow .nc { color: var(--text-2); font-size: 15px; font-variant-numeric: tabular-nums; }
+.navrow svg { flex: none; width: 8px; height: 14px; color: var(--text-2); opacity: 0.6; }
+.statusbg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top);
+  z-index: 20;
+  background: var(--bar);
+}
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: 10;
+  padding: 8px 0;
+  background: var(--bar);
+  border-bottom: 0.5px solid var(--sep);
+}
+.lookupbar { margin-top: 8px; }
+.search {
+  position: relative;
+  margin: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+}
+.search svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translateY(-50%);
+  color: var(--text-2);
+  pointer-events: none;
+}
+.search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 34px 0 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px; /* verhindert Zoom beim Fokus auf iOS */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input::placeholder { color: var(--text-2); }
+.search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.clear.on { display: flex; }
+.clear svg { position: static; transform: none; width: 17px; height: 17px; }
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main {
+  padding: 8px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+}
+section { margin-top: 24px; }
+h2 {
+  margin: 0 0 7px 16px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--cell);
+  border-radius: 12px;
+}
+li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 16px;
+}
+li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  border-top: 0.5px solid var(--sep);
+}
+.es {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.de {
+  margin-top: 1px;
+  font-size: 16px;
+  color: var(--text);
+  opacity: 0.82;
+}
+.note {
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+li.verb { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 16px 14px; }
+.conj {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+}
+.cell { display: flex; flex-direction: column; min-width: 0; }
+.pr { font-size: 12px; color: var(--text-2); }
+.spain .fm { color: var(--text-2); }
+.fm { font-size: 18px; font-weight: 600; color: var(--accent); }
+.ex { padding-top: 8px; border-top: 0.5px solid var(--sep); }
+.es2 { font-size: 16px; font-weight: 500; }
+.tags {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-top: 3px;
+}
+.hint {
+  margin: 7px 16px 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.tag.lvl.mild { background: var(--field); color: var(--text-2); }
+.tag.lvl.derb { background: var(--warn-soft); color: var(--warn); }
+.tag.lvl.sehr-derb { background: var(--accent); color: #fff; }
+.tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.empty {
+  display: none;
+  margin: 56px 16px 0;
+  text-align: center;
+  color: var(--text-2);
+  font-size: 17px;
+}
+.empty.on { display: block; }
+
+[hidden] { display: none !important; }
+.seg { display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--field); }
+.seg button { flex: 1; min-height: 32px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--thumb); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nav .seg { margin: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+.nav .seg button { min-height: 34px; font-size: 15px; }
+body.quizzing header, body.quizzing .nav, body.quizzing .statusbg { display: none; }
+body.settingsview #app { padding-bottom: 0; }
+#list section > h2 {
+  margin: 0;
+  padding: 14px 16px 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+#list section > h2 .hc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#list section > h2 .hn { font-size: 14px; font-weight: 400; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.sublabel { margin: 0 0 7px 16px; }
+#list section > ul { margin-top: 6px; }
+
+.learn { padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+.learn section { margin-top: 18px; }
+.gtitle { margin: 40px 4px 0; padding-top: 14px; border-top: 2px solid var(--accent); font-size: 26px; font-weight: 700; letter-spacing: 0.2px; }
+#list section.divided { margin-top: 28px; border-top: 2px solid var(--accent); }
+#list section.divided > h2 { padding-top: 14px; }
+.gtitle:first-child { margin-top: 20px; }
+.gtitle + section { margin-top: 12px; }
+.ghead { display: flex; align-items: center; justify-content: space-between; margin: 18px 16px 7px 16px; font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-2); }
+.ghead .link { text-transform: none; letter-spacing: 0; }
+.hrow { display: flex; align-items: baseline; justify-content: space-between; margin: 0 16px 7px 16px; }
+.hrow h2 { margin: 0; }
+.link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 15px; cursor: pointer; }
+.learn li.topic { align-items: center; min-height: 52px; }
+.trow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.trow:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.trow .tl { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tsub { font-size: 13px; color: var(--text-2); }
+.subsec { margin-top: 12px; }
+.subsec .ghead { margin-top: 0; }
+.trow .tc { color: var(--text-2); font-size: 15px; font-variant-numeric: tabular-nums; }
+.sw { position: relative; flex: none; width: 51px; height: 31px; border-radius: 16px; background: var(--sw-off); transition: background 0.2s ease; }
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28); transition: transform 0.2s ease; }
+[aria-checked="true"] > .sw { background: var(--sw-on); }
+[aria-checked="true"] > .sw::after { transform: translateX(20px); }
+.chk { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1.5px solid var(--sep); border-radius: 50%; color: #fff; }
+.chk svg { width: 13px; height: 13px; opacity: 0; }
+.trow[aria-checked="true"] .chk { background: var(--accent); border-color: var(--accent); }
+.trow[aria-checked="true"] .chk svg { opacity: 1; }
+.ghead.gh2 { margin: 26px 16px 8px; font-size: 20px; font-weight: 700; letter-spacing: 0.2px; text-transform: none; color: var(--text); }
+li.grp { display: block; padding: 0; }
+.ghd { display: flex; align-items: center; gap: 8px; min-height: 62px; padding: 0 16px 0 4px; }
+.gbtn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; min-height: 62px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.gbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
+.gchev { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; color: var(--text-2); transition: transform 0.2s ease; }
+.gchev svg { width: 8px; height: 14px; }
+li.grp.open .gchev { transform: rotate(90deg); }
+.gbtn .tl { display: flex; flex-direction: column; font-size: 17px; font-weight: 600; }
+.gbtn .tsub { font-weight: 400; }
+.gbody { border-top: 0.5px solid var(--sep); }
+ul.gsub { border-radius: 0; background: none; }
+.gsub li { padding-left: 38px; }
+.gsub li + li::before { left: 38px; }
+.gextra .sublabel { margin-left: 0; }
+.gextra { padding: 14px 16px 16px 38px; border-top: 0.5px solid var(--sep); }
+.hsw { display: flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+
+.hsw:focus-visible, .trow:focus-visible .sw { outline: 2px solid var(--accent); outline-offset: 2px; }
+.startbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  margin: 28px calc(-1 * max(16px, env(safe-area-inset-right))) 0 calc(-1 * max(16px, env(safe-area-inset-left)));
+  padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--bar);
+  border-top: 0.5px solid var(--sep);
+}
+.startbar .cta { margin-top: 0; }
+.cta { display: block; width: 100%; min-height: 52px; margin-top: 28px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+.cta.sec { margin-top: 10px; background: var(--field); color: var(--text); }
+.cta:disabled { opacity: 0.4; cursor: default; }
+
+.qtop { display: flex; align-items: center; justify-content: space-between; padding-top: calc(10px + env(safe-area-inset-top)); }
+.qquit { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 17px; cursor: pointer; }
+.qcount { font-size: 15px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.prog { height: 4px; border-radius: 2px; background: var(--field); overflow: hidden; }
+.fill { height: 100%; border-radius: 2px; background: var(--accent); transition: width 0.25s ease; }
+.qcard { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; padding: 22px 20px 20px; border-radius: 16px; background: var(--cell); }
+.qlabel { font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-2); }
+.qbig { font-size: 30px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; }
+.qbig.long { font-size: 23px; }
+.qsub { font-size: 17px; color: var(--text-2); }
+.qtask { font-size: 15px; color: var(--text-2); }
+.qgap { font-size: 22px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.qperson { align-self: flex-start; padding: 4px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 17px; font-weight: 600; }
+.qinput { width: 100%; height: 50px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--field); color: var(--text); font: inherit; font-size: 20px; -webkit-appearance: none; appearance: none; }
+.qinput:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.qinput:read-only { opacity: 0.7; }
+.accents { display: flex; flex-wrap: wrap; gap: 6px; }
+.accents button { min-width: 36px; min-height: 38px; border: 0; border-radius: 8px; background: var(--field); color: var(--text); font: inherit; font-size: 18px; cursor: pointer; }
+.qrow { display: flex; gap: 10px; margin-top: 4px; }
+.qbtn { flex: 1; min-height: 50px; border: 0; border-radius: 12px; background: var(--field); color: var(--text); font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+.qbtn.pri { background: var(--accent); color: #fff; }
+.qbtn:focus-visible, .cta:focus-visible, .qquit:focus-visible, .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qans { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 0.5px solid var(--sep); }
+.qans .qbig { font-size: 26px; }
+.qconj { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding: 12px 14px 14px; border-radius: 12px; background: var(--field); }
+.qconj .conj { gap: 6px 12px; }
+.qres { padding: 10px 14px; border-radius: 10px; font-size: 16px; line-height: 1.35; }
+.qres.good { background: var(--good-soft); color: var(--good); }
+.qres.bad { background: var(--accent-soft); color: var(--accent); }
+.score { margin-top: 28px; text-align: center; }
+.score .qbig { font-size: 44px; }
+:root { --blue: #0a6fd8; --blue-soft: rgba(10, 132, 255, 0.14); --good-lite: rgba(26, 127, 60, 0.45); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --blue: #64b5ff; --blue-soft: rgba(100, 181, 255, 0.18); --good-lite: rgba(48, 209, 88, 0.5); } }
+:root[data-theme="dark"] { --blue: #64b5ff; --blue-soft: rgba(100, 181, 255, 0.18); --good-lite: rgba(48, 209, 88, 0.5); }
+.hsw .sw { display: block; }
+.hsw { flex: none; }
+.cn { color: var(--blue); } .cl { color: var(--accent); } .cd { color: var(--good); } .z { opacity: 0.35; }
+.hero { margin-top: 16px; padding: 20px 16px 18px; border-radius: 18px; background: var(--cell); text-align: center; }
+.hlabel { font-size: 13px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-2); }
+.hnum { margin: 4px 0 10px; font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.hchips { display: flex; gap: 8px; justify-content: center; }
+.hchip { flex: 1; max-width: 110px; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; border-radius: 12px; background: var(--field); }
+.hchip b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.hchip span { font-size: 12px; color: var(--text-2); }
+.hchip.cn b { color: var(--blue); } .hchip.cl b { color: var(--accent); } .hchip.cd b { color: var(--good); }
+.hsub { margin-top: 12px; font-size: 14px; color: var(--text-2); }
+.warnbox, .tipbox { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; text-align: left; }
+.warnbox { background: var(--warn-soft); color: var(--warn); }
+.tipbox { background: var(--blue-soft); color: var(--blue); cursor: pointer; }
+.srow { align-items: center; }
+.srow.col { flex-direction: column; align-items: stretch; gap: 8px; }
+.srow .tl { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.srow .rl { font-size: 17px; }
+.srow .tsub { white-space: pre-line; }
+.srow .trow { min-height: 40px; }
+.foot { margin: 8px 16px 0; font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.foot.in { margin: 10px 0 0; }
+.deckrow { padding: 0 6px 0 0; align-items: center; min-height: 64px; gap: 6px; }
+.deckrow.off .dico, .deckrow.off .dname { opacity: 0.45; }
+.deckmain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 0 8px 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.deckmain:active { opacity: 0.6; }
+.deckmain:focus-visible, .navb:focus-visible, .dgear:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
+.dico { flex: none; width: 30px; text-align: center; font-size: 24px; }
+.dname { font-weight: 600; }
+.dcnt { display: flex; gap: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.dgear { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; min-height: 44px; border: 0; background: none; color: var(--text-2); cursor: pointer; }
+.dgear svg, .dchev svg { width: 8px; height: 14px; opacity: 0.7; }
+.srow.nav { padding: 0; }
+.navb { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 16px; border: 0; background: none; color: inherit; font: inherit; font-size: 17px; text-align: left; cursor: pointer; }
+.navb:active { opacity: 0.6; }
+.navb .tl { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.navb.act { color: var(--accent); min-height: 50px; }
+.navb.act.danger { color: var(--accent); }
+.lhead { padding-top: calc(10px + env(safe-area-inset-top)); margin-left: -8px; }
+body:not(.quizzing) .lhead { padding-top: 6px; }
+.ltitle { margin: 6px 0 0; padding: 0 4px; font-size: 28px; font-weight: 700; letter-spacing: 0.2px; text-transform: none; color: var(--text); }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.stepper button { width: 34px; height: 34px; border: 0; border-radius: 17px; background: var(--field); color: var(--text); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.stepper button:disabled { opacity: 0.3; }
+.stepper .sv { min-width: 44px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sel { max-width: 62%; min-height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: var(--field); color: var(--text); font: inherit; font-size: 15px; }
+.qta { width: 100%; min-height: 120px; padding: 12px; border: 0; border-radius: 12px; background: var(--field); color: var(--text); font: inherit; font-size: 15px; resize: vertical; }
+.filebtn { display: block; width: 100%; padding: 14px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 600; text-align: center; cursor: pointer; }
+.filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.prev .pl { white-space: pre-line; overflow-wrap: anywhere; }
+.statcard { margin-top: 14px; padding: 16px; border-radius: 14px; background: var(--cell); }
+.stt { font-size: 17px; font-weight: 600; margin-bottom: 2px; }
+.stiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.stiles.five { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stile { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; background: var(--cell); }
+.stile b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.stile span { font-size: 13px; color: var(--text-2); }
+.stiles.five .stile { padding: 10px 6px; align-items: center; }
+.stiles.five .stile b { font-size: 20px; }
+.stiles.five .stile span { font-size: 11px; }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 90px; margin-top: 12px; }
+.bc { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.bc i { display: block; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--accent); }
+.hist .bc i { background: var(--blue); }
+.blabels { display: flex; gap: 3px; margin-top: 4px; font-size: 10px; color: var(--text-2); }
+.blabels span { flex: 1; text-align: center; overflow: hidden; }
+.stack { display: flex; height: 14px; margin: 12px 0; border-radius: 7px; overflow: hidden; background: var(--field); }
+.stack i { display: block; height: 100%; }
+.legend { display: flex; flex-direction: column; gap: 6px; }
+.lg { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.lg .dot { width: 10px; height: 10px; border-radius: 50%; }
+.lg .lgn { flex: 1; } .lg .lgv { font-variant-numeric: tabular-nums; color: var(--text-2); }
+.qtop { gap: 8px; }
+.qcounts { display: flex; gap: 16px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.qcounts .cur { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.qmenu { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 28px; line-height: 1; cursor: pointer; }
+.qlabelrow { display: flex; align-items: center; justify-content: space-between; min-height: 24px; }
+.spk { min-width: 36px; min-height: 32px; border: 0; border-radius: 8px; background: var(--field); font-size: 16px; cursor: pointer; }
+.pl { white-space: pre-line; }
+.qcard.pop { animation: pop 0.18s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .qcard.pop { animation: none; } }
+.rates { display: flex; gap: 8px; }
+.rb { flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 2px; border: 0; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.rb small { font-size: 12px; font-weight: 500; opacity: 0.85; font-variant-numeric: tabular-nums; }
+.rb:active { filter: brightness(0.92); }
+.rb.r1 { background: var(--accent-soft); color: var(--accent); }
+.rb.r2 { background: var(--warn-soft); color: var(--warn); }
+.rb.r3 { background: var(--good-soft); color: var(--good); }
+.rb.r4 { background: var(--blue-soft); color: var(--blue); }
+.rb.sug { box-shadow: inset 0 0 0 2px currentColor; }
+.rb:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.donebox { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 56px; text-align: center; }
+.donebox .cta { max-width: 360px; }
+.bigemoji { font-size: 56px; line-height: 1; }
+.dtitle { font-size: 26px; font-weight: 700; }
+.dsub { font-size: 16px; color: var(--text-2); }
+.dsub.small { font-size: 14px; }
+.countdown { font-size: 52px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sheetov { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, 0.4); animation: fadein 0.15s ease-out; }
+.sheet { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; background: var(--bg); animation: slideup 0.2s ease-out; }
+.sheet input[type=file] { width: 100%; margin: 4px 0 10px; font: inherit; color: var(--text); }
+.sheett { padding: 6px 6px 4px; font-size: 17px; font-weight: 700; text-align: center; }
+.sheetn { padding: 0 6px 10px; font-size: 14px; line-height: 1.4; color: var(--text-2); white-space: pre-line; text-align: left; }
+.sheetb { display: block; width: 100%; min-height: 52px; margin-top: 8px; border: 0; border-radius: 12px; background: var(--cell); color: var(--text); font: inherit; font-size: 17px; cursor: pointer; }
+.sheetb.danger { color: var(--accent); }
+.sheetb.cancel { font-weight: 600; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideup { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 120; max-width: 88%; padding: 10px 16px; border-radius: 20px; background: rgba(40, 40, 44, 0.94); color: #fff; font-size: 15px; text-align: center; transform: translateX(-50%); }
+.lmode { margin-top: 14px; }
+.lmode .seg button { min-height: 34px; }
+#viewLearn:not([hidden]) { min-height: 100%; display: flex; flex-direction: column; }
+#viewLearn > .learn { flex: 1; display: flex; flex-direction: column; }
+.learn > .startbar { margin-top: auto; flex: none; }
+.learn > .startbar { position: sticky; }
+.learn > :nth-last-child(2):not(.startbar) { margin-bottom: 28px; }
+.blabels span.today { font-weight: 700; color: var(--text); }
+</style>
+</head>
+<body>
+<div class="statusbg"></div>
+<div id="app">
+<header>
+  <h1>Spanisch in Peru</h1>
+</header>
+
+<nav class="nav" id="nav">
+  <div id="modeSeg" class="seg" role="group" aria-label="Modus">
+    <button type="button" data-mode="lookup" aria-pressed="true">Nachschlagen</button>
+    <button type="button" data-mode="learn" aria-pressed="false">Lernen</button>
+  </div>
+  <div id="lookupBar" class="lookupbar">
+    <div class="search">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+      <input id="q" type="search" placeholder="Suchen" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Suchen">
+      <button id="clear" class="clear" type="button" aria-label="Suche leeren">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7 7l6 6M13 7l-6 6" stroke="var(--cell)" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="backRow" class="backrow" hidden>
+      <button id="back" class="backbtn" type="button">
+        <svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>
+        <span id="backLabel">Themen</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="viewLookup">
+  <main id="list"></main>
+  <p id="empty" class="empty">Nichts gefunden</p>
+</div>
+<div id="viewLearn" hidden></div>
+</div>
+
+<script>
+/* Inhalt: [Spanisch, Deutsch, Region, Notiz]. Kategorien und Einträge hier ergänzen. */
+var DATA = [
+  { id: "alltag", title: "Alltag", items: [
+    ["genial", "super, toll", null, "Peru auch: chévere"],
+    ["Está bien.", "Okay, in Ordnung.", null, "Peru oft: ya pues"],
+    ["ahora mismo", "sofort, jetzt gleich", null, "Peru: al toque"],
+    ["amigo / amiga", "Freund, Freundin", null, "Peru unter Kumpels: pata"],
+    ["el trabajo", "die Arbeit", null, "Peru umgangssprachlich: chamba"]
+  ]},
+  { id: "saetze", title: "Alltagssätze", items: [
+    ["Buenos días", "Guten Morgen", null, "bis zum Mittag"],
+    ["Buenas tardes", "Guten Tag (nachmittags)", null, "ab Mittag, bis es dunkel wird"],
+    ["Buenas noches", "Guten Abend, gute Nacht", null, "ab Einbruch der Dunkelheit, auch zum Verabschieden"],
+    ["Por favor.", "Bitte."],
+    ["Gracias.", "Danke."],
+    ["De nada.", "Gern geschehen."],
+    ["Con permiso.", "Entschuldigung (beim Vorbeigehen)", null, "Allgemein: Disculpe"],
+    ["No entiendo.", "Ich verstehe nicht."],
+    ["Más despacio, por favor.", "Langsamer, bitte."],
+    ["¿Puede repetir, por favor?", "Können Sie das wiederholen?"],
+    ["No hablo mucho español.", "Ich spreche nicht viel Spanisch."],
+    ["¿Habla inglés?", "Sprechen Sie Englisch?"],
+    ["¿Cómo se dice … en español?", "Wie sagt man … auf Spanisch?"],
+    ["¿Dónde está el baño?", "Wo ist die Toilette?", null, "Peru offiziell: servicios higiénicos"],
+    ["Necesito ayuda.", "Ich brauche Hilfe."],
+    ["¿Me puede ayudar?", "Können Sie mir helfen?"]
+  ]},
+  { id: "bausteine", title: "Satzbausteine", hint: "Feste Bausteine, die du nur noch mit Verb oder Nomen füllst. Damit kommst du am weitesten.", items: [
+    ["tengo ganas de + Infinitiv", "Ich habe Lust, … zu …", null, "Tengo ganas de comer ceviche."],
+    ["me da igual", "Das ist mir egal", null, "Cerveza o agua, me da igual."],
+    ["acabo de + Infinitiv", "Ich habe gerade …", null, "Acabo de llegar."],
+    ["se me olvidó + Nomen", "Ich habe … vergessen", null, "Se me olvidó el pasaporte."],
+    ["lo que pasa es que…", "Die Sache ist die, dass …", null, "Lo que pasa es que no entiendo."],
+    ["me da vergüenza", "Es ist mir peinlich", null, "Me da vergüenza hablar en español."],
+    ["voy a + Infinitiv", "Ich werde …, ich habe vor, …", null, "Voy a pedir una cerveza."],
+    ["tengo que + Infinitiv", "Ich muss …", null, "Tengo que irme."],
+    ["hay que + Infinitiv", "Man muss …", null, "Hay que reservar antes."],
+    ["quisiera + Infinitiv / Nomen", "Ich hätte gern …", null, "Quisiera una habitación."],
+    ["me gustaría + Infinitiv", "Ich würde gern …", null, "Me gustaría probar el ceviche."],
+    ["me encanta / me encantan", "Ich liebe …, ich mag … sehr", null, "Me encanta el ceviche."],
+    ["¿Tiene…?", "Haben Sie …?", null, "¿Tiene una mesa libre?"],
+    ["estoy buscando…", "Ich suche …", null, "Estoy buscando un hostal."],
+    ["me duele / me duelen + Körperteil", "… tut mir weh", null, "Me duele la cabeza. Me duelen los pies."],
+    ["me falta / me faltan", "Mir fehlt / fehlen …", null, "Me faltan diez soles."],
+    ["llevo + Zeit + en + Ort", "Ich bin seit … in …", null, "Llevo una semana en Perú."],
+    ["no pasa nada", "Kein Problem, schon gut.", null, "Perdón. – No pasa nada."],
+    ["no hay problema", "Kein Problem.", null, "¿Puede esperar? – Claro, no hay problema."],
+    ["tengo hambre", "Ich habe Hunger."],
+    ["tengo sed", "Ich habe Durst."],
+    ["tengo sueño", "Ich bin müde."],
+    ["tengo frío", "Mir ist kalt."],
+    ["tengo calor", "Mir ist warm.", null, "Nicht: estoy caliente (= erregt)"]
+  ]},
+  { id: "fuellwoerter", title: "Füllwörter & Gesprächsstarter", hint: "Kleine Wörter, mit denen Spanischsprecher Sätze beginnen und Zeit gewinnen. Wer sie nutzt, klingt sofort natürlicher.", items: [
+    ["pues…", "na ja…, also…", null, "Pues, no sé."],
+    ["bueno…", "also…, na gut…", null, "Zögern oder Themenwechsel. Bueno, vamos."],
+    ["o sea…", "ich meine…, das heißt…", null, "Präzisiert das Gesagte. No he hablado con ellos, o sea, no sé."],
+    ["es decir…", "das heißt…", null, "Estoy enfermo, es decir, no voy a trabajar."],
+    ["es que…", "es ist nämlich so…", null, "Erklärung oder höfliche Ausrede. Es que no tengo tiempo."],
+    ["a ver…", "mal sehen…, also…", null, "A ver, déjame pensar."],
+    ["vamos a ver…", "schauen wir mal…", null, "Vamos a ver qué pasa."],
+    ["mira… / oye…", "schau mal… / hör mal…", null, "Holt die Aufmerksamkeit. Mira, necesito ayuda."],
+    ["entonces…", "also…, dann…", null, "Entonces, ¿vamos?"],
+    ["así que…", "also…, deshalb…", null, "Es tarde, así que me voy."],
+    ["digamos…", "sagen wir mal…", null, "Son, digamos, tres horas."],
+    ["por cierto…", "übrigens…", null, "Por cierto, ¿tienes hora?"],
+    ["la verdad es que…", "ehrlich gesagt…", null, "La verdad es que no mucho."],
+    ["la cosa es que…", "die Sache ist die, dass…", null, "La cosa es que no tengo efectivo."],
+    ["en cuanto a…", "was … betrifft", null, "En cuanto a la comida, todo bien."],
+    ["ya que…", "da …, wo wir schon …", null, "Ya que estamos aquí, comamos algo."],
+    ["digo…", "ich meine… (Selbstkorrektur)", null, "A las nueve, digo, a las diez."],
+    ["este…", "äh…", null, "Zögerlaut, in Lateinamerika häufig."],
+    ["¿verdad? / ¿no? / ¿cierto?", "nicht wahr? / stimmt's?", null, "Am Satzende. Es tarde, ¿no?"],
+    ["¿sabes?", "weißt du?", null, "Am Satzende. Es un poco caro, ¿sabes?"],
+    ["más o menos", "ungefähr, so lala", null, "¿Cómo estás? – Más o menos."]
+  ]},
+  { id: "verbinder", title: "Verbinder & Meinung", hint: "Satzteile, die Gedanken verbinden oder eine Meinung einleiten.", items: [
+    ["por eso", "deshalb", null, "Tengo sueño, por eso me voy."],
+    ["además", "außerdem", null, "Es barato y además es rico."],
+    ["aunque", "obwohl, auch wenn", null, "Aunque es caro, vale la pena."],
+    ["sin embargo", "trotzdem, jedoch", null, "Es caro; sin embargo, es bueno."],
+    ["por ejemplo", "zum Beispiel"],
+    ["por lo menos", "zumindest, wenigstens", null, "Por lo menos es barato."],
+    ["de hecho", "tatsächlich, in der Tat"],
+    ["en realidad", "eigentlich, in Wirklichkeit"],
+    ["al final", "am Ende, schließlich", null, "Al final no fui."],
+    ["primero… luego… después…", "erst… dann… danach…", null, "Primero el ceviche, después el postre."],
+    ["creo que…", "ich glaube, dass…", null, "Creo que es por aquí."],
+    ["me parece que…", "mir scheint, dass…", null, "Me parece que está cerrado."],
+    ["en mi opinión…", "meiner Meinung nach…"],
+    ["no sé si…", "ich weiß nicht, ob…", null, "No sé si hay bus hoy."],
+    ["voy a ver si…", "ich schaue mal, ob…", null, "Voy a ver si hay taxi."],
+    ["depende", "es kommt darauf an", null, "¿Es caro? – Depende."],
+    ["tal vez / quizás", "vielleicht", null, "Tal vez mañana."],
+    ["a lo mejor", "vielleicht, womöglich", null, "A lo mejor llueve."],
+    ["claro que sí", "aber klar, natürlich", null, "¿Puedo pasar? – Claro que sí."],
+    ["por supuesto", "selbstverständlich"],
+    ["ojalá que sí", "hoffentlich"],
+    ["lo que quiero decir es que…", "was ich sagen will, ist, dass…"],
+    ["me tengo que ir", "ich muss jetzt los", null, "Lo siento, pero me tengo que ir."]
+  ]},
+  { id: "peruanisch", title: "Typisch peruanisch", hint: "Umgangssprache in Peru. Verstehen ist wichtiger als selbst benutzen.", items: [
+    ["ya", "okay, einverstanden", null, "Je nach Ton auch: Schluss jetzt! oder weiter. ¿Vamos? – Ya."],
+    ["ya pues", "na klar, also gut", null, "Ya pues, vamos."],
+    ["… pe", "halt, eben (Partikel am Satzende)", null, "Kurz für pues. Sí, pe. No, pe. Claro, pe."],
+    ["al toque", "sofort, gleich", null, "Te mando el correo al toque."],
+    ["ahorita", "gleich, jetzt", null, "Kann in Minuten heißen oder später. Ahorita voy."],
+    ["oe", "he, hey", null, "Um jemanden anzusprechen. ¡Oe, espera!"],
+    ["habla", "hallo (locker)", null, "Unter Freunden statt hola."],
+    ["¡Asu mare!", "Wahnsinn! Krass!", null, "Ausruf der Überraschung."],
+    ["¡Qué palta!", "Wie peinlich!", null, "palta ist sonst die Avocado."],
+    ["estar misio", "pleite sein", null, "Estoy misio este mes."],
+    ["hacer una chancha", "zusammenlegen (Gruppenkasse)", null, "Hacemos una chancha para el viaje."],
+    ["bacán", "cool, klasse", null, "Peru, Chile. Wie chévere."]
+  ]},
+  { id: "begruessung", title: "Begrüßung & Smalltalk", items: [
+    ["¿Cómo estás?", "Wie geht's?", null, "unter Gleichaltrigen, du"],
+    ["¿Cómo está usted?", "Wie geht es Ihnen?", null, "höflich, Sie"],
+    ["Bien, gracias. ¿Y tú?", "Gut, danke. Und dir?"],
+    ["¿Qué tal?", "Wie läuft's?"],
+    ["Mucho gusto.", "Freut mich.", null, "Auch: Encantado (Mann), Encantada (Frau)"],
+    ["¿Cómo te llamas?", "Wie heißt du?"],
+    ["Me llamo …", "Ich heiße …"],
+    ["¿De dónde eres?", "Woher kommst du?"],
+    ["Soy de Alemania.", "Ich komme aus Deutschland."],
+    ["¿Cuántos años tienes?", "Wie alt bist du?"],
+    ["Tengo … años.", "Ich bin … Jahre alt."],
+    ["¿A qué te dedicas?", "Was machst du beruflich?"],
+    ["Estoy de viaje.", "Ich bin auf Reisen."],
+    ["¿Cuánto tiempo te quedas?", "Wie lange bleibst du?"],
+    ["¿Te gusta…?", "Magst du …?"],
+    ["Igualmente.", "Gleichfalls."],
+    ["Perdón.", "Entschuldigung.", null, "kleines Versehen, Platz machen, um Aufmerksamkeit bitten"],
+    ["Lo siento.", "Es tut mir leid.", null, "echtes Bedauern"],
+    ["Salud.", "Prost.", null, "Auch beim Niesen: Gesundheit"],
+    ["Buen provecho.", "Guten Appetit."],
+    ["Hasta luego.", "Bis später."],
+    ["Hasta mañana.", "Bis morgen."],
+    ["Chau.", "Tschüss."],
+    ["¡Que te vaya bien!", "Alles Gute! Mach's gut!"]
+  ]},
+  { id: "wuensche", title: "Wünsche & Bitten", hint: "tú ist locker, usted ist höflich. Bei Fremden und im Laden ist usted sicherer.", items: [
+    ["Quiero + Nomen / Infinitiv", "Ich will …, ich möchte …", null, "Quiero agua. Quiero ir al centro."],
+    ["Necesito + Nomen / Infinitiv", "Ich brauche …, ich muss …", null, "Necesito un taxi. No necesito bolsa."],
+    ["Prefiero…", "Ich bevorzuge …, ich nehme lieber …", null, "Prefiero sin picante."],
+    ["¿Puedo pasar?", "Darf ich reinkommen?"],
+    ["¿Puedo probar?", "Darf ich probieren?"],
+    ["¿Puedo pagar con tarjeta?", "Kann ich mit Karte zahlen?"],
+    ["¿Puedo sacar una foto?", "Darf ich ein Foto machen?"],
+    ["¿Se puede…?", "Kann man …? Ist es erlaubt …?", null, "¿Se puede fumar aquí?"],
+    ["No se puede.", "Das geht nicht. Das ist nicht erlaubt."],
+    ["¿Puedes + Infinitiv?", "Kannst du …?", null, "¿Puedes ayudarme?"],
+    ["¿Puede + Infinitiv?", "Können Sie …?", null, "¿Puede esperar un momento?"],
+  ]},
+  { id: "verstehen", title: "Verstehen & Nachfragen", items: [
+    ["¿Cómo?", "Wie bitte?", null, "Auch: ¿Perdón?"],
+    ["¿Qué quieres decir?", "Was meinst du?"],
+    ["¿Qué quiere decir?", "Was meinen Sie?"],
+    ["¿A qué te refieres?", "Was meinst du damit?"],
+    ["¿Cómo así?", "Wie meinst du das? Wie das?", null, "Lateinamerika"],
+    ["¿Quieres decir que…?", "Meinst du, dass …?"],
+    ["¿Qué significa…?", "Was bedeutet …?"],
+    ["¿Cómo se escribe?", "Wie schreibt man das?"],
+    ["¿Me entiendes?", "Verstehst du mich?"],
+    ["No entendí.", "Ich habe es nicht verstanden."],
+    ["Entiendo.", "Ich verstehe."],
+    ["Ya entiendo.", "Jetzt verstehe ich."],
+    ["¿Está bien así?", "Ist es so richtig?"],
+    ["Más o menos.", "So ungefähr."],
+    ["No estoy seguro / segura.", "Ich bin nicht sicher."],
+    ["Tienes razón.", "Du hast recht."],
+    ["Estoy de acuerdo.", "Ich bin einverstanden."],
+    ["No estoy de acuerdo.", "Ich bin nicht einverstanden."]
+  ]},
+  { id: "verben", title: "Gegenwart (Konjugation)", type: "verbs", hint: "Gegenwart. vosotros gilt nur in Spanien, in Lateinamerika sagt man ustedes. In Argentinien und Uruguay gilt oft vos statt tú (vos sos, vos tenés).", items: [
+    ["ser", "sein (Wesen, Herkunft, Beruf)", ["soy", "eres", "es", "somos", "sois", "son"], "Soy de Alemania.", "Ich komme aus Deutschland.", "ser sagt, was oder wer etwas ist"],
+    ["estar", "sein (Ort, Zustand)", ["estoy", "estás", "está", "estamos", "estáis", "están"], "El baño está al fondo.", "Die Toilette ist hinten.", "estar sagt, wo oder wie etwas gerade ist"],
+    ["tener", "haben", ["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"], "Tengo hambre.", "Ich habe Hunger.", "Auch: tengo sed (Durst), tengo frío (mir ist kalt)"],
+    ["ir", "gehen, fahren", ["voy", "vas", "va", "vamos", "vais", "van"], "Voy al mercado.", "Ich gehe zum Markt.", "ir a + Infinitiv = Zukunft: Voy a comer."],
+    ["poder", "können, dürfen", ["puedo", "puedes", "puede", "podemos", "podéis", "pueden"], "¿Puedo pagar con tarjeta?", "Kann ich mit Karte zahlen?", "Höflich fragen: ¿Puede ayudarme?"],
+    ["querer", "wollen, mögen", ["quiero", "quieres", "quiere", "queremos", "queréis", "quieren"], "Quiero una cerveza.", "Ich möchte ein Bier.", "Höflicher: Quisiera una cerveza."],
+    ["comer", "essen", ["como", "comes", "come", "comemos", "coméis", "comen"], "Como pollo con arroz.", "Ich esse Hähnchen mit Reis."],
+    ["beber", "trinken", ["bebo", "bebes", "bebe", "bebemos", "bebéis", "beben"], "No bebo alcohol.", "Ich trinke keinen Alkohol.", "Südamerika oft: tomar (¿Qué quiere tomar?)"],
+    ["pagar", "bezahlen", ["pago", "pagas", "paga", "pagamos", "pagáis", "pagan"], "Pago en efectivo.", "Ich zahle bar.", "con tarjeta = mit Karte"],
+    ["comprar", "kaufen", ["compro", "compras", "compra", "compramos", "compráis", "compran"], "Compro frutas.", "Ich kaufe Obst."],
+    ["dar", "geben", ["doy", "das", "da", "damos", "dais", "dan"], "¿Me da dos, por favor?", "Geben Sie mir zwei, bitte?", "Standard beim Bestellen und Einkaufen"],
+    ["hablar", "sprechen", ["hablo", "hablas", "habla", "hablamos", "habláis", "hablan"], "No hablo mucho español.", "Ich spreche nicht viel Spanisch."],
+    ["saber", "wissen, können", ["sé", "sabes", "sabe", "sabemos", "sabéis", "saben"], "No sé.", "Ich weiß nicht.", "Auch: Sé nadar (Ich kann schwimmen)"],
+    ["necesitar", "brauchen", ["necesito", "necesitas", "necesita", "necesitamos", "necesitáis", "necesitan"], "Necesito ayuda.", "Ich brauche Hilfe."],
+    ["hacer", "machen, tun", ["hago", "haces", "hace", "hacemos", "hacéis", "hacen"], "Hace calor.", "Es ist heiß.", "Wetter: hace frío, hace sol"],
+    ["gustar", "gefallen, mögen", ["me gusta", "te gusta", "le gusta", "nos gusta", "os gusta", "les gusta"], "Me gusta el ceviche.", "Ich mag Ceviche.", "Mehrzahl mit -n: Me gustan los mercados."]
+  ]},
+  { id: "erzaehlen", title: "Vergangenheit (Sätze)", hint: "Lateinamerika erzählt meist mit der einfachen Form (comí). Spanien nutzt oft he + Partizip (he comido).", items: [
+    ["Ayer fui al mercado.", "Gestern bin ich zum Markt gegangen."],
+    ["Hice una reserva.", "Ich habe reserviert."],
+    ["Comí ceviche.", "Ich habe Ceviche gegessen."],
+    ["Ya pagué.", "Ich habe schon bezahlt."],
+    ["Llegué ayer.", "Ich bin gestern angekommen."],
+    ["Estuve en Cusco.", "Ich war in Cusco."],
+    ["Visité Machu Picchu.", "Ich habe Machu Picchu besucht."],
+    ["No pude dormir.", "Ich konnte nicht schlafen."],
+    ["¿Qué hiciste ayer?", "Was hast du gestern gemacht?"],
+    ["¿Dónde estuviste?", "Wo warst du?"],
+    ["¿Ya comiste?", "Hast du schon gegessen?"],
+    ["¿Cómo fue?", "Wie war es?"],
+    ["Fue genial.", "Es war toll."],
+    ["he + Partizip", "Perfekt: ich habe … gemacht", null, "He comido ceviche. Partizip: hablado, comido, vivido. Unregelmäßig: hecho, dicho, visto."]
+  ]},
+  { id: "verben_v", title: "Vergangenheit (Konjugation)", type: "verbs", tense: "Vergangenheit", hint: "Einfache Vergangenheit für abgeschlossene Handlungen (gestern, letzte Woche).", items: [
+    ["hablar", "sprechen", ["hablé", "hablaste", "habló", "hablamos", "hablasteis", "hablaron"], "Ayer hablé con él.", "Gestern habe ich mit ihm gesprochen."],
+    ["comer", "essen", ["comí", "comiste", "comió", "comimos", "comisteis", "comieron"], "Comí ceviche.", "Ich habe Ceviche gegessen."],
+    ["beber", "trinken", ["bebí", "bebiste", "bebió", "bebimos", "bebisteis", "bebieron"], "Bebí mucha agua.", "Ich habe viel Wasser getrunken."],
+    ["vivir", "leben, wohnen", ["viví", "viviste", "vivió", "vivimos", "vivisteis", "vivieron"], "Viví en Alemania.", "Ich habe in Deutschland gelebt."],
+    ["pagar", "bezahlen", ["pagué", "pagaste", "pagó", "pagamos", "pagasteis", "pagaron"], "Ya pagué.", "Ich habe schon bezahlt."],
+    ["comprar", "kaufen", ["compré", "compraste", "compró", "compramos", "comprasteis", "compraron"], "Compré una botella de agua.", "Ich habe eine Flasche Wasser gekauft."],
+    ["visitar", "besuchen", ["visité", "visitaste", "visitó", "visitamos", "visitasteis", "visitaron"], "Visité el museo.", "Ich habe das Museum besucht."],
+    ["llegar", "ankommen", ["llegué", "llegaste", "llegó", "llegamos", "llegasteis", "llegaron"], "Llegué ayer.", "Ich bin gestern angekommen."],
+    ["ir / ser", "gehen / sein", ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"], "Fui al mercado. Fue genial.", "Ich ging zum Markt. Es war toll.", "ir und ser haben dieselben Formen"],
+    ["estar", "sein (Ort, Zustand)", ["estuve", "estuviste", "estuvo", "estuvimos", "estuvisteis", "estuvieron"], "Estuve en Cusco.", "Ich war in Cusco."],
+    ["tener", "haben", ["tuve", "tuviste", "tuvo", "tuvimos", "tuvisteis", "tuvieron"], "Tuve que esperar.", "Ich musste warten."],
+    ["hacer", "machen, tun", ["hice", "hiciste", "hizo", "hicimos", "hicisteis", "hicieron"], "Hice una reserva.", "Ich habe reserviert."],
+    ["poder", "können", ["pude", "pudiste", "pudo", "pudimos", "pudisteis", "pudieron"], "No pude dormir.", "Ich konnte nicht schlafen."],
+    ["querer", "wollen", ["quise", "quisiste", "quiso", "quisimos", "quisisteis", "quisieron"], "Quise llamar.", "Ich wollte anrufen."],
+    ["ver", "sehen", ["vi", "viste", "vio", "vimos", "visteis", "vieron"], "Vi el mercado.", "Ich habe den Markt gesehen."],
+    ["dar", "geben", ["di", "diste", "dio", "dimos", "disteis", "dieron"], "Me dio el cambio.", "Er hat mir das Wechselgeld gegeben."],
+    ["decir", "sagen", ["dije", "dijiste", "dijo", "dijimos", "dijisteis", "dijeron"], "Dijo que sí.", "Er hat ja gesagt."],
+    ["haber", "haben (Hilfsverb für Perfekt)", ["he", "has", "ha", "hemos", "habéis", "han"], "He comido ceviche.", "Ich habe Ceviche gegessen.", "he + Partizip: he hablado, he comido"]
+  ]},
+  { id: "kleine", title: "Kleine Wörter", hint: "Die häufigsten Wörter. Mit diesen verstehst du den größten Teil jedes Satzes.", items: [
+    ["porque", "weil", null, "zusammen, ohne Akzent: die Antwort"],
+    ["¿por qué?", "warum", null, "getrennt, mit Akzent: die Frage"],
+    ["también", "auch", null, "Yo también."],
+    ["tampoco", "auch nicht", null, "Yo tampoco."],
+    ["muy", "sehr", null, "muy bueno"],
+    ["mucho", "viel", null, "mucha gente, mucho calor"],
+    ["un poco", "ein bisschen"],
+    ["ya", "schon", null, "Ya comí."],
+    ["todavía", "noch", null, "Todavía no."],
+    ["siempre", "immer"],
+    ["a veces", "manchmal"],
+    ["nunca", "nie"],
+    ["solo", "nur", null, "Solo quiero agua."],
+    ["algo", "etwas"],
+    ["nada", "nichts"],
+    ["para", "für; um … zu", null, "Para ti. Para comer."],
+    ["por", "wegen; durch; pro", null, "Por favor. Por eso. Dos veces por día."],
+    ["de", "aus, von", null, "Soy de Alemania."],
+    ["en", "in, an, auf", null, "Estoy en Lima."],
+    ["a", "nach, zu", null, "Voy a Cusco."],
+  ]},
+  { id: "essen", title: "Essen & Trinken", items: [
+    ["una cerveza", "ein Bier", null, "Peru umgangssprachlich: chela"],
+    ["el menú", "Tagesmenü", null, "Festpreis-Mittagessen mit Vorspeise, Hauptgang, Getränk"],
+    ["la carta", "Speisekarte", null, "zum Auswählen"],
+    ["Una mesa para dos, por favor.", "Einen Tisch für zwei, bitte."],
+    ["¿Qué me recomienda?", "Was empfehlen Sie mir?"],
+    ["¿Qué lleva?", "Was ist drin?"],
+    ["Quisiera el pollo, por favor.", "Ich hätte gern das Hähnchen, bitte."],
+    ["¿Está picante?", "Ist das scharf?"],
+    ["sin picante, por favor", "ohne Schärfe, bitte", null, "Peru: sin ají"],
+    ["Soy vegetariano / vegetariana.", "Ich bin Vegetarier / Vegetarierin."],
+    ["agua con gas", "Wasser mit Kohlensäure"],
+    ["agua sin gas", "Wasser ohne Kohlensäure"],
+    ["Está muy rico.", "Das schmeckt sehr gut."],
+    ["Estoy lleno / llena.", "Ich bin satt."],
+    ["un restaurante chino", "ein China-Restaurant", null, "Peru: chifa (peruanisch-chinesisch)"],
+    ["La cuenta, por favor.", "Die Rechnung, bitte."]
+  ]},
+  { id: "getraenke", title: "Getränke", items: [
+    ["¿Qué desea tomar?", "Was möchten Sie trinken?"],
+    ["el agua", "das Wasser", null, "con gas / sin gas"],
+    ["¿Es potable el agua?", "Kann man das Wasser trinken?"],
+    ["el jugo", "der Saft", null, "Spanien: el zumo"],
+    ["el café", "der Kaffee", null, "café con leche = mit Milch"],
+    ["el té", "der Tee"],
+    ["la leche", "die Milch"],
+    ["el vino tinto", "Rotwein"],
+    ["el vino blanco", "Weißwein"],
+    ["el hielo", "das Eis, die Eiswürfel"],
+    ["sin hielo", "ohne Eis"],
+    ["una botella", "eine Flasche"],
+    ["un vaso", "ein Glas"],
+    ["una copa", "ein Weinglas"]
+  ]},
+  { id: "speisen", title: "Speisen", items: [
+    ["el desayuno", "Frühstück"],
+    ["el almuerzo", "Mittagessen", null, "In Peru die Hauptmahlzeit"],
+    ["la cena", "Abendessen"],
+    ["la entrada", "die Vorspeise"],
+    ["el plato principal", "das Hauptgericht", null, "Peru oft: el segundo"],
+    ["el postre", "der Nachtisch"],
+    ["el pan", "das Brot"],
+    ["el arroz", "der Reis"],
+    ["la carne", "das Fleisch"],
+    ["el pollo", "das Hähnchen"],
+    ["el pescado", "der Fisch"],
+    ["las verduras", "das Gemüse"],
+    ["la fruta", "das Obst"],
+    ["el huevo", "das Ei"],
+    ["el queso", "der Käse"],
+    ["la sopa", "die Suppe"],
+    ["la ensalada", "der Salat"],
+    ["las papas fritas", "die Pommes", null, "Spanien: las patatas fritas"],
+    ["la sal", "das Salz"],
+    ["el azúcar", "der Zucker"],
+    ["sin carne", "ohne Fleisch"],
+    ["Soy alérgico / alérgica a…", "Ich bin allergisch gegen …", null, "Soy alérgico a las nueces."]
+  ]},
+  { id: "kueche", title: "Peruanische Küche", items: [
+    ["el ceviche", "roher Fisch in Limettensaft"],
+    ["el lomo saltado", "Rindfleisch mit Zwiebeln, Tomaten und Pommes"],
+    ["el ají de gallina", "Hähnchen in cremiger Chilisauce"],
+    ["los anticuchos", "gegrillte Rinderherz-Spieße"],
+    ["la causa", "kalte Kartoffelschicht mit Füllung"],
+    ["la papa a la huancaína", "Kartoffeln in Käse-Chili-Sauce"],
+    ["el arroz con pollo", "Reis mit Hähnchen"],
+    ["el pisco sour", "Cocktail aus Pisco und Limette"],
+    ["la chicha morada", "Getränk aus lila Mais"],
+    ["la Inca Kola", "gelbe Limonade, typisch peruanisch"]
+  ]},
+  { id: "bestellen", title: "Bestellen & Kaufen", hint: "Mit Fremden usted: Me da, Me regala. Nach dem Wunsch kommt por favor. Du setzt nur Ware und Menge ein.", items: [
+    ["Me da…", "Geben Sie mir …", null, "Der Standard im Restaurant, Laden und Markt: Me da una cerveza, por favor."],
+    ["¿Me regala…?", "Könnte ich … haben? (wörtlich: schenken)", null, "Peru, sehr gebräuchlich und höflich: ¿Me regala un vaso de agua?"],
+    ["¿Me trae…?", "Bringen Sie mir …?", null, "¿Me trae la carta, por favor?"],
+    ["¿Me vende…?", "Verkaufen Sie mir …? (Laden, Markt)", null, "¿Me vende dos kilos de papa?"],
+    ["Deme…", "Geben Sie mir …", null, "Befehlsform, höflich: Deme dos, por favor."],
+    ["Tráigame…", "Bringen Sie mir …", null, "Befehlsform, höflich: Tráigame la cuenta, por favor."],
+    ["¿Me das…?", "Gibst du mir …?", null, "Locker, unter Gleichaltrigen"],
+    ["¿Me puedes dar…?", "Kannst du mir … geben?", null, "Locker, unter Gleichaltrigen"],
+    ["Para mí…", "Für mich …", null, "Para mí, el lomo saltado."],
+    ["Voy a pedir…", "Ich bestelle …", null, "Voy a pedir el ceviche."],
+    ["Voy a tomar…", "Ich nehme …", null, "Voy a tomar una cerveza."],
+    ["Dos cervezas, por favor.", "Zwei Bier, bitte.", null, "Menge + Ware + por favor reicht völlig."],
+    ["Lo mismo, por favor.", "Dasselbe, bitte."],
+    ["Otro / Otra, por favor.", "Noch eins / noch eine, bitte.", null, "otro = männlich (café), otra = weiblich (cerveza)"],
+    ["Eso, por favor.", "Das da, bitte.", null, "Beim Zeigen: esto = das hier, eso = das dort"],
+    ["con …", "mit …", null, "con hielo"],
+    ["sin …", "ohne …", null, "sin cebolla, sin picante"],
+    ["para compartir", "zum Teilen"],
+    ["Para aquí", "Zum Hieressen"],
+    ["Para llevar", "Zum Mitnehmen"],
+    ["un kilo", "ein Kilo"],
+    ["medio kilo", "ein halbes Kilo"],
+    ["un cuarto", "ein Viertelkilo", null, "250 g"],
+    ["dos soles de…", "für zwei Soles …", null, "Markt: Me da cinco soles de tomate."]
+  ]},
+  { id: "bestellhoeren", title: "Das hörst du beim Bestellen", items: [
+    ["¿Qué desea?", "Was darf es sein?", null, "Auch: ¿Qué le sirvo?"],
+    ["¿Ya decidieron?", "Haben Sie sich schon entschieden?"],
+    ["¿Para aquí o para llevar?", "Zum Hieressen oder zum Mitnehmen?"],
+    ["¿Algo más?", "Sonst noch etwas?"],
+    ["Nada más, gracias.", "Nichts mehr, danke. Das ist alles."],
+    ["Enseguida.", "Sofort."],
+    ["Ya viene.", "Kommt gleich."],
+    ["No hay.", "Haben wir nicht."],
+    ["Se acabó.", "Ist aus."],
+    ["¿Cuánto es?", "Was macht das zusammen?"],
+    ["¿Efectivo o tarjeta?", "Bar oder mit Karte?"]
+  ]},
+  { id: "markt", title: "Markt & Handeln", hint: "Handeln ist auf Märkten normal, im Supermarkt und Restaurant nicht.", items: [
+    ["¿Cuánto cuesta esto?", "Was kostet das?"],
+    ["¿A cómo está el kilo?", "Was kostet das Kilo?"],
+    ["Está muy caro.", "Das ist zu teuer."],
+    ["¿Cuál es su mejor precio?", "Was ist Ihr bester Preis?"],
+    ["¿Puede bajar el precio?", "Können Sie im Preis runtergehen?"],
+    ["¿Me hace un descuento?", "Geben Sie mir einen Rabatt?"],
+    ["Le doy diez soles.", "Ich gebe Ihnen zehn Soles."],
+    ["¿Dos por diez soles?", "Zwei für zehn Soles?"],
+    ["¿Tiene algo más barato?", "Haben Sie etwas Günstigeres?"],
+    ["¿Me da un poquito más?", "Geben Sie mir noch ein bisschen dazu?", null, "Anden: Zugabe heißt yapa"],
+    ["Lo voy a pensar.", "Ich überlege es mir."],
+    ["Solo estoy mirando.", "Ich schaue nur."],
+    ["No, gracias.", "Nein, danke."],
+    ["¿Tiene cambio?", "Haben Sie Wechselgeld?"],
+    ["¿Aceptan tarjeta?", "Nehmen Sie Karte?"]
+  ]},
+  { id: "unterwegs", title: "Unterwegs", items: [
+    ["el pasaje", "die Fahrkarte, das Ticket (Bus, Flug)", null, "Spanien: el billete"],
+    ["la terminal (terrestre)", "der Busbahnhof", null, "Peru: terminal terrestre"],
+    ["la parada", "die Haltestelle"],
+    ["¿A qué hora sale el bus a Cusco?", "Wann fährt der Bus nach Cusco ab?"],
+    ["¿Cuánto cuesta el pasaje?", "Was kostet das Ticket?"],
+    ["Al aeropuerto, por favor.", "Zum Flughafen, bitte."],
+    ["¿Cuánto cuesta hasta…?", "Was kostet es bis …?"],
+    ["Pare aquí, por favor.", "Halten Sie hier, bitte.", null, "Peru: aquí nomás"],
+    ["el autobús", "der Bus", null, "Peru: Kleinbus heißt combi"],
+    ["el mototaxi", "dreirädriges Taxi", null, "Peru, Ecuador, Kolumbien"]
+  ]},
+  { id: "wo", title: "Wo ist etwas?", items: [
+    ["¿Dónde está…?", "Wo ist …?"],
+    ["Está aquí.", "Es ist hier."],
+    ["Está allí.", "Es ist dort."],
+    ["¿Hay una farmacia cerca?", "Gibt es eine Apotheke in der Nähe?", null, "hay = es gibt"],
+    ["a la derecha", "rechts"],
+    ["a la izquierda", "links"],
+    ["todo recto", "geradeaus", null, "Peru: todo derecho"],
+    ["en la esquina", "an der Ecke"],
+    ["al lado de", "neben"],
+    ["enfrente de", "gegenüber von"],
+    ["detrás de", "hinter"],
+    ["cerca de", "nahe bei"],
+    ["lejos de", "weit weg von"],
+    ["a dos cuadras", "zwei Häuserblocks entfernt", null, "la cuadra = Häuserblock"],
+    ["¿Está lejos de aquí?", "Ist es weit von hier?"]
+  ]},
+  { id: "zahlen", title: "Zahlen", items: [
+    ["uno", "eins (1)"], ["dos", "zwei (2)"], ["tres", "drei (3)"], ["cuatro", "vier (4)"], ["cinco", "fünf (5)"],
+    ["seis", "sechs (6)"], ["siete", "sieben (7)"], ["ocho", "acht (8)"], ["nueve", "neun (9)"], ["diez", "zehn (10)"],
+    ["quince", "fünfzehn (15)"], ["veinte", "zwanzig (20)"], ["treinta", "dreißig (30)"], ["cuarenta", "vierzig (40)"],
+    ["cincuenta", "fünfzig (50)"], ["cien", "hundert (100)"], ["doscientos", "zweihundert (200)"], ["mil", "tausend (1000)"],
+    ["once · doce · trece · catorce", "elf · zwölf · dreizehn · vierzehn (11–14)"],
+    ["dieciséis · diecisiete · dieciocho · diecinueve", "sechzehn · siebzehn · achtzehn · neunzehn"],
+    ["veintiuno · veintidós · veintitrés", "21 · 22 · 23", null, "Ab 31 getrennt: treinta y uno, cuarenta y dos"],
+    ["sesenta · setenta · ochenta · noventa", "60 · 70 · 80 · 90"]
+  ]},
+  { id: "ordnung", title: "Ordnungszahlen", hint: "Vor männlichen Nomen werden primero und tercero zu primer und tercer.", items: [
+    ["primero / primera", "erster, erste", null, "el primer día, la primera vez"],
+    ["segundo / segunda", "zweiter, zweite", null, "el segundo piso"],
+    ["tercero / tercera", "dritter, dritte", null, "el tercer piso, la tercera calle"],
+    ["cuarto / cuarta", "vierter, vierte"],
+    ["quinto / quinta", "fünfter, fünfte"],
+    ["sexto / sexta", "sechster, sechste"],
+    ["séptimo / séptima", "siebter, siebte"],
+    ["octavo / octava", "achter, achte"],
+    ["noveno / novena", "neunter, neunte"],
+    ["décimo / décima", "zehnter, zehnte"],
+    ["la segunda calle a la derecha", "die zweite Straße rechts"],
+    ["el tercer piso", "der dritte Stock", null, "Erdgeschoss: la planta baja"],
+    ["primero", "zuerst"],
+    ["luego", "dann"],
+    ["después", "danach"],
+    ["por último", "zuletzt"]
+  ]},
+  { id: "uhrzeit", title: "Uhrzeit", hint: "Es la una (1 Uhr), aber Son las dos, tres … (ab 2 Uhr). Minuten nach der Stunde: y. Minuten davor: menos.", items: [
+    ["¿Qué hora es?", "Wie spät ist es?"],
+    ["Es la una.", "Es ist ein Uhr (1:00)."],
+    ["Son las dos.", "Es ist zwei Uhr (2:00).", null, "Ab zwei Uhr immer: Son las …"],
+    ["Son las ocho en punto.", "Es ist Punkt acht (8:00)."],
+    ["Son las tres y veinte.", "Es ist 3:20.", null, "y + Minuten = Minuten nach der Stunde"],
+    ["Son las cuatro y cuarto.", "Es ist Viertel nach vier (4:15)."],
+    ["Son las tres y media.", "Es ist halb vier (3:30).", null, "y media = 30 Minuten nach der vollen Stunde"],
+    ["Son las cinco menos veinte.", "Es ist zwanzig vor fünf (4:40).", null, "menos + Minuten = Minuten vor der Stunde"],
+    ["Son las cinco menos cuarto.", "Es ist Viertel vor fünf (4:45)."],
+    ["¿A qué hora…?", "Um wie viel Uhr …?"],
+    ["A las ocho.", "Um acht Uhr."],
+    ["A la una.", "Um ein Uhr.", null, "nur bei 1 Uhr: la, sonst las"],
+    ["a las ocho de la mañana", "um 8 Uhr morgens", null, "Lateinamerika oft auch: 8 a.m."],
+    ["a las ocho de la noche", "um 20 Uhr (acht Uhr abends)", null, "Gesprochen wird nicht mit 24 Stunden"],
+    ["a eso de las ocho", "gegen acht Uhr"],
+    ["desde las ocho", "ab acht Uhr"],
+    ["hasta las ocho", "bis acht Uhr"],
+    ["¿A qué hora abre?", "Wann macht es auf?"],
+    ["¿A qué hora cierra?", "Wann macht es zu?"],
+    ["¿A qué hora sale?", "Wann fährt es ab?"],
+    ["¿A qué hora llega?", "Wann kommt es an?"],
+    ["abierto", "geöffnet"],
+    ["cerrado", "geschlossen"]
+  ]},
+  { id: "wochentage", title: "Wochentage", hint: "Wochentage schreibt man klein. el lunes = am Montag, los lunes = montags.", items: [
+    ["lunes", "Montag"],
+    ["martes", "Dienstag"],
+    ["miércoles", "Mittwoch"],
+    ["jueves", "Donnerstag"],
+    ["viernes", "Freitag"],
+    ["sábado", "Samstag"],
+    ["domingo", "Sonntag"],
+    ["entre semana", "unter der Woche, werktags"],
+    ["el fin de semana", "das Wochenende, am Wochenende"],
+    ["de lunes a viernes", "von Montag bis Freitag", null, "Öffnungszeiten"]
+  ]},
+  { id: "monate", title: "Monate & Jahreszeiten", hint: "Monate schreibt man klein. Im Januar: en enero.", items: [
+    ["enero", "Januar"],
+    ["febrero", "Februar"],
+    ["marzo", "März"],
+    ["abril", "April"],
+    ["mayo", "Mai"],
+    ["junio", "Juni"],
+    ["julio", "Juli"],
+    ["agosto", "August"],
+    ["septiembre", "September"],
+    ["octubre", "Oktober"],
+    ["noviembre", "November"],
+    ["diciembre", "Dezember"],
+    ["el verano", "Sommer", null, "Südhalbkugel: Dezember bis März"],
+    ["el invierno", "Winter"],
+    ["la primavera", "Frühling"],
+    ["el otoño", "Herbst"],
+    ["la temporada de lluvias", "Regenzeit", null, "Anden: im Südsommer"],
+    ["la temporada seca", "Trockenzeit"]
+  ]},
+  { id: "datum", title: "Datum & Jahr", items: [
+    ["¿Qué día es hoy?", "Welcher Wochentag ist heute?", null, "Hoy es lunes."],
+    ["¿Qué fecha es hoy?", "Der Wievielte ist heute?", null, "Hoy es cinco de diciembre. Auch: ¿A cuántos estamos?"],
+    ["el cinco de diciembre", "der 5. Dezember", null, "Datum mit Grundzahl. Nur der Erste: el primero de enero"],
+    ["del cinco al diez de diciembre", "vom 5. bis 10. Dezember"],
+    ["en diciembre", "im Dezember", null, "en + Monat"],
+    ["dos mil veintisiete", "2027", null, "Jahreszahlen werden als ganze Zahl gelesen"],
+    ["la fecha de llegada", "Anreisedatum"],
+    ["la fecha de salida", "Abreisedatum"],
+    ["el cumpleaños", "der Geburtstag", null, "¿Cuándo es tu cumpleaños?"],
+    ["la semana", "die Woche"],
+    ["el mes", "der Monat"],
+    ["el año", "das Jahr"]
+  ]},
+  { id: "tage", title: "Heute, gestern, morgen", hint: "Erst Tage, dann Wochen, Monate und Jahre. Jeweils von der Vergangenheit zur Zukunft.", items: [
+    ["anteayer", "vorgestern"],
+    ["ayer", "gestern"],
+    ["hoy", "heute"],
+    ["mañana", "morgen", null, "mañana por la mañana = morgen früh"],
+    ["pasado mañana", "übermorgen"],
+    ["ahora", "jetzt"],
+    ["luego", "später"],
+    ["la semana pasada", "letzte Woche"],
+    ["esta semana", "diese Woche"],
+    ["la semana que viene", "nächste Woche", null, "Auch: la próxima semana"],
+    ["el mes pasado", "letzten Monat"],
+    ["este mes", "diesen Monat"],
+    ["el mes que viene", "nächsten Monat"],
+    ["el año pasado", "letztes Jahr"],
+    ["este año", "dieses Jahr"],
+    ["el año que viene", "nächstes Jahr"]
+  ]},
+  { id: "tageszeit", title: "Tageszeiten", hint: "Von der Nacht bis zur Nacht sortiert.", items: [
+    ["la madrugada", "die frühen Morgenstunden", null, "Nachtbusse kommen oft in la madrugada an"],
+    ["la mañana", "der Morgen, der Vormittag"],
+    ["el mediodía", "der Mittag"],
+    ["la tarde", "der Nachmittag, der frühe Abend"],
+    ["la noche", "der Abend, die Nacht", null, "Buenas noches = guten Abend und gute Nacht"],
+    ["la medianoche", "Mitternacht"],
+    ["esta mañana", "heute Morgen"],
+    ["esta tarde", "heute Nachmittag"],
+    ["esta noche", "heute Abend"],
+    ["por la mañana", "morgens", null, "Lateinamerika oft: en la mañana"],
+    ["por la tarde", "nachmittags"],
+    ["por la noche", "abends"],
+    ["anoche", "gestern Abend, letzte Nacht"]
+  ]},
+  { id: "wann", title: "Wann & wie lange", items: [
+    ["¿Cuándo…?", "Wann …?"],
+    ["¿Cuánto tiempo…?", "Wie lange …?"],
+    ["¿Desde cuándo…?", "Seit wann …?"],
+    ["¿Hasta cuándo…?", "Bis wann …?"],
+    ["¿Cuánto tarda?", "Wie lange dauert es?", null, "Peru oft: ¿Cuánto demora? Antwort: Tarda dos horas."],
+    ["una hora", "eine Stunde"],
+    ["media hora", "eine halbe Stunde"],
+    ["un momento", "einen Moment"],
+    ["hace dos días", "vor zwei Tagen"],
+    ["dentro de una hora", "in einer Stunde (Zukunft)"],
+    ["desde hace una semana", "seit einer Woche", null, "Vivo aquí desde hace un mes."],
+    ["todos los días", "jeden Tag"],
+    ["una vez por semana", "einmal pro Woche", null, "dos veces al día = zweimal am Tag"],
+    ["antes de", "vor", null, "antes de comer"],
+    ["después de", "nach", null, "después de comer"],
+    ["temprano", "früh"],
+    ["tarde", "spät"],
+    ["a tiempo", "pünktlich, rechtzeitig", null, "Llegué a tiempo."],
+    ["otra vez", "noch einmal, wieder"]
+  ]},
+  { id: "geld", title: "Geld", items: [
+    ["el dinero", "das Geld", null, "umgangssprachlich: la plata"],
+    ["los soles", "die peruanische Währung"],
+    ["¿Cuánto cuesta?", "Was kostet das?"]
+  ]},
+  { id: "notfall", title: "Notfall & Gesundheit", items: [
+    ["¡Ayuda!", "Hilfe!", null, "Auch: ¡Auxilio!"],
+    ["¡Cuidado!", "Vorsicht!"],
+    ["Es una emergencia.", "Das ist ein Notfall."],
+    ["¡Llame a la policía!", "Rufen Sie die Polizei!"],
+    ["¡Llame a una ambulancia!", "Rufen Sie einen Krankenwagen!"],
+    ["Necesito un médico.", "Ich brauche einen Arzt."],
+    ["¿Dónde está el hospital?", "Wo ist das Krankenhaus?"],
+    ["¿Dónde está la comisaría?", "Wo ist die Polizeistation?"],
+    ["Necesito hacer una denuncia.", "Ich muss eine Anzeige erstatten."],
+    ["Me robaron la mochila.", "Man hat mir den Rucksack gestohlen.", null, "el celular = das Handy, la billetera = der Geldbeutel"],
+    ["Perdí mi pasaporte.", "Ich habe meinen Reisepass verloren."],
+    ["Me perdí.", "Ich habe mich verlaufen."],
+    ["Me siento mal.", "Mir geht es schlecht."],
+    ["Estoy mareado / mareada.", "Mir ist schwindelig."],
+    ["Tengo fiebre.", "Ich habe Fieber."],
+    ["Tengo náuseas.", "Mir ist übel."],
+    ["Tengo diarrea.", "Ich habe Durchfall."],
+    ["Me duele la cabeza.", "Ich habe Kopfschmerzen.", null, "el estómago = Magen, la garganta = Hals, la espalda = Rücken"],
+    ["el soroche", "die Höhenkrankheit", null, "Anden. Auch: el mal de altura"],
+    ["¿Tiene algo para el dolor?", "Haben Sie etwas gegen Schmerzen?", null, "algo para + Beschwerde"],
+    ["Soy alérgico / alérgica a…", "Ich bin allergisch gegen …"],
+  ]},
+  { id: "muster", title: "Wortmuster", quiz: false, hint: "Spanische Endungen passen oft zu Deutsch und Englisch. Nur zum Nachschlagen.", items: [
+    ["-ción", "= -tion", null, "la información, la estación, la situación"],
+    ["-dad", "= -tät / -ty", null, "la actividad, la calidad, la universidad"],
+    ["-mente", "= -erweise / -ly", null, "normalmente, directamente, exactamente"],
+    ["-oso / -osa", "= -ös / -ous", null, "delicioso, famoso, nervioso, peligroso"],
+    ["-ante / -ente", "= -ant / -ent", null, "importante, diferente, interesante"],
+    ["-ble", "= -bel / -ble", null, "posible, imposible, probable"],
+    ["-ista", "= -ist", null, "turista, artista"],
+    ["es- vor s + Konsonant", "Spanisch stellt ein e davor", null, "Station → estación, studieren → estudiar, speziell → especial"],
+    ["ph → f, th → t", "Schreibung wird einfacher", null, "teléfono, farmacia, teatro"]
+  ]},
+  { id: "erkennbar", title: "Leicht erkennbar", quiz: false, hint: "Wörter, die du von Deutsch oder Englisch errätst. Achte auf die Schreibung. Nur zum Nachschlagen.", items: [
+    ["el aeropuerto", "der Flughafen"],
+    ["el pasaporte", "der Reisepass"],
+    ["la farmacia", "die Apotheke"],
+    ["la policía", "die Polizei"],
+    ["la información", "die Information"],
+    ["la reserva", "die Reservierung"],
+    ["la seguridad", "die Sicherheit"],
+    ["la cantidad", "die Menge"],
+    ["posible", "möglich"],
+    ["imposible", "unmöglich"],
+    ["importante", "wichtig"],
+    ["diferente", "anders, verschieden"],
+    ["necesario", "nötig"],
+    ["delicioso", "köstlich"],
+    ["peligroso", "gefährlich"],
+    ["reservar", "reservieren"],
+    ["visitar", "besuchen"],
+    ["usar", "benutzen"],
+    ["preferir", "bevorzugen, lieber mögen"],
+    ["probar", "probieren"]
+  ]},
+  { id: "fallen", title: "Fallen", hint: "Verwechslungen, die Reisenden wirklich passieren.", items: [
+    ["coger", "Spanien: nehmen. In vielen Ländern Lateinamerikas vulgär", null, "Bus nehmen: tomar el bus"],
+    ["conocer", "kennen (Orte, Personen)", null, "Conozco Lima."],
+    ["saber", "wissen; können (gelernt)", null, "Sé la respuesta. Sé nadar."],
+    ["poder", "können (Möglichkeit, Erlaubnis)", null, "Puedo venir. Gelernte Fähigkeit: saber (Sé nadar)."],
+    ["pedir", "bitten, bestellen", null, "Pido una cerveza."],
+    ["preguntar", "fragen", null, "Pregunto dónde está."],
+    ["esperar", "warten; hoffen", null, "Espere un momento. Espero que sí."],
+    ["la estación", "der Bahnhof (Zug), nicht Busbahnhof", null, "Busbahnhof: la terminal"]
+  ]},
+  { id: "wut", title: "Wut & Ärger", hint: "Nur Ausdrücke, die überall in Südamerika verstanden werden.", items: [
+    ["¡Qué rabia!", "Wie ärgerlich!", null, null, "mild"],
+    ["¡Qué fastidio!", "Wie nervig!", null, null, "mild"],
+    ["¡Estoy harto / harta!", "Ich hab die Nase voll!", null, null, "mild"],
+    ["¡No es posible!", "Das darf nicht wahr sein!", null, null, "mild"],
+    ["¡Ya basta!", "Jetzt reicht's!", null, null, "mild"],
+    ["¡Cállate!", "Halt den Mund!", null, null, "mild"],
+    ["¡Mierda!", "Scheiße!", null, null, "derb"],
+    ["¡Carajo!", "Verdammt!", null, null, "derb"]
+  ]},
+  { id: "beleidigung", title: "Beleidigungen", hint: "Regionale Kraftausdrücke sind bewusst weggelassen.", items: [
+    ["tonto / tonta", "Dummkopf", null, null, "mild"],
+    ["estúpido / estúpida", "dumm, Dummkopf", null, null, "mild"],
+    ["idiota", "Idiot", null, null, "mild"],
+    ["imbécil", "Schwachkopf", null, null, "mild"],
+    ["mentiroso / mentirosa", "Lügner, Lügnerin", null, null, "mild"],
+    ["grosero / grosera", "unverschämt, rüpelhaft", null, null, "mild"],
+    ["cabrón", "Mistkerl", null, null, "derb"]
+  ]},
+  { id: "lustig", title: "Lustige Beleidigungen", hint: "Harmlos und überall verständlich, passend unter Freunden.", items: [
+    ["¡Burro!", "Esel!"],
+    ["¡Payaso!", "Clown!"],
+    ["¡Sinvergüenza!", "Frechdachs! Unverschämter!"],
+    ["¡Cabeza de chorlito!", "Spatzenhirn!"],
+    ["¡Cara de papa!", "Kartoffelgesicht!"],
+    ["Eres un cabezota.", "Du bist ein Dickkopf."],
+    ["Eres más lento que una tortuga.", "Du bist langsamer als eine Schildkröte."],
+    ["Eres más aburrido que ver secar la pintura.", "Du bist langweiliger, als Farbe beim Trocknen zuzusehen."],
+    ["Estás como pollo sin cabeza.", "Du rennst herum wie ein Huhn ohne Kopf."]
+  ]},
+  { id: "wehren", title: "Sich wehren", items: [
+    ["¡Déjame en paz!", "Lass mich in Ruhe!", null, null, "mild"],
+    ["¡No me molestes!", "Belästige mich nicht!", null, null, "mild"],
+    ["¡Respétame!", "Respektier mich!", null, null, "mild"],
+    ["¡Vete!", "Geh weg!", null, null, "mild"],
+    ["¿Qué te pasa?", "Was ist los mit dir?", null, null, "mild"],
+    ["¡Voy a llamar a la policía!", "Ich rufe die Polizei!"]
+  ]}
+];
+
+var GROUPS = [
+  { id: "sprechen", title: "Sprechen", cats: ["begruessung", "saetze", "wuensche", "verstehen", "bausteine", "fuellwoerter", "verbinder", "peruanisch", "kleine", "alltag"] },
+  { id: "verben", title: "Verben", cats: ["verben", "verben_v", "erzaehlen"] },
+  { id: "essen", title: "Essen & Bestellen", cats: ["bestellen", "bestellhoeren", "essen", "getraenke", "speisen", "kueche"] },
+  { id: "reisen", title: "Unterwegs & Geld", cats: ["unterwegs", "wo", "markt", "geld"] },
+  { id: "zeit", title: "Zahlen & Zeit", cats: ["zahlen", "ordnung", "uhrzeit", "wochentage", "monate", "datum", "tage", "tageszeit", "wann"] },
+  { id: "notfall", title: "Notfall", cats: ["notfall"] },
+  { id: "lernhilfen", title: "Lernhilfen", cats: ["fallen", "muster", "erkennbar"] },
+  { id: "schimpfen", title: "Schimpfen", cats: ["wut", "beleidigung", "lustig", "wehren"] }
+];
+(function () {
+  var byId = {};
+  DATA.forEach(function (c) { byId[c.id] = c; });
+  var ordered = [];
+  GROUPS.forEach(function (g) {
+    g.cats.forEach(function (id) { byId[id].group = g.id; ordered.push(byId[id]); });
+  });
+  DATA.length = 0;
+  ordered.forEach(function (c) { DATA.push(c); });
+})();
+
+var GMETA = {
+  sprechen: ["💬", "Begrüßen, Smalltalk, Sätze bilden"],
+  verben: ["🔁", "Konjugation und Vergangenheit"],
+  essen: ["🍽️", "Bestellen, Speisen, Getränke"],
+  reisen: ["🧭", "Wegfragen, Markt, Geld"],
+  zeit: ["🕐", "Zahlen, Uhrzeit, Datum"],
+  notfall: ["🚑", "Hilfe und Gesundheit"],
+  lernhilfen: ["💡", "Fallen und Muster"],
+  schimpfen: ["😤", "Wut, Beleidigungen, Humor"]
+};
+var state = { q: "" };
+var view = { v: "home" };
+var list = document.getElementById("list");
+var appEl = document.getElementById("app");
+function toTop() { appEl.scrollTop = 0; }
+var h1El = document.querySelector("h1");
+var searchWrap = document.querySelector(".search");
+var backRow = document.getElementById("backRow");
+var backBtn = document.getElementById("back");
+var backLabel = document.getElementById("backLabel");
+var input = document.getElementById("q");
+var clearBtn = document.getElementById("clear");
+var emptyEl = document.getElementById("empty");
+
+function norm(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+function groupById(id) { return GROUPS.filter(function (g) { return g.id === id; })[0]; }
+function groupCats(g) { return DATA.filter(function (c) { return c.group === g.id; }); }
+function catByIdL(id) { return DATA.filter(function (c) { return c.id === id; })[0]; }
+var CHEV = '<svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';
+
+/* Navigation: Start, Oberkategorie, Unterkategorie. Mit History, damit die iOS-Wischgeste zurück geht. */
+var depth = 0, histOK = true;
+function setView(nv, push) {
+  view = nv;
+  if (push && histOK) {
+    try { depth++; history.pushState({ nv: nv, d: depth }, ""); } catch (e) { histOK = false; depth--; }
+  }
+  renderList();
+  toTop();
+}
+function parentView(v) {
+  if (v.v === "cat") {
+    var g = groupById(catByIdL(v.c).group);
+    return groupCats(g).length > 1 ? { v: "group", g: g.id } : { v: "home" };
+  }
+  if (v.v === "gall") return { v: "group", g: v.g };
+  return { v: "home" };
+}
+function goBack() {
+  if (histOK && depth > 0) history.back();
+  else setView(parentView(view), false);
+}
+window.addEventListener("popstate", function (e) {
+  var st = e.state;
+  view = st && st.nv ? st.nv : { v: "home" };
+  depth = st && st.d ? st.d : 0;
+  renderList();
+  toTop();
+});
+try { history.replaceState({ nv: view, d: 0 }, ""); } catch (e) { histOK = false; }
+backBtn.addEventListener("click", goBack);
+
+function openGroup(g) {
+  var cats = groupCats(g);
+  setView(cats.length === 1 ? { v: "cat", c: cats[0].id } : { v: "group", g: g.id }, true);
+}
+
+function buildSection(cat, rows, showHead) {
+  var sec = el("section");
+  if (showHead) {
+    var h2 = el("h2");
+    h2.appendChild(el("span", "hc", cat.title));
+    h2.appendChild(el("span", "hn", String(rows.length)));
+    sec.appendChild(h2);
+  } else {
+    sec.className = "nohead";
+  }
+  var ul = el("ul");
+  rows.forEach(function (it) {
+    var li = el("li");
+    if (cat.type === "verbs") {
+      li.className = "verb";
+      var head = el("div");
+      head.appendChild(el("div", "es", it[0]));
+      head.appendChild(el("div", "de", it[1]));
+      li.appendChild(head);
+      var grid = el("div", "conj");
+      var pron = it[0] === "gustar"
+        ? ["mir", "dir", "ihm / ihr / Ihnen", "uns", "euch", "ihnen / Ihnen"]
+        : ["yo", "tú", "él / ella / usted", "nosotros", "vosotros · Spanien", "ellos / ellas / ustedes"];
+      it[2].forEach(function (f, i) {
+        var c = el("div", i === 4 ? "cell spain" : "cell");
+        c.appendChild(el("span", "pr", pron[i]));
+        c.appendChild(el("span", "fm", f));
+        grid.appendChild(c);
+      });
+      li.appendChild(grid);
+      var ex = el("div", "ex");
+      ex.appendChild(el("div", "es2", it[3]));
+      ex.appendChild(el("div", "de", it[4]));
+      if (it[5]) ex.appendChild(el("div", "note", it[5]));
+      li.appendChild(ex);
+    } else {
+      var left = el("div");
+      left.appendChild(el("div", "es", it[0]));
+      left.appendChild(el("div", "de", it[1]));
+      if (it[3]) left.appendChild(el("div", "note", it[3]));
+      li.appendChild(left);
+      var tags = el("div", "tags");
+      if (it[4]) tags.appendChild(el("span", "tag lvl " + it[4].replace(" ", "-"), it[4]));
+      if (it[2]) tags.appendChild(el("span", "tag", it[2]));
+      if (tags.childNodes.length) li.appendChild(tags);
+    }
+    ul.appendChild(li);
+  });
+  sec.appendChild(ul);
+  if (cat.hint) sec.appendChild(el("p", "hint", cat.hint));
+  return sec;
+}
+
+function renderList() {
+  list.textContent = "";
+  var q = norm(state.q.trim());
+  var shown = 0;
+  var v = view.v;
+  var title = "Spanisch in Peru";
+  var parentLabel = "Themen";
+
+  if (v === "all") {
+    title = "Alle Wörter";
+  } else if (v === "gall") {
+    title = groupById(view.g).title + ": Alle Wörter";
+    parentLabel = groupById(view.g).title;
+  } else if (v === "group") {
+    var gg = groupById(view.g);
+    title = gg.title;
+  } else if (v === "cat") {
+    var cc = catByIdL(view.c);
+    title = cc.title;
+    var pg = groupById(cc.group);
+    parentLabel = groupCats(pg).length > 1 ? pg.title : "Themen";
+  }
+  h1El.textContent = title;
+  searchWrap.hidden = v !== "home";
+  backRow.hidden = v === "home";
+  backLabel.textContent = parentLabel;
+
+  if (v === "home" && q) {
+    /* globale Suche: Treffer nach Kategorie sortiert */
+    DATA.forEach(function (cat) {
+      var rows = cat.items.filter(function (it) { return norm(it.join(" ")).indexOf(q) !== -1; });
+      if (!rows.length) return;
+      list.appendChild(buildSection(cat, rows, true));
+      shown += rows.length;
+    });
+    emptyEl.classList.toggle("on", shown === 0);
+  } else if (v === "home") {
+    var total = 0;
+    DATA.forEach(function (c) { total += c.items.length; });
+    var all = el("button", "allbtn");
+    all.type = "button";
+    all.appendChild(el("span", "nl", "Alle Wörter als Liste"));
+    all.appendChild(el("span", "nc", String(total)));
+    var ach = el("span");
+    ach.innerHTML = CHEV;
+    all.appendChild(ach.firstChild);
+    all.addEventListener("click", function () { setView({ v: "all" }, true); });
+    list.appendChild(all);
+    var grid = el("div", "tiles");
+    GROUPS.forEach(function (g) {
+      var b = el("button", "tile");
+      b.type = "button";
+      var ic = el("span", "ticon", GMETA[g.id][0]);
+      ic.setAttribute("aria-hidden", "true");
+      b.appendChild(ic);
+      var tx = el("span");
+      tx.appendChild(el("div", "ttitle", g.title));
+      tx.appendChild(el("div", "tdesc", GMETA[g.id][1]));
+      b.appendChild(tx);
+      b.addEventListener("click", function () { openGroup(g); });
+      grid.appendChild(b);
+    });
+    list.appendChild(grid);
+    emptyEl.classList.remove("on");
+  } else if (v === "all") {
+    GROUPS.forEach(function (g) {
+      list.appendChild(el("h3", "gtitle", g.title));
+      groupCats(g).forEach(function (cat, i) {
+        var sec = buildSection(cat, cat.items, true);
+        if (i > 0) sec.classList.add("divided");
+        list.appendChild(sec);
+      });
+    });
+    emptyEl.classList.remove("on");
+  } else if (v === "gall") {
+    groupCats(groupById(view.g)).forEach(function (cat, i) {
+      var sec = buildSection(cat, cat.items, true);
+      if (i > 0) sec.classList.add("divided");
+      list.appendChild(sec);
+    });
+    emptyEl.classList.remove("on");
+  } else if (v === "group") {
+    var gcats = groupCats(groupById(view.g));
+    var gtotal = 0;
+    gcats.forEach(function (c) { gtotal += c.items.length; });
+    var gall = el("button", "allbtn");
+    gall.type = "button";
+    gall.appendChild(el("span", "nl", "Alle Wörter als Liste"));
+    gall.appendChild(el("span", "nc", String(gtotal)));
+    var gch = el("span");
+    gch.innerHTML = CHEV;
+    gall.appendChild(gch.firstChild);
+    gall.addEventListener("click", function () { setView({ v: "gall", g: view.g }, true); });
+    list.appendChild(gall);
+    var sec = el("section");
+    var ul = el("ul");
+    groupCats(groupById(view.g)).forEach(function (cat) {
+      var li = el("li");
+      li.style.alignItems = "center";
+      var b = el("button", "navrow");
+      b.type = "button";
+      b.appendChild(el("span", "nl", cat.title));
+      b.appendChild(el("span", "nc", String(cat.items.length)));
+      var ch = el("span");
+      ch.innerHTML = CHEV;
+      b.appendChild(ch.firstChild);
+      b.addEventListener("click", function () { setView({ v: "cat", c: cat.id }, true); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    list.appendChild(sec);
+    emptyEl.classList.remove("on");
+  } else {
+    var cat2 = catByIdL(view.c);
+    list.appendChild(buildSection(cat2, cat2.items, false));
+    emptyEl.classList.remove("on");
+  }
+  if (typeof navEl !== "undefined" && navEl) updateNavH();
+}
+
+input.addEventListener("input", function () {
+  state.q = input.value;
+  clearBtn.classList.toggle("on", !!input.value);
+  renderList();
+});
+clearBtn.addEventListener("click", function () {
+  input.value = "";
+  state.q = "";
+  clearBtn.classList.remove("on");
+  renderList();
+  input.focus();
+});
+
+renderList();
+/* ---------- Lernmodus ---------- */
+var PRON_DE = ["ich", "du", "er / sie / Sie", "wir", "ihr (Spanien)", "sie / Sie (ustedes)"];
+var PRON_DE_GUS = ["mir", "dir", "ihm / ihr / Ihnen", "uns", "euch", "ihnen / Ihnen"];
+var PRON_ES = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ellas / ustedes"];
+var PRON_SKIP = ["yo", "tú", "tu", "él", "el", "ella", "usted", "nosotros", "nosotras", "vosotros", "vosotras", "ellos", "ellas", "ustedes"];
+var viewLookup = document.getElementById("viewLookup");
+var viewLearn = document.getElementById("viewLearn");
+var modeBtns = document.querySelectorAll("#modeSeg button");
+
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+var SUBJ_ES = ["Yo", "Tú", "Él", "Nosotros", "Vosotros", "Ellos"];
+var SUBJ_DE = ["Ich", "Du", "Er", "Wir", "Ihr", "Sie"];
+var OBJ_ES = ["A mí", "A ti", "A él", "A nosotros", "A vosotros", "A ellos"];
+var OBJ_DE = ["Mir", "Dir", "Ihm", "Uns", "Euch", "Ihnen"];
+var SEIN = ["bin", "bist", "ist", "sind", "seid", "sind"];
+var HABEN = ["habe", "hast", "hat", "haben", "habt", "haben"];
+/* Spanisch ergänzt, Deutsch ergänzt, deutsche Formen */
+var VS_PRES = {
+  "ser": ["de Alemania", "aus Deutschland", SEIN],
+  "estar": ["en Lima", "in Lima", SEIN],
+  "tener": ["hambre", "Hunger", HABEN],
+  "ir": ["al mercado", "zum Markt", ["gehe", "gehst", "geht", "gehen", "geht", "gehen"]],
+  "poder": ["venir", "kommen", ["kann", "kannst", "kann", "können", "könnt", "können"]],
+  "querer": ["una cerveza", "ein Bier", ["will", "willst", "will", "wollen", "wollt", "wollen"]],
+  "comer": ["ceviche", "Ceviche", ["esse", "isst", "isst", "essen", "esst", "essen"]],
+  "beber": ["agua", "Wasser", ["trinke", "trinkst", "trinkt", "trinken", "trinkt", "trinken"]],
+  "pagar": ["en efectivo", "bar", ["zahle", "zahlst", "zahlt", "zahlen", "zahlt", "zahlen"]],
+  "comprar": ["pan", "Brot", ["kaufe", "kaufst", "kauft", "kaufen", "kauft", "kaufen"]],
+  "dar": ["el cambio", "das Wechselgeld", ["gebe", "gibst", "gibt", "geben", "gebt", "geben"]],
+  "hablar": ["español", "Spanisch", ["spreche", "sprichst", "spricht", "sprechen", "sprecht", "sprechen"]],
+  "saber": ["la respuesta", "die Antwort", ["weiß", "weißt", "weiß", "wissen", "wisst", "wissen"]],
+  "necesitar": ["ayuda", "Hilfe", ["brauche", "brauchst", "braucht", "brauchen", "braucht", "brauchen"]],
+  "hacer": ["ejercicio", "Sport", ["mache", "machst", "macht", "machen", "macht", "machen"]],
+  "gustar": ["el ceviche", "Ceviche", null]
+};
+/* wie oben, dazu Partizip (Perfekt mit haben/sein) oder null (Präteritum) */
+var VS_PAST = {
+  "hablar": ["español", "Spanisch", HABEN, "gesprochen"],
+  "comer": ["ceviche", "Ceviche", HABEN, "gegessen"],
+  "beber": ["agua", "Wasser", HABEN, "getrunken"],
+  "vivir": ["en Lima", "in Lima", HABEN, "gelebt"],
+  "pagar": ["en efectivo", "bar", HABEN, "bezahlt"],
+  "comprar": ["pan", "Brot", HABEN, "gekauft"],
+  "visitar": ["el museo", "das Museum", HABEN, "besucht"],
+  "llegar": ["ayer", "gestern", SEIN, "angekommen"],
+  "ir / ser": ["al mercado", "zum Markt", SEIN, "gegangen"],
+  "estar": ["en Cusco", "in Cusco", ["war", "warst", "war", "waren", "wart", "waren"], null],
+  "tener": ["hambre", "Hunger", ["hatte", "hattest", "hatte", "hatten", "hattet", "hatten"], null],
+  "hacer": ["ejercicio", "Sport", HABEN, "gemacht"],
+  "poder": ["venir", "kommen", ["konnte", "konntest", "konnte", "konnten", "konntet", "konnten"], null],
+  "querer": ["llamar", "anrufen", ["wollte", "wolltest", "wollte", "wollten", "wolltet", "wollten"], null],
+  "ver": ["el mercado", "den Markt", HABEN, "gesehen"],
+  "dar": ["el cambio", "das Wechselgeld", HABEN, "gegeben"],
+  "decir": ["la verdad", "die Wahrheit", HABEN, "gesagt"],
+  "haber": ["comido ceviche", "Ceviche", HABEN, "gegessen"]
+};
+
+function buildSentence(c) {
+  var key = c.v[0], i = c.i, form = c.v[2][i];
+  var past = c.tense === "Vergangenheit";
+  var d = (past ? VS_PAST : VS_PRES)[key];
+  var subj, de;
+  if (key === "gustar") {
+    subj = OBJ_ES[i];
+    de = OBJ_DE[i] + " gefällt " + d[1] + ".";
+  } else {
+    subj = SUBJ_ES[i];
+    de = SUBJ_DE[i] + " " + d[2][i] + " " + d[1] + (past && d[3] ? " " + d[3] : "") + ".";
+  }
+  return { es: subj + " " + form + " " + d[0] + ".", gap: subj + " ____ " + d[0] + ".", de: de };
+}
+
+function persons() { return cfg.vos ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 5]; }
+function catById(id) { return DATA.filter(function (c) { return c.id === id; })[0]; }
+function verbVocab() {
+  var seen = {}, out = [];
+  var pres = {}, past = {};
+  catById("verben").items.forEach(function (v) { pres[v[0]] = v[2]; });
+  catById("verben_v").items.forEach(function (v) { past[v[0]] = v[2]; });
+  ["verben", "verben_v"].forEach(function (id) {
+    catById(id).items.forEach(function (v) {
+      if (v[0] === "ir / ser" || seen[v[0]]) return;
+      seen[v[0]] = true;
+      out.push({ t: "card", es: v[0], de: v[1], note: v[3] + " = " + v[4], conj: { pres: pres[v[0]] || null, past: past[v[0]] || null } });
+    });
+  });
+  return out;
+}
+/* Box mit der Konjugation: Gegenwart, Vergangenheit nur wenn dieser Level aktiv ist */
+function conjBox(cj, inf) {
+  var box = el("div", "qconj");
+  var labels = inf === "gustar"
+    ? ["a mí", "a ti", "a él / ella / usted", "a nosotros", "a vosotros · Spanien", "a ellos / ellas / ustedes"]
+    : ["yo", "tú", "él / ella / usted", "nosotros", "vosotros · Spanien", "ellos / ellas / ustedes"];
+  [["Gegenwart", cj.pres], ["Vergangenheit", cj.past]].forEach(function (T) {
+    if (!T[1]) return;
+    if (T[0] === "Vergangenheit" && cj.pres && !cfg.verbs.past) return;
+    box.appendChild(el("div", "qlabel", "Konjugation · " + T[0]));
+    var grid = el("div", "conj");
+    [0, 1, 2, 3, 4, 5].forEach(function (i) {
+      var c = el("div", i === 4 ? "cell spain" : "cell");
+      c.appendChild(el("span", "pr", labels[i]));
+      c.appendChild(el("span", "fm", T[1][i]));
+      grid.appendChild(c);
+    });
+    box.appendChild(grid);
+  });
+  return box;
+}
+function cardConj(c) {
+  return c.tense === "Gegenwart" ? { pres: c.v[2], past: null } : { pres: null, past: c.v[2] };
+}
+function stripAcc(s) {
+  return s.normalize("NFD").replace(/ñ/g, "ñ").replace(/[̀-ͯ]/g, "").normalize("NFC");
+}
+function clean(s) {
+  return s.toLowerCase().replace(/[¿¡?!.,;]/g, "").replace(/\s+/g, " ").trim().normalize("NFC");
+}
+function stripPron(s) {
+  var p = s.split(" ");
+  if (p.length > 1 && PRON_SKIP.indexOf(p[0]) !== -1) p.shift();
+  return p.join(" ");
+}
+function grade(typed, target) {
+  var a = stripPron(clean(typed));
+  var b = clean(target);
+  if (a === b) return "ok";
+  if (stripAcc(a) === stripAcc(b)) return "accent";
+  return "wrong";
+}
+function tenseLabel(c) {
+  return c.tense ? " · " + c.tense : "";
+}
+function personDe(c) {
+  return c.v[0] === "gustar" ? "gefällt " + PRON_DE_GUS[c.i] : PRON_DE[c.i];
+}
+
+var navEl = document.getElementById("nav");
+var lookupBar = document.getElementById("lookupBar");
+function updateNavH() {
+  document.documentElement.style.setProperty("--nav-h", navEl.offsetHeight + "px");
+}
+function setMode(m) {
+  Array.prototype.forEach.call(modeBtns, function (b) {
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m));
+  });
+  viewLookup.hidden = m !== "lookup";
+  viewLearn.hidden = m !== "learn";
+  lookupBar.hidden = m !== "lookup";
+  if (m === "lookup") document.body.classList.remove("settingsview");
+  if (m === "learn" && !S && !LQ) renderLearn();
+  updateNavH();
+  toTop();
+}
+
+function seg(options, value, label, onPick) {
+  var d = el("div", "seg");
+  d.setAttribute("role", "group");
+  d.setAttribute("aria-label", label);
+  var btns = [];
+  options.forEach(function (o) {
+    var b = el("button", null, o[1]);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(o[0] === value));
+    b.addEventListener("click", function () {
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      onPick(o[0]);
+    });
+    btns.push(b);
+    d.appendChild(b);
+  });
+  return d;
+}
+
+/* ---------- Lernen: Speicher, Zeit, Scheduler (Anki-Prinzip) ---------- */
+var LS_KEY = "spanisch-peru-lernen";
+var KEY_SRS = "spanisch-peru-srs";
+var KEY_DECKS = "spanisch-peru-decks";
+var cfg = {
+  newPerDay: 20, revPerDay: 200, dir: "mix", type: false, speak: false,
+  steps: "std", ivm: 1, topics: {}, deckOn: {}, learnUI: "new",
+  verbs: { kennen: true, praesens: true, past: false }, vos: false, vfmt: "satz"
+};
+var SRS = { v: 1, cards: {}, days: {}, buried: { day: -1, sibs: {} }, meta: { start: 0, lastBackup: 0 } };
+var DECKS = [];
+var storageOK = true;
+
+function nowMs() { return Date.now() + (window.__shift || 0); }
+/* Tageswechsel um 4:00 Uhr, wie bei Anki */
+function dayNum(ts) {
+  var off = new Date(ts).getTimezoneOffset();
+  return Math.floor((ts - off * 60000 - 4 * 3600000) / 86400000);
+}
+function dayEndMs(day) {
+  var guess = (day + 1) * 86400000 + 4 * 3600000;
+  return guess + new Date(guess).getTimezoneOffset() * 60000;
+}
+function dayDate(day) { return new Date(dayEndMs(day - 1) + 60000); }
+
+function loadCfg() {
+  try {
+    var r = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    if (r) {
+      var dm = { "de-es": "de", "es-de": "es", "mix": "mix", "both": "mix", "de": "de", "es": "es" };
+      if (r.dir && dm[r.dir]) cfg.dir = dm[r.dir];
+      ["newPerDay", "revPerDay", "ivm"].forEach(function (k) { if (typeof r[k] === "number") cfg[k] = r[k]; });
+      ["type", "speak", "vos"].forEach(function (k) { if (r[k] !== undefined) cfg[k] = !!r[k]; });
+      if (r.steps) cfg.steps = r.steps;
+      if (r.learnUI === "legacy" || r.learnUI === "new") cfg.learnUI = r.learnUI;
+      if (r.topics) cfg.topics = r.topics;
+      if (r.deckOn) cfg.deckOn = r.deckOn;
+      if (r.verbs) { for (var k in r.verbs) { cfg.verbs[k] = !!r.verbs[k]; } }
+      if (r.vfmt) cfg.vfmt = r.vfmt;
+    }
+  } catch (e) { storageOK = false; }
+  DATA.forEach(function (c) { if (cfg.topics[c.id] === undefined) cfg.topics[c.id] = true; });
+  GROUPS.forEach(function (g) { if (cfg.deckOn[g.id] === undefined) cfg.deckOn[g.id] = g.id !== "schimpfen"; });
+}
+function loadStore() {
+  try {
+    var s = JSON.parse(localStorage.getItem(KEY_SRS) || "null");
+    if (s && s.cards) {
+      SRS.cards = s.cards; SRS.days = s.days || {};
+      SRS.buried = s.buried || { day: -1, sibs: {} };
+      SRS.meta = s.meta || { start: 0, lastBackup: 0 };
+    }
+    var d = JSON.parse(localStorage.getItem(KEY_DECKS) || "null");
+    if (d && d.length) DECKS = d;
+  } catch (e) { storageOK = false; }
+  if (!SRS.meta.start) SRS.meta.start = nowMs();
+}
+var dirtyCfg = false, dirtySrs = false, dirtyDecks = false, saveT = null;
+function saveCfg() { dirtyCfg = true; saveSoon(); }
+function saveSrs() { dirtySrs = true; saveSoon(); }
+function saveDecks() { dirtyDecks = true; saveSoon(); }
+function saveSoon() { clearTimeout(saveT); saveT = setTimeout(flush, 250); }
+function flush() {
+  clearTimeout(saveT);
+  try {
+    if (dirtyCfg) localStorage.setItem(LS_KEY, JSON.stringify(cfg));
+    if (dirtySrs) localStorage.setItem(KEY_SRS, JSON.stringify(SRS));
+    if (dirtyDecks) localStorage.setItem(KEY_DECKS, JSON.stringify(DECKS));
+  } catch (e) { storageOK = false; }
+  dirtyCfg = dirtySrs = dirtyDecks = false;
+}
+window.addEventListener("pagehide", flush);
+document.addEventListener("visibilitychange", function () { if (document.hidden) flush(); });
+
+/* ----- Scheduler: Lernschritte, dann SM-2-Intervalle wie Anki ----- */
+var STEPS = { std: [1, 10], short: [1], long: [1, 10, 60] };
+var RELEARN = [10];
+var GRAD_IV = 1, EASY_IV = 4, MAX_IV = 365, MIN_EASE = 1.3;
+var LAPSE_MULT = 0.25, EASY_BONUS = 1.3, HARD_MULT = 1.2, LEARN_AHEAD = 0, LEECH = 8;
+
+function freshCard() { return { s: 0, st: 0, due: 0, iv: 0, ef: 2.5, r: 0, l: 0, lr: 0 }; }
+function cloneCard(c) { var o = {}; for (var k in c) o[k] = c[k]; return o; }
+function clampIv(x) { return Math.max(1, Math.min(MAX_IV, Math.round(x))); }
+
+function graduate(c, easy, today) {
+  var relearn = c.s === 3;
+  var iv = relearn ? Math.max(1, c.iv + (easy ? 1 : 0)) : (easy ? EASY_IV : GRAD_IV);
+  c.s = 2; c.st = 0; c.iv = clampIv(iv); c.due = today + c.iv;
+}
+/* old: gespeicherter Zustand oder null (neue Karte). rating: 1 Nochmal, 2 Schwer, 3 Gut, 4 Einfach */
+function sched(old, rating, now) {
+  var c = old ? cloneCard(old) : freshCard();
+  var today = dayNum(now);
+  c.r++; c.lr = now;
+  if (c.s !== 2) {
+    var relearn = c.s === 3;
+    var list = relearn ? RELEARN : (STEPS[cfg.steps] || STEPS.std);
+    var n = list.length;
+    var st = c.s === 0 ? 0 : Math.min(c.st, n - 1);
+    c.s = relearn ? 3 : 1;
+    if (rating === 1) {
+      c.st = 0; c.due = now + list[0] * 60000;
+    } else if (rating === 2) {
+      var d = n === 1 ? list[0] * 1.5 : (st === 0 ? (list[0] + list[1]) / 2 : list[st]);
+      c.st = st; c.due = now + d * 60000;
+    } else if (rating === 3) {
+      if (st + 1 < n) { c.st = st + 1; c.due = now + list[st + 1] * 60000; }
+      else graduate(c, false, today);
+    } else {
+      graduate(c, true, today);
+    }
+    return c;
+  }
+  var iv = c.iv, ef = c.ef, m = cfg.ivm;
+  var late = Math.max(0, today - c.due);
+  if (rating === 1) {
+    c.l++;
+    c.ef = Math.max(MIN_EASE, ef - 0.2);
+    c.iv = Math.max(1, Math.round(iv * LAPSE_MULT));
+    c.s = 3; c.st = 0; c.due = now + RELEARN[0] * 60000;
+    if (c.l >= LEECH) c.sp = 1;
+    return c;
+  }
+  var hard = Math.max(iv + 1, Math.round((iv + late / 4) * HARD_MULT * m));
+  var good = Math.max(hard + 1, Math.round((iv + late / 2) * ef * m));
+  var easy = Math.max(good + 1, Math.round((iv + late) * ef * EASY_BONUS * m));
+  if (rating === 2) { c.ef = Math.max(MIN_EASE, ef - 0.15); c.iv = clampIv(hard); }
+  else if (rating === 3) { c.iv = clampIv(good); }
+  else { c.ef = ef + 0.15; c.iv = clampIv(easy); }
+  c.due = today + c.iv;
+  return c;
+}
+function fmtIn(c, now) {
+  if (c.s === 2) {
+    var d = c.iv;
+    if (d < 30) return d + " T";
+    if (d < 365) return (Math.round(d / 3) / 10).toString().replace(".", ",") + " Mon";
+    return (Math.round(d / 36.5) / 10).toString().replace(".", ",") + " J";
+  }
+  var m = (c.due - now) / 60000;
+  if (m < 1) return "<1 Min";
+  if (m < 60) return Math.round(m) + " Min";
+  return Math.round(m / 60) + " Std";
+}
+function previews(old, now) {
+  return [1, 2, 3, 4].map(function (r) { return fmtIn(sched(old, r, now), now); });
+}
+function fmtSpan(ms) {
+  var m = Math.round(ms / 60000);
+  if (m < 1) return "weniger als 1 Min";
+  if (m < 60) return m + " Min";
+  var h = Math.round(m / 60);
+  if (h < 24) return h + " Std";
+  return Math.round(h / 24) + " T";
+}
+
+/* ----- Decks und Karten-Definitionen ----- */
+var DEFS = null, DEFBY = {}, DEFID = {};
+function invalidateDefs() { DEFS = null; }
+function normKey(x) { return x.toLowerCase().replace(/[.¿?¡!…]/g, "").trim(); }
+function builtinDecks() {
+  return GROUPS.filter(function (g) {
+    return groupCats(g).some(function (c) { return c.quiz !== false; });
+  }).map(function (g) {
+    return { id: g.id, name: g.title, emoji: GMETA[g.id][0], desc: GMETA[g.id][1], kind: "builtin" };
+  });
+}
+function allDecks() {
+  var out = builtinDecks();
+  DECKS.forEach(function (d) { out.push({ id: d.id, name: d.name, emoji: "📚", desc: d.cards.length + " Karten importiert", kind: "import", d: d }); });
+  return out;
+}
+function deckActive(deck) {
+  if (deck.kind === "builtin") return cfg.deckOn[deck.id] !== false;
+  return deck.d.on !== false;
+}
+function clozeParts(text) {
+  var re = /\{\{c(\d+)::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g, m, nums = {};
+  while ((m = re.exec(text))) nums[m[1]] = 1;
+  return Object.keys(nums).sort(function (a, b) { return a - b; });
+}
+function clozeRender(text, n, reveal) {
+  return text.replace(/\{\{c(\d+)::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g, function (all, k, ans, hint) {
+    if (reveal || k !== n) return ans;
+    return "[" + (hint || "…") + "]";
+  });
+}
+function buildDefs() {
+  var defs = [], seen = {};
+  function addVocab(deck, es, de, note, conj) {
+    var k = normKey(es);
+    if (seen[k]) return;
+    seen[k] = 1;
+    var d = cfg.dir === "es" || cfg.dir === "de" ? cfg.dir : "mix";
+    defs.push({ id: "w:" + k + "#" + (d === "mix" ? "m" : d), sib: "w:" + k, deck: deck, kind: "vocab", d: d, es: es, de: de, note: note || "", conj: conj || null });
+  }
+  builtinDecks().forEach(function (deck) {
+    if (deck.id === "verben") {
+      if (cfg.verbs.kennen) verbVocab().forEach(function (v) { addVocab("verben", v.es, v.de, v.note, v.conj); });
+      if (cfg.topics.erzaehlen) catById("erzaehlen").items.forEach(function (it) { addVocab("verben", it[0], it[1], it[3]); });
+      [["praesens", "verben", "Gegenwart"], ["past", "verben_v", "Vergangenheit"]].forEach(function (L) {
+        if (!cfg.verbs[L[0]]) return;
+        catById(L[1]).items.forEach(function (v) {
+          persons6().forEach(function (i) {
+            defs.push({ id: "c:" + v[0] + ":" + L[2] + ":" + i, sib: "c:" + v[0] + ":" + L[2] + ":" + i, deck: "verben", kind: "conj", v: v, i: i, tense: L[2] });
+          });
+        });
+      });
+    } else {
+      groupCats(groupById(deck.id)).forEach(function (cat) {
+        if (!cfg.topics[cat.id] || cat.quiz === false || cat.type === "verbs") return;
+        cat.items.forEach(function (it) { addVocab(deck.id, it[0], it[1], it[3]); });
+      });
+    }
+  });
+  DECKS.forEach(function (d) {
+    d.cards.forEach(function (cd, idx) {
+      var f = cd[0], b = cd[1], note = cd[2] || "", base = "i:" + d.id + ":" + idx;
+      var nums = clozeParts(f);
+      if (nums.length) {
+        nums.forEach(function (n) {
+          defs.push({ id: base + ":c" + n, sib: base, deck: d.id, kind: "imp", cloze: true, front: clozeRender(f, n, false), back: clozeRender(f, n, true), note: b || note, typed: false });
+        });
+        return;
+      }
+      defs.push({ id: base, sib: base, deck: d.id, kind: "imp", front: f, back: b, note: note, typed: !!d.typed });
+      if (d.reverse) defs.push({ id: base + "#r", sib: base, deck: d.id, kind: "imp", front: b, back: f, note: note, typed: !!d.typed });
+    });
+  });
+  DEFS = defs; DEFBY = {}; DEFID = {};
+  defs.forEach(function (df) {
+    (DEFBY[df.deck] || (DEFBY[df.deck] = [])).push(df);
+    DEFID[df.id] = df;
+  });
+}
+function persons6() { return cfg.vos ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 5]; }
+function getDefs() { if (!DEFS) buildDefs(); return DEFS; }
+function defsOf(deckId) { getDefs(); return DEFBY[deckId] || []; }
+
+/* ----- Warteschlange ----- */
+function ensureBuried(today) {
+  if (SRS.buried.day !== today) SRS.buried = { day: today, sibs: {} };
+}
+function dayRec(today) {
+  return SRS.days[today] || (SRS.days[today] = { r: 0, n: 0, rv: 0, rf: 0, ms: 0, x: 0 });
+}
+function limitsLeft(today) {
+  var rec = SRS.days[today] || {};
+  return {
+    newLeft: Math.max(0, cfg.newPerDay + (rec.x || 0) - (rec.n || 0)),
+    revLeft: Math.max(0, cfg.revPerDay - (rec.rv || 0))
+  };
+}
+/* deckIds: Array von Deck-IDs oder null für alle aktiven Decks */
+function scan(deckIds, now) {
+  var today = dayNum(now), lim = limitsLeft(today), endDay = dayEndMs(today);
+  ensureBuried(today);
+  var decks, res = { learnDue: [], learnAhead: [], learnLater: [], rev: [], newc: [], nLearn: 0, nextLearn: Infinity, lim: lim, today: today };
+  getDefs();
+  if (deckIds) decks = deckIds;
+  else decks = allDecks().filter(deckActive).map(function (d) { return d.id; });
+  decks.forEach(function (id) {
+    (DEFBY[id] || []).forEach(function (def) {
+      var c = SRS.cards[def.id];
+      if (c && c.sp) return;
+      if (c && c.bu && c.bu > today) return;
+      if (!c || c.s === 2) {
+        var bs = SRS.buried.sibs[def.sib];
+        if (bs && bs !== def.id) return;
+      }
+      if (!c) { res.newc.push(def); return; }
+      if (c.s === 2) { if (c.due <= today) res.rev.push({ def: def, c: c }); return; }
+      if (c.due <= now) res.learnDue.push({ def: def, c: c });
+      else if (c.due <= now + LEARN_AHEAD) res.learnAhead.push({ def: def, c: c });
+      else if (c.due < endDay) res.learnLater.push({ def: def, c: c });
+      if (c.due < endDay) res.nLearn++;
+    });
+  });
+  res.learnLater.forEach(function (x) { res.nextLearn = Math.min(res.nextLearn, x.c.due); });
+  res.counts = { n: Math.min(res.newc.length, lim.newLeft), l: res.nLearn, d: Math.min(res.rev.length, lim.revLeft) };
+  return res;
+}
+function earliest(list) {
+  var b = list[0];
+  list.forEach(function (x) { if (x.c.due < b.c.due) b = x; });
+  return b;
+}
+function pickNext(res, sess) {
+  if (res.learnDue.length) return earliest(res.learnDue);
+  var nN = res.counts.n, nR = res.counts.d;
+  if (nN + nR > 0) {
+    var useNew = nN > 0 && (nR === 0 || Math.random() < nN / (nN + nR));
+    if (useNew) {
+      var order = [];
+      res.newc.forEach(function (df) { if (order.indexOf(df.deck) === -1) order.push(df.deck); });
+      var want = order[(sess ? sess.rr++ : 0) % order.length];
+      for (var i = 0; i < res.newc.length; i++) if (res.newc[i].deck === want) return { def: res.newc[i], c: null };
+    }
+    var r = res.rev[Math.floor(Math.random() * res.rev.length)];
+    return r;
+  }
+  if (res.learnAhead.length) return earliest(res.learnAhead);
+  return null;
+}
+function deckStarted(deckId) {
+  var n = 0;
+  defsOf(deckId).forEach(function (df) { if (SRS.cards[df.id]) n++; });
+  return n;
+}
+
+/* ----- Statistik ----- */
+function computeStats(now) {
+  var today = dayNum(now), defs = getDefs();
+  var st = { nw: 0, learn: 0, young: 0, mature: 0, susp: 0, total: 0, reviews: 0, rv30: 0, rf30: 0, streak: 0, fc: [], hist: [], ms7: 0 };
+  var counted = {};
+  defs.forEach(function (df) {
+    var c = SRS.cards[df.id]; counted[df.id] = 1;
+    if (!c) { st.nw++; return; }
+    if (c.sp) { st.susp++; return; }
+    if (c.s === 2) { if (c.iv >= 21) st.mature++; else st.young++; } else st.learn++;
+  });
+  Object.keys(SRS.cards).forEach(function (id) {
+    var c = SRS.cards[id];
+    if (counted[id]) return;
+    if (c.sp) st.susp++; else if (c.s === 2) { if (c.iv >= 21) st.mature++; else st.young++; } else st.learn++;
+  });
+  st.total = st.nw + st.learn + st.young + st.mature + st.susp;
+  var fc = [];
+  for (var i = 0; i < 14; i++) fc.push(0);
+  Object.keys(SRS.cards).forEach(function (id) {
+    var c = SRS.cards[id];
+    if (c.sp) return;
+    if (c.s === 2) fc[Math.max(0, Math.min(13, c.due - today))]++;
+    else if (c.due < dayEndMs(today)) fc[0]++;
+  });
+  st.fc = fc;
+  for (var d = 13; d >= 0; d--) { var rec = SRS.days[today - d]; st.hist.push(rec ? rec.r : 0); }
+  Object.keys(SRS.days).forEach(function (k) {
+    var rec = SRS.days[k];
+    st.reviews += rec.r;
+    if (today - k < 30) { st.rv30 += rec.rv || 0; st.rf30 += rec.rf || 0; }
+    if (today - k < 7) st.ms7 += rec.ms || 0;
+  });
+  var dd = SRS.days[today] && SRS.days[today].r > 0 ? today : today - 1;
+  while (SRS.days[dd] && SRS.days[dd].r > 0) { st.streak++; dd--; }
+  return st;
+}
+
+/* ---------- Lernen: Oberfläche ---------- */
+var CHECKSVG = '<svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l3 3 6-7"/></svg>';
+var BACKSVG = '<svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>';
+var L = { sub: "home", deck: null, imp: null };
+var S = null;
+var toastT = null;
+var WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+
+function toast(msg) {
+  var old = document.getElementById("toast");
+  if (old) old.remove();
+  var t = el("div", "toast", msg);
+  t.id = "toast";
+  document.body.appendChild(t);
+  clearTimeout(toastT);
+  toastT = setTimeout(function () { t.remove(); }, 2600);
+}
+function closeSheet() { var s = document.getElementById("sheet"); if (s) s.remove(); }
+function openSheet(title, actions, note) {
+  closeSheet();
+  var ov = el("div", "sheetov");
+  ov.id = "sheet";
+  var p = el("div", "sheet");
+  p.setAttribute("role", "dialog");
+  if (title) p.appendChild(el("div", "sheett", title));
+  if (note) p.appendChild(el("div", "sheetn", note));
+  actions.forEach(function (a) {
+    var b = el("button", "sheetb" + (a.danger ? " danger" : "") + (a.pri ? " pri" : ""), a.label);
+    b.type = "button";
+    b.addEventListener("click", function () { closeSheet(); if (a.fn) a.fn(); });
+    p.appendChild(b);
+  });
+  var c = el("button", "sheetb cancel", actions.length ? "Abbrechen" : "Schließen");
+  c.type = "button";
+  c.addEventListener("click", closeSheet);
+  p.appendChild(c);
+  ov.addEventListener("click", function (e) { if (e.target === ov) closeSheet(); });
+  ov.appendChild(p);
+  document.body.appendChild(ov);
+}
+function confirmSheet(title, text, okLabel, fn) {
+  openSheet(title, [{ label: okLabel, danger: true, fn: fn }], text);
+}
+
+/* kleine UI-Bausteine */
+function toggle(on, fn) {
+  var b = el("button", "hsw");
+  b.type = "button";
+  b.setAttribute("role", "switch");
+  b.setAttribute("aria-checked", String(!!on));
+  b.appendChild(el("span", "sw"));
+  b.addEventListener("click", function () {
+    on = !on;
+    b.setAttribute("aria-checked", String(on));
+    fn(on);
+  });
+  return b;
+}
+function srow(label, sub, ctl, cls) {
+  var li = el("li", "srow" + (cls ? " " + cls : ""));
+  var t = el("div", "tl");
+  t.appendChild(el("div", "rl", label));
+  if (sub) t.appendChild(el("div", "tsub", sub));
+  li.appendChild(t);
+  if (ctl) li.appendChild(ctl);
+  return li;
+}
+function switchRow(label, sub, on, fn) { return srow(label, sub, toggle(on, fn)); }
+function chkRow(label, sub, on, fn) {
+  var li = el("li", "srow");
+  var b = el("button", "trow");
+  b.type = "button";
+  b.setAttribute("role", "checkbox");
+  b.setAttribute("aria-checked", String(!!on));
+  var ch = el("span", "chk");
+  ch.innerHTML = CHECKSVG;
+  b.appendChild(ch);
+  var t = el("span", "tl");
+  t.appendChild(el("span", null, label));
+  if (sub) t.appendChild(el("span", "tsub", sub));
+  b.appendChild(t);
+  b.addEventListener("click", function () {
+    on = !on;
+    b.setAttribute("aria-checked", String(on));
+    fn(on);
+  });
+  li.appendChild(b);
+  return li;
+}
+function segRow(label, sub, options, value, fn) {
+  var li = el("li", "srow col");
+  var t = el("div", "tl");
+  t.appendChild(el("div", "rl", label));
+  if (sub) t.appendChild(el("div", "tsub", sub));
+  li.appendChild(t);
+  li.appendChild(seg(options, value, label, fn));
+  return li;
+}
+function stepRow(label, sub, vals, cur, fmt, fn) {
+  var i = vals.indexOf(cur);
+  if (i < 0) { i = 0; vals.forEach(function (v, k) { if (Math.abs(v - cur) < Math.abs(vals[i] - cur)) i = k; }); }
+  var d = el("div", "stepper");
+  var m = el("button", null, "−"), v = el("span", "sv"), p = el("button", null, "+");
+  m.type = p.type = "button";
+  m.setAttribute("aria-label", "weniger");
+  p.setAttribute("aria-label", "mehr");
+  function upd() { v.textContent = fmt(vals[i]); m.disabled = i === 0; p.disabled = i === vals.length - 1; }
+  m.addEventListener("click", function () { if (i > 0) { i--; upd(); fn(vals[i]); } });
+  p.addEventListener("click", function () { if (i < vals.length - 1) { i++; upd(); fn(vals[i]); } });
+  d.appendChild(m); d.appendChild(v); d.appendChild(p);
+  upd();
+  return srow(label, sub, d);
+}
+function navRow(icon, label, sub, fn) {
+  var li = el("li", "srow nav");
+  var b = el("button", "navb");
+  b.type = "button";
+  b.appendChild(el("span", "dico", icon));
+  var t = el("span", "tl");
+  t.appendChild(el("span", "rl", label));
+  if (sub) t.appendChild(el("span", "tsub", sub));
+  b.appendChild(t);
+  var c = el("span", "dchev");
+  c.innerHTML = CHEV;
+  b.appendChild(c);
+  b.addEventListener("click", fn);
+  li.appendChild(b);
+  return li;
+}
+function actRow(label, fn, danger) {
+  var li = el("li", "srow nav");
+  var b = el("button", "navb act" + (danger ? " danger" : ""), label);
+  b.type = "button";
+  b.addEventListener("click", fn);
+  li.appendChild(b);
+  return li;
+}
+function sect(title, footer) {
+  var s = el("section");
+  if (title) s.appendChild(el("h2", null, title));
+  var ul = el("ul");
+  s.appendChild(ul);
+  if (footer) s.appendChild(el("p", "foot", footer));
+  s.ul = ul;
+  return s;
+}
+function subHead(title, back) {
+  var h = el("div", "lhead");
+  var b = el("button", "backbtn");
+  b.type = "button";
+  b.innerHTML = BACKSVG;
+  b.appendChild(document.createTextNode(back || "Lernen"));
+  b.addEventListener("click", function () { goSub("home"); });
+  h.appendChild(b);
+  var t = el("h2", "ltitle", title);
+  return [h, t];
+}
+function fmtMin(ms) {
+  var m = Math.round(ms / 60000);
+  return m < 1 ? "<1 Min" : m + " Min";
+}
+function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+function rerender() { var y = appEl.scrollTop; renderLearn(); appEl.scrollTop = y; }
+function goSub(sub, deck) {
+  L.sub = sub;
+  if (deck !== undefined) L.deck = deck;
+  renderLearn();
+}
+function deckById(id) { return allDecks().filter(function (d) { return d.id === id; })[0]; }
+function streakDays(today) {
+  var n = 0, d = SRS.days[today] && SRS.days[today].r > 0 ? today : today - 1;
+  while (SRS.days[d] && SRS.days[d].r > 0) { n++; d--; }
+  return n;
+}
+function cntSpans(c) {
+  var box = el("span", "dcnt");
+  [["cn", c.n, "neu"], ["cl", c.l, "lernen"], ["cd", c.d, "fällig"]].forEach(function (x) {
+    box.appendChild(el("span", x[0] + (x[1] ? "" : " z"), x[1] + " " + x[2]));
+  });
+  return box;
+}
+
+/* ----- Verteiler ----- */
+function modeSwitch() {
+  var d = el("div", "lmode");
+  d.appendChild(seg([["new", "Anki-Modus"], ["legacy", "Klassisch"]], cfg.learnUI, "Lernmodus", setLearnUI));
+  return d;
+}
+function setLearnUI(v) {
+  cfg.learnUI = v;
+  saveCfg();
+  flush();
+  if (S) clearInterval(S.tmr);
+  S = null;
+  LQ = null;
+  document.body.classList.remove("quizzing");
+  renderLearn();
+}
+function renderLearn() {
+  if (S) { clearInterval(S.tmr); }
+  S = null;
+  if (cfg.learnUI === "legacy") {
+    legHome();
+    toTop();
+    updateNavH();
+    return;
+  }
+  document.body.classList.remove("quizzing");
+  document.body.classList.toggle("settingsview", L.sub === "home");
+  viewLearn.textContent = "";
+  var wrap = el("div", "learn");
+  var fn = { home: learnHome, stats: learnStats, settings: learnSettings, deck: learnDeck, imp: learnImport }[L.sub] || learnHome;
+  fn(wrap);
+  viewLearn.appendChild(wrap);
+  toTop();
+  updateNavH();
+}
+
+/* ----- Heute ----- */
+function learnHome(wrap) {
+  var now = nowMs(), res = scan(null, now), c = res.counts, tot = c.n + c.l + c.d;
+  var rec = SRS.days[res.today] || { r: 0, ms: 0 };
+  wrap.appendChild(modeSwitch());
+  var hero = el("div", "hero");
+  hero.appendChild(el("div", "hlabel", "Heute fällig"));
+  hero.appendChild(el("div", "hnum", String(tot)));
+  var chips = el("div", "hchips");
+  [["cn", "Neu", c.n], ["cl", "Lernen", c.l], ["cd", "Wiederholen", c.d]].forEach(function (x) {
+    var ch = el("div", "hchip " + x[0] + (x[2] ? "" : " z"));
+    ch.appendChild(el("b", null, String(x[2])));
+    ch.appendChild(el("span", null, x[1]));
+    chips.appendChild(ch);
+  });
+  hero.appendChild(chips);
+  var st = streakDays(res.today);
+  var line = rec.r > 0
+    ? plural(rec.r, "Karte", "Karten") + " heute · " + fmtMin(rec.ms) + (st > 1 ? " · " + st + " Tage in Folge" : "")
+    : (st > 0 ? "Serie: " + st + (st === 1 ? " Tag" : " Tage") + " – heute noch dranbleiben" : "Noch nichts gelernt heute");
+  hero.appendChild(el("div", "hsub", line));
+  wrap.appendChild(hero);
+
+  if (!storageOK) {
+    wrap.appendChild(el("div", "warnbox", "Speichern ist in diesem Browser nicht möglich. Dein Fortschritt geht beim Schließen verloren."));
+  } else if (SRS.meta && Object.keys(SRS.days).length >= 3 && nowMs() - (SRS.meta.lastBackup || 0) > 14 * 86400000) {
+    var tip = el("button", "tipbox", "Tipp: Sichere deinen Fortschritt (Einstellungen → Daten).");
+    tip.type = "button";
+    tip.addEventListener("click", function () { goSub("settings"); });
+    wrap.appendChild(tip);
+  }
+
+  var dsec = el("section");
+  dsec.appendChild(el("h2", null, "Abfragerichtung"));
+  dsec.appendChild(seg([["es", "ES → DE"], ["de", "DE → ES"], ["mix", "Gemischt"]], cfg.dir, "Abfragerichtung", function (v) { cfg.dir = v; invalidateDefs(); saveCfg(); rerender(); }));
+  dsec.appendChild(el("p", "foot", "Gemischt: jedes Wort wird zufällig in einer der beiden Richtungen gefragt. Gilt für die eingebauten Decks."));
+  wrap.appendChild(dsec);
+
+  var ds = sect("Decks");
+  allDecks().forEach(function (deck) {
+    var on = deckActive(deck);
+    var cc = scan([deck.id], now).counts;
+    var li = el("li", "deckrow" + (on ? "" : " off"));
+    var main = el("button", "deckmain");
+    main.type = "button";
+    main.appendChild(el("span", "dico", deck.emoji));
+    var t = el("span", "tl");
+    t.appendChild(el("span", "dname", deck.name));
+    if (on) t.appendChild(cntSpans(cc));
+    else t.appendChild(el("span", "tsub", "Pausiert"));
+    main.appendChild(t);
+    main.addEventListener("click", function () { startStudy([deck.id]); });
+    li.appendChild(main);
+    li.appendChild(toggle(on, function (v) {
+      if (deck.kind === "builtin") cfg.deckOn[deck.id] = v; else deck.d.on = v;
+      if (deck.kind === "builtin") saveCfg(); else saveDecks();
+      rerender();
+    }));
+    var g = el("button", "dgear");
+    g.type = "button";
+    g.setAttribute("aria-label", "Deck-Optionen: " + deck.name);
+    g.innerHTML = CHEV;
+    g.addEventListener("click", function () { goSub("deck", deck.id); });
+    li.appendChild(g);
+    ds.ul.appendChild(li);
+  });
+  wrap.appendChild(ds);
+
+  var more = sect("Mehr");
+  more.ul.appendChild(navRow("📈", "Statistik", "Vorschau, Reifegrad, Serie", function () { goSub("stats"); }));
+  more.ul.appendChild(navRow("⬇️", "Anki-Deck importieren", "CSV, TSV oder TXT aus Anki", function () { L.imp = null; goSub("imp"); }));
+  more.ul.appendChild(navRow("⚙️", "Einstellungen", "Limits, Richtung, Sicherung", function () { goSub("settings"); }));
+  more.ul.appendChild(navRow("💡", "So funktioniert das Lernen", "Die vier Bewertungen erklärt", showHelp));
+  wrap.appendChild(more);
+
+  var bar = el("div", "startbar");
+  var cta = el("button", "cta");
+  cta.type = "button";
+  if (tot > 0) {
+    cta.textContent = "Lernen · " + tot + (tot === 1 ? " Karte" : " Karten");
+    cta.addEventListener("click", function () { startStudy(null); });
+  } else if (res.newc.length > res.counts.n) {
+    cta.textContent = "Noch 10 neue Karten lernen";
+    cta.addEventListener("click", function () { dayRec(res.today).x = (dayRec(res.today).x || 0) + 10; saveSrs(); startStudy(null); });
+  } else {
+    cta.textContent = "Alles erledigt";
+    cta.disabled = true;
+  }
+  bar.appendChild(cta);
+  wrap.appendChild(bar);
+}
+function showHelp() {
+  openSheet("So funktioniert das Lernen", [], "Jede Karte kommt nach einem Abstand wieder. Je besser du sie kennst, desto größer der Abstand.\n\nNochmal: nicht gewusst. Kommt gleich wieder.\nSchwer: gewusst, aber mühsam. Kleiner Schritt.\nGut: gewusst. Normaler Abstand.\nEinfach: völlig klar. Großer Abstand.\n\nUnter jedem Knopf siehst du, wann die Karte wiederkommt. Ehrlich bewerten ist wichtig: Wer immer „Gut“ drückt, vergisst später mehr.");
+}
+
+/* ----- Lernsitzung ----- */
+function startStudy(ids) {
+  flush();
+  S = { ids: ids, sess: { rr: 0 }, cur: null, shown: false, undo: [], done: 0, tCard: 0, typed: null, tmr: null, force: false, pending: null, fresh: true };
+  document.body.classList.add("quizzing", "settingsview");
+  nextCard();
+}
+function endStudy() {
+  flush();
+  renderLearn();
+}
+function earliestAny(list) { return earliest(list); }
+function nextCard() {
+  clearInterval(S.tmr);
+  var now = nowMs(), res = scan(S.ids, now), pick = null;
+  S.res = res;
+  if (S.pending) {
+    var df = DEFID[S.pending];
+    S.pending = null;
+    if (df) pick = { def: df, c: SRS.cards[df.id] || null };
+  }
+  if (!pick) pick = pickNext(res, S.sess);
+  if (!pick && S.force && res.learnLater.length) pick = earliestAny(res.learnLater);
+  if (pick) S.force = false;
+  S.cur = pick;
+  S.dir = pick && pick.def.kind === "vocab" && pick.def.d === "mix" ? (Math.random() < 0.5 ? "de" : "es") : null;
+  S.shown = false;
+  S.typed = null;
+  S.fresh = true;
+  S.tCard = now;
+  renderStudy();
+}
+/* Richtung einer Vokabelkarte: bei "mix" wird sie pro Anzeige zufällig gewählt (siehe nextCard) */
+function effDir(def) { return def.d === "mix" ? ((S && S.dir) || "es") : def.d; }
+function isTyped(def) {
+  if (def.kind === "vocab") return cfg.type && effDir(def) === "de";
+  if (def.kind === "conj") return cfg.type;
+  if (def.kind === "imp") return !!def.typed && !def.cloze;
+  return false;
+}
+function faces(def) {
+  var f = { label: "", front: "", sub: "", chip: "", back: "", target: "", speak: "", long: false };
+  if (def.kind === "vocab") {
+    var es = effDir(def) === "es";
+    f.label = es ? "Spanisch → Deutsch" : "Deutsch → Spanisch";
+    f.front = es ? def.es : def.de;
+    f.back = es ? def.de : def.es;
+    f.target = def.es;
+    f.speak = def.es;
+  } else if (def.kind === "conj") {
+    var sent = buildSentence(def);
+    var form = def.v[2][def.i];
+    f.target = form;
+    f.speak = sent.es;
+    if (cfg.vfmt === "satz") {
+      f.label = "Satz ergänzen · " + def.tense;
+      f.front = sent.gap;
+      f.sub = sent.de;
+      f.chip = def.v[0];
+      f.back = sent.es;
+    } else {
+      f.label = "Verb konjugieren · " + def.tense;
+      f.front = def.v[0];
+      f.sub = def.v[1];
+      f.chip = personDe(def);
+      f.back = def.v[0] === "gustar" ? form : PRON_ES[def.i].split(" / ")[0] + " " + form;
+    }
+  } else {
+    var dk = deckById(def.deck);
+    f.label = def.cloze ? "Lückentext" : (dk ? dk.name : "Karte");
+    f.front = def.front;
+    f.back = def.back;
+    f.target = def.back;
+  }
+  f.long = f.front.length > 26;
+  return f;
+}
+function gradeAny(typed, target) {
+  var vars = [target].concat(target.split(/\s*[\/;]\s*/)).map(function (v) { return v.replace(/\([^)]*\)/g, "").trim(); });
+  var best = "wrong";
+  vars.forEach(function (v) {
+    if (!v) return;
+    var g = grade(typed, v);
+    if (g === "ok") best = "ok";
+    else if (g === "accent" && best === "wrong") best = "accent";
+  });
+  return best;
+}
+function speak(text) {
+  try {
+    var u = new SpeechSynthesisUtterance(text);
+    var vs = window.speechSynthesis.getVoices(), v = null;
+    ["es-PE", "es-MX", "es-US", "es-CO", "es-AR", "es-ES"].forEach(function (l) {
+      if (!v) v = vs.filter(function (x) { return x.lang && x.lang.replace("_", "-") === l; })[0] || null;
+    });
+    if (!v) v = vs.filter(function (x) { return x.lang && x.lang.slice(0, 2) === "es"; })[0] || null;
+    u.lang = v ? v.lang : "es-ES";
+    if (v) u.voice = v;
+    u.rate = 0.9;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function reveal() {
+  if (!S || !S.cur || S.shown) return;
+  S.shown = true;
+  S.fresh = false;
+  S.pv = previews(S.cur.c, nowMs());
+  if (cfg.speak) speak(faces(S.cur.def).speak);
+  renderStudy();
+}
+function checkTyped(inp) {
+  var f = faces(S.cur.def);
+  var val = inp ? inp.value.trim() : "";
+  S.typed = { val: val, res: val ? gradeAny(val, f.target) : "skip" };
+  reveal();
+}
+
+function renderStudy() {
+  viewLearn.textContent = "";
+  var wrap = el("div", "learn");
+  var res = S.res, cn = res.counts, cur = S.cur;
+  var top = el("div", "qtop");
+  var quit = el("button", "qquit", "Beenden");
+  quit.type = "button";
+  quit.addEventListener("click", endStudy);
+  top.appendChild(quit);
+  var counts = el("div", "qcounts");
+  var kind = cur ? (!cur.c ? "n" : (cur.c.s === 2 ? "d" : "l")) : "";
+  [["n", "cn", cn.n], ["l", "cl", cn.l], ["d", "cd", cn.d]].forEach(function (x) {
+    counts.appendChild(el("span", x[1] + (kind === x[0] ? " cur" : ""), String(x[2])));
+  });
+  top.appendChild(counts);
+  var menu = el("button", "qmenu", "⋯");
+  menu.type = "button";
+  menu.setAttribute("aria-label", "Menü");
+  menu.addEventListener("click", studyMenu);
+  top.appendChild(menu);
+  wrap.appendChild(top);
+  var prog = el("div", "prog");
+  var fill = el("div", "fill");
+  var total = S.done + cn.n + cn.l + cn.d;
+  fill.style.width = (total ? Math.round(S.done / total * 100) : 100) + "%";
+  prog.appendChild(fill);
+  wrap.appendChild(prog);
+
+  if (!cur) { renderWait(wrap); viewLearn.appendChild(wrap); toTop(); return; }
+
+  var def = cur.def, f = faces(def), typed = isTyped(def);
+  var card = el("div", "qcard" + (S.fresh ? " pop" : ""));
+  var lab = el("div", "qlabelrow");
+  lab.appendChild(el("div", "qlabel", f.label + (def.cloze ? "" : "")));
+  if (f.speak && (def.kind !== "conj" || S.shown)) {
+    var sp = el("button", "spk", "🔊");
+    sp.type = "button";
+    sp.setAttribute("aria-label", "Vorlesen");
+    sp.addEventListener("click", function (e) { e.stopPropagation(); speak(f.speak); });
+    lab.appendChild(sp);
+  }
+  card.appendChild(lab);
+  card.appendChild(el("div", (def.kind === "imp" ? "qbig pl" : "qbig") + (f.long ? " long" : ""), f.front));
+  if (f.chip) card.appendChild(el("div", "qperson", f.chip));
+  if (f.sub) card.appendChild(el("div", "qsub", f.sub));
+
+  var inp = null;
+  if (typed && !S.shown) {
+    inp = el("input", "qinput");
+    inp.type = "text";
+    inp.setAttribute("autocapitalize", "off");
+    inp.setAttribute("autocorrect", "off");
+    inp.setAttribute("spellcheck", "false");
+    inp.setAttribute("lang", "es");
+    inp.placeholder = def.kind === "conj" ? "Verbform tippen" : "Auf Spanisch tippen";
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); checkTyped(inp); } });
+    card.appendChild(inp);
+    var acc = el("div", "accents");
+    ["á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡"].forEach(function (ch) {
+      var b = el("button", null, ch);
+      b.type = "button";
+      b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      b.addEventListener("click", function () {
+        var p = inp.selectionStart || inp.value.length;
+        inp.value = inp.value.slice(0, p) + ch + inp.value.slice(inp.selectionEnd || p);
+        inp.focus();
+        inp.setSelectionRange(p + 1, p + 1);
+      });
+      acc.appendChild(b);
+    });
+    card.appendChild(acc);
+  }
+  if (S.shown) {
+    var ans = el("div", "qans");
+    if (S.typed && S.typed.res !== "skip") {
+      var good = S.typed.res === "ok";
+      var msg = good ? "Richtig" : (S.typed.res === "accent" ? "Fast: Akzent oder Tilde fehlt" : "Nicht ganz");
+      ans.appendChild(el("div", "qres " + (good ? "good" : "bad"), msg + (good ? "" : " · deine Antwort: " + S.typed.val)));
+    }
+    ans.appendChild(el("div", (def.kind === "imp" ? "qbig pl" : "qbig") + (f.back.length > 26 ? " long" : ""), f.back));
+    if (def.kind === "vocab" && def.note) ans.appendChild(el("div", "qsub", def.note));
+    if (def.kind === "imp" && def.note) ans.appendChild(el("div", "qsub pl", def.note));
+    if (def.kind === "conj") ans.appendChild(conjBox(cardConj(def), def.v[0]));
+    if (def.kind === "vocab" && def.conj && (def.conj.pres || def.conj.past)) ans.appendChild(conjBox(def.conj, def.es));
+    card.appendChild(ans);
+  } else if (!typed) {
+    card.addEventListener("click", reveal);
+  }
+  wrap.appendChild(card);
+
+  var bar = el("div", "startbar");
+  if (!S.shown) {
+    if (typed) {
+      var row = el("div", "qrow");
+      var skip = el("button", "qbtn", "Weiß nicht");
+      skip.type = "button";
+      skip.addEventListener("click", function () { S.typed = { val: "", res: "skip" }; reveal(); });
+      var chk = el("button", "qbtn pri", "Prüfen");
+      chk.type = "button";
+      chk.addEventListener("click", function () { checkTyped(inp); });
+      row.appendChild(skip); row.appendChild(chk);
+      row.style.marginTop = "0";
+      bar.appendChild(row);
+    } else {
+      var show = el("button", "cta", "Antwort zeigen");
+      show.type = "button";
+      show.addEventListener("click", reveal);
+      bar.appendChild(show);
+    }
+  } else {
+    var sug = S.typed ? { ok: 3, accent: 2, wrong: 1 }[S.typed.res] : 0;
+    var rates = el("div", "rates");
+    [["Nochmal", 1], ["Schwer", 2], ["Gut", 3], ["Einfach", 4]].forEach(function (x) {
+      var b = el("button", "rb r" + x[1] + (sug === x[1] ? " sug" : ""));
+      b.type = "button";
+      b.appendChild(el("span", null, x[0]));
+      b.appendChild(el("small", null, S.pv[x[1] - 1]));
+      b.addEventListener("click", function () { rate(x[1]); });
+      rates.appendChild(b);
+    });
+    bar.appendChild(rates);
+  }
+  wrap.appendChild(bar);
+  viewLearn.appendChild(wrap);
+  toTop();
+  if (inp) inp.focus({ preventScroll: true });
+}
+
+function rate(r) {
+  if (!S || !S.cur || !S.shown) return;
+  var cur = S.cur, now = nowMs(), old = cur.c, def = cur.def, today = dayNum(now);
+  var rec = dayRec(today);
+  ensureBuried(today);
+  var snap = {
+    id: def.id, sib: def.sib, prev: old ? cloneCard(old) : null, day: today, rec: JSON.stringify(rec),
+    hadBury: Object.prototype.hasOwnProperty.call(SRS.buried.sibs, def.sib), bury: SRS.buried.sibs[def.sib], done: S.done
+  };
+  var nc = sched(old, r, now);
+  SRS.cards[def.id] = nc;
+  rec.r++;
+  rec.ms += Math.min(60000, Math.max(0, now - S.tCard));
+  if (r === 1) rec.ag = (rec.ag || 0) + 1;
+  if (!old || old.s === 0) rec.n++;
+  if (old && old.s === 2) { rec.rv++; if (r === 1) rec.rf++; }
+  SRS.buried.sibs[def.sib] = def.id;
+  S.undo.push(snap);
+  if (S.undo.length > 40) S.undo.shift();
+  S.done++;
+  saveSrs();
+  if (nc.sp && !(old && old.sp)) toast("Kartenfalle: nach 8 Fehlern pausiert");
+  nextCard();
+}
+function undo() {
+  if (!S) return;
+  var u = S.undo.pop();
+  if (!u) { toast("Nichts zum Rückgängigmachen"); return; }
+  if (u.prev) SRS.cards[u.id] = u.prev; else delete SRS.cards[u.id];
+  SRS.days[u.day] = JSON.parse(u.rec);
+  if (SRS.buried.day === u.day) {
+    if (u.hadBury) SRS.buried.sibs[u.sib] = u.bury; else delete SRS.buried.sibs[u.sib];
+  }
+  S.done = u.done;
+  S.pending = u.id;
+  saveSrs();
+  nextCard();
+}
+function studyMenu() {
+  if (!S) return;
+  var cur = S.cur, acts = [];
+  acts.push({ label: "Rückgängig" + (S.undo.length ? "" : " (nichts)"), fn: undo });
+  if (cur) {
+    acts.push({ label: "Karte vorlesen", fn: function () { speak(faces(cur.def).speak || faces(cur.def).back); } });
+    acts.push({ label: "Bis morgen zurückstellen", fn: function () { cardMark("bu"); } });
+    acts.push({ label: "Karte pausieren", fn: function () { cardMark("sp"); }, danger: true });
+  }
+  acts.push({ label: "Lernen beenden", fn: endStudy });
+  openSheet(null, acts);
+}
+function cardMark(what) {
+  var cur = S.cur, now = nowMs(), today = dayNum(now);
+  var c = SRS.cards[cur.def.id] || freshCard();
+  if (what === "bu") c.bu = today + 1; else c.sp = 1;
+  SRS.cards[cur.def.id] = c;
+  saveSrs();
+  toast(what === "bu" ? "Bis morgen zurückgestellt" : "Karte pausiert");
+  nextCard();
+}
+function renderWait(wrap) {
+  var res = S.res, box = el("div", "donebox");
+  if (res.learnLater.length) {
+    box.appendChild(el("div", "bigemoji", "⏳"));
+    box.appendChild(el("div", "dtitle", "Kurze Pause"));
+    box.appendChild(el("div", "dsub", "Die nächste Karte kommt in"));
+    var cd = el("div", "countdown", "");
+    box.appendChild(cd);
+    box.appendChild(el("div", "dsub small", "Etwas Abstand hilft beim Merken."));
+    var go = el("button", "cta", "Jetzt weiterlernen");
+    go.type = "button";
+    go.addEventListener("click", function () { S.force = true; nextCard(); });
+    box.appendChild(go);
+    var end = el("button", "cta sec", "Beenden");
+    end.type = "button";
+    end.addEventListener("click", endStudy);
+    box.appendChild(end);
+    var due = res.nextLearn;
+    function tick() {
+      var left = due - nowMs();
+      if (left <= 0) { nextCard(); return; }
+      var s = Math.ceil(left / 1000);
+      cd.textContent = s >= 3600 ? Math.floor(s / 3600) + ":" + ("0" + Math.floor(s % 3600 / 60)).slice(-2) + " Std" : Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2);
+    }
+    tick();
+    S.tmr = setInterval(tick, 1000);
+  } else {
+    var rec = SRS.days[res.today] || { r: 0, ms: 0, ag: 0 };
+    var empty = S.done === 0;
+    box.appendChild(el("div", "bigemoji", empty ? "🌿" : "🎉"));
+    box.appendChild(el("div", "dtitle", empty ? "Heute nichts fällig" : "Geschafft für heute"));
+    if (!empty) {
+      var acc = rec.r ? Math.round((rec.r - (rec.ag || 0)) / rec.r * 100) : 0;
+      box.appendChild(el("div", "dsub", plural(S.done, "Karte", "Karten") + " in dieser Runde · heute " + fmtMin(rec.ms) + " · " + acc + " % ohne Fehler"));
+    }
+    var tomorrow = 0;
+    Object.keys(SRS.cards).forEach(function (id) { var c = SRS.cards[id]; if (!c.sp && c.s === 2 && c.due === res.today + 1) tomorrow++; });
+    box.appendChild(el("div", "dsub small", "Morgen fällig: " + plural(tomorrow, "Wiederholung", "Wiederholungen")));
+    if (res.newc.length > res.counts.n) {
+      var more = el("button", "cta", "Noch 10 neue Karten");
+      more.type = "button";
+      more.addEventListener("click", function () { dayRec(res.today).x = (dayRec(res.today).x || 0) + 10; saveSrs(); nextCard(); });
+      box.appendChild(more);
+    }
+    var back = el("button", res.newc.length > res.counts.n ? "cta sec" : "cta", "Fertig");
+    back.type = "button";
+    back.addEventListener("click", endStudy);
+    box.appendChild(back);
+  }
+  wrap.appendChild(box);
+}
+document.addEventListener("keydown", function (e) {
+  if (!S || document.getElementById("sheet") || e.metaKey || e.ctrlKey || e.altKey) return;
+  var tag = (e.target && e.target.tagName) || "";
+  var inField = tag === "INPUT" || tag === "TEXTAREA";
+  if (!S.shown) {
+    if (!inField && (e.key === " " || e.key === "Enter") && S.cur && !isTyped(S.cur.def)) { e.preventDefault(); reveal(); }
+  } else if (!inField) {
+    if (e.key >= "1" && e.key <= "4") rate(parseInt(e.key, 10));
+    else if (e.key === " " || e.key === "Enter") { e.preventDefault(); rate(3); }
+  }
+  if (!inField && (e.key === "z" || e.key === "Z")) undo();
+});
+
+/* ----- Statistik ----- */
+function bars(vals, labels, cls) {
+  var max = Math.max.apply(null, vals.concat([1]));
+  var box = el("div", "barwrap " + (cls || ""));
+  var row = el("div", "bars");
+  vals.forEach(function (v) {
+    var c = el("div", "bc");
+    var i = el("i");
+    i.style.height = Math.round(v / max * 100) + "%";
+    i.title = String(v);
+    c.appendChild(i);
+    row.appendChild(c);
+  });
+  box.appendChild(row);
+  var lr = el("div", "blabels");
+  labels.forEach(function (l) { lr.appendChild(el("span", null, l)); });
+  box.appendChild(lr);
+  return box;
+}
+function statCard(title, sub) {
+  var c = el("div", "statcard");
+  c.appendChild(el("div", "stt", title));
+  if (sub) c.appendChild(el("div", "tsub", sub));
+  return c;
+}
+function learnStats(wrap) {
+  var parts = subHead("Statistik");
+  wrap.appendChild(parts[0]); wrap.appendChild(parts[1]);
+  var now = nowMs(), st = computeStats(now), today = dayNum(now);
+  var rec = SRS.days[today] || { r: 0, ms: 0, ag: 0 };
+  var tiles = el("div", "stiles");
+  function tile(v, l) { var t = el("div", "stile"); t.appendChild(el("b", null, String(v))); t.appendChild(el("span", null, l)); tiles.appendChild(t); }
+  tile(rec.r, "Heute");
+  tile(streakDays(today), "Tage in Folge");
+  tile(st.reviews, "Antworten gesamt");
+  var ret = st.rv30 ? Math.round((st.rv30 - st.rf30) / st.rv30 * 100) + " %" : "–";
+  tile(ret, "Behalten (30 Tage)");
+  wrap.appendChild(tiles);
+
+  var c1 = statCard("Fällig in den nächsten 14 Tagen", "Wiederholungen pro Tag");
+  var labels = [];
+  for (var i = 0; i < 14; i++) labels.push(WD[dayDate(today + i).getDay()]);
+  c1.appendChild(bars(st.fc, labels, "fc"));
+  c1.querySelector(".blabels span").className = "today";
+  wrap.appendChild(c1);
+
+  var c2 = statCard("Letzte 14 Tage", "Beantwortete Karten pro Tag");
+  var l2 = [];
+  for (var j = 13; j >= 0; j--) l2.push(WD[dayDate(today - j).getDay()]);
+  c2.appendChild(bars(st.hist, l2, "hist"));
+  wrap.appendChild(c2);
+
+  var c3 = statCard("Kartenbestand", plural(st.total, "Karte", "Karten") + " in aktiven Einstellungen");
+  var stack = el("div", "stack");
+  var segs = [["Neu", st.nw, "var(--blue)"], ["Lernen", st.learn, "var(--warn)"], ["Jung", st.young, "var(--good-lite)"], ["Reif", st.mature, "var(--good)"], ["Pausiert", st.susp, "var(--text-2)"]];
+  segs.forEach(function (s) {
+    if (!s[1]) return;
+    var i2 = el("i");
+    i2.style.width = (s[1] / Math.max(1, st.total) * 100) + "%";
+    i2.style.background = s[2];
+    stack.appendChild(i2);
+  });
+  c3.appendChild(stack);
+  var leg = el("div", "legend");
+  segs.forEach(function (s) {
+    var r = el("div", "lg");
+    var d = el("span", "dot");
+    d.style.background = s[2];
+    r.appendChild(d);
+    r.appendChild(el("span", "lgn", s[0]));
+    r.appendChild(el("span", "lgv", String(s[1])));
+    leg.appendChild(r);
+  });
+  c3.appendChild(leg);
+  c3.appendChild(el("p", "foot in", "Jung: Abstand unter 21 Tagen. Reif: ab 21 Tagen."));
+  wrap.appendChild(c3);
+}
+
+/* ----- Deck-Seite ----- */
+function deckCounts(id) {
+  var o = { nw: 0, learn: 0, young: 0, mature: 0, susp: 0 };
+  defsOf(id).forEach(function (df) {
+    var c = SRS.cards[df.id];
+    if (!c) o.nw++;
+    else if (c.sp) o.susp++;
+    else if (c.s === 2) { if (c.iv >= 21) o.mature++; else o.young++; }
+    else o.learn++;
+  });
+  return o;
+}
+function learnDeck(wrap) {
+  var deck = deckById(L.deck);
+  if (!deck) { goSub("home"); return; }
+  var parts = subHead(deck.emoji + " " + deck.name);
+  wrap.appendChild(parts[0]); wrap.appendChild(parts[1]);
+  var dc = deckCounts(deck.id);
+  var tiles = el("div", "stiles five");
+  [["Neu", dc.nw], ["Lernen", dc.learn], ["Jung", dc.young], ["Reif", dc.mature]].forEach(function (x) {
+    var t = el("div", "stile"); t.appendChild(el("b", null, String(x[1]))); t.appendChild(el("span", null, x[0])); tiles.appendChild(t);
+  });
+  wrap.appendChild(tiles);
+  var go = el("button", "cta", "Dieses Deck lernen");
+  go.type = "button";
+  go.style.marginTop = "16px";
+  go.addEventListener("click", function () { startStudy([deck.id]); });
+  wrap.appendChild(go);
+
+  if (deck.kind === "builtin") {
+    if (deck.id === "verben") {
+      var vs = sect("Inhalt");
+      vs.ul.appendChild(chkRow("Vokabeln: Bedeutung der Verben", null, cfg.verbs.kennen, function (v) { cfg.verbs.kennen = v; changed(); }));
+      vs.ul.appendChild(chkRow("Konjugation Gegenwart", "pro Person ein Satz oder eine Form", cfg.verbs.praesens, function (v) { cfg.verbs.praesens = v; changed(); }));
+      vs.ul.appendChild(chkRow("Konjugation Vergangenheit", null, cfg.verbs.past, function (v) { cfg.verbs.past = v; changed(); }));
+      vs.ul.appendChild(chkRow("Vergangenheit in Sätzen", "Beispielsätze zum Merken", cfg.topics.erzaehlen, function (v) { cfg.topics.erzaehlen = v; changed(); }));
+      wrap.appendChild(vs);
+      var vo = sect("Konjugation");
+      vo.ul.appendChild(segRow("Aufgabe", null, [["satz", "Satz ergänzen"], ["form", "Form nennen"]], cfg.vfmt, function (v) { cfg.vfmt = v; changed(); }));
+      vo.ul.appendChild(switchRow("vosotros abfragen", "Form für Spanien. In Südamerika unüblich.", cfg.vos, function (v) { cfg.vos = v; changed(); }));
+      wrap.appendChild(vo);
+    } else {
+      var cs = sect("Inhalt");
+      groupCats(groupById(deck.id)).forEach(function (cat) {
+        if (cat.quiz === false || cat.type === "verbs") return;
+        cs.ul.appendChild(chkRow(cat.title, plural(cat.items.length, "Eintrag", "Einträge"), cfg.topics[cat.id], function (v) { cfg.topics[cat.id] = v; changed(); }));
+      });
+      wrap.appendChild(cs);
+    }
+  } else {
+    var d = deck.d;
+    var os = sect("Optionen");
+    var nameLi = el("li", "srow col");
+    nameLi.appendChild(el("div", "rl", "Name"));
+    var ni = el("input", "qinput");
+    ni.type = "text";
+    ni.value = d.name;
+    ni.addEventListener("change", function () { d.name = ni.value.trim() || d.name; saveDecks(); });
+    nameLi.appendChild(ni);
+    os.ul.appendChild(nameLi);
+    os.ul.appendChild(switchRow("Auch Rückseite → Vorderseite", "Jede Karte zusätzlich in Gegenrichtung", !!d.reverse, function (v) { d.reverse = v; saveDecks(); invalidateDefs(); }));
+    os.ul.appendChild(switchRow("Antwort tippen", "Rückseite eintippen statt aufdecken", !!d.typed, function (v) { d.typed = v; saveDecks(); invalidateDefs(); }));
+    wrap.appendChild(os);
+  }
+  function changed() { invalidateDefs(); if (deck.kind === "builtin") saveCfg(); }
+
+  var ac = sect("Verwalten");
+  if (dc.susp) ac.ul.appendChild(actRow(plural(dc.susp, "pausierte Karte", "pausierte Karten") + " wieder aktivieren", function () {
+    defsOf(deck.id).forEach(function (df) { var c = SRS.cards[df.id]; if (c && c.sp) { delete c.sp; c.l = 0; if (c.s === 0 && !c.r) delete SRS.cards[df.id]; } });
+    saveSrs(); toast("Karten aktiviert"); rerender();
+  }));
+  ac.ul.appendChild(actRow("Fortschritt zurücksetzen", function () {
+    confirmSheet("Fortschritt zurücksetzen?", "Alle Karten dieses Decks gelten wieder als neu. Das lässt sich nicht rückgängig machen.", "Zurücksetzen", function () {
+      defsOf(deck.id).forEach(function (df) { delete SRS.cards[df.id]; });
+      saveSrs(); toast("Zurückgesetzt"); rerender();
+    });
+  }, true));
+  if (deck.kind === "import") ac.ul.appendChild(actRow("Deck löschen", function () {
+    confirmSheet("Deck löschen?", "„" + deck.d.name + "“ und der Lernfortschritt dazu werden entfernt.", "Löschen", function () {
+      var pre = "i:" + deck.d.id + ":";
+      Object.keys(SRS.cards).forEach(function (k) { if (k.indexOf(pre) === 0) delete SRS.cards[k]; });
+      DECKS = DECKS.filter(function (x) { return x.id !== deck.d.id; });
+      invalidateDefs(); saveSrs(); saveDecks(); toast("Deck gelöscht"); goSub("home");
+    });
+  }, true));
+  wrap.appendChild(ac);
+}
+
+/* ----- Einstellungen ----- */
+function backupObj() { return { app: "spanisch-peru", v: 1, saved: nowMs(), cfg: cfg, srs: SRS, decks: DECKS }; }
+function backupText() { return JSON.stringify(backupObj()); }
+function downloadText(name, text) {
+  try {
+    var b = new Blob([text], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); URL.revokeObjectURL(a.href); }, 800);
+    return true;
+  } catch (e) { return false; }
+}
+function copyText(text, ok) {
+  function fallback() {
+    var ta = el("textarea", "qta");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;left:0;top:0;opacity:0.01;height:40px";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var good = false;
+    try { good = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    if (good) { ok(); } else { toast("Kopieren nicht möglich – nutze „Als Datei sichern“"); }
+  }
+  try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (e) { fallback(); }
+}
+function restoreBackup(txt) {
+  var o;
+  try { o = JSON.parse(txt); } catch (e) { return false; }
+  if (!o || o.app !== "spanisch-peru" || !o.srs || !o.srs.cards) return false;
+  if (o.cfg) { for (var k in o.cfg) cfg[k] = o.cfg[k]; }
+  SRS.cards = o.srs.cards; SRS.days = o.srs.days || {}; SRS.buried = o.srs.buried || { day: -1, sibs: {} };
+  SRS.meta = o.srs.meta || { start: nowMs(), lastBackup: 0 };
+  DECKS = o.decks || [];
+  invalidateDefs();
+  dirtyCfg = dirtySrs = dirtyDecks = true;
+  flush();
+  loadCfgDefaults();
+  return true;
+}
+function loadCfgDefaults() {
+  if (cfg.dir !== "es" && cfg.dir !== "de") cfg.dir = "mix";
+  DATA.forEach(function (c) { if (cfg.topics[c.id] === undefined) cfg.topics[c.id] = true; });
+  GROUPS.forEach(function (g) { if (cfg.deckOn[g.id] === undefined) cfg.deckOn[g.id] = g.id !== "schimpfen"; });
+}
+function restoreSheet() {
+  closeSheet();
+  var ov = el("div", "sheetov");
+  ov.id = "sheet";
+  var p = el("div", "sheet");
+  p.appendChild(el("div", "sheett", "Sicherung einspielen"));
+  p.appendChild(el("div", "sheetn", "Wähle eine Sicherungsdatei oder füge den kopierten Text ein. Aktueller Fortschritt wird ersetzt."));
+  var file = el("input");
+  file.type = "file";
+  file.accept = ".json,application/json,text/plain";
+  var ta = el("textarea", "qta");
+  ta.placeholder = "Sicherungstext hier einfügen";
+  file.addEventListener("change", function () {
+    var f = file.files && file.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () { ta.value = String(rd.result || ""); };
+    rd.readAsText(f);
+  });
+  p.appendChild(file);
+  p.appendChild(ta);
+  var go = el("button", "sheetb danger", "Einspielen");
+  go.type = "button";
+  go.addEventListener("click", function () {
+    if (restoreBackup(ta.value)) { closeSheet(); toast("Sicherung eingespielt"); renderLearn(); }
+    else toast("Das ist keine gültige Sicherung");
+  });
+  var c = el("button", "sheetb cancel", "Abbrechen");
+  c.type = "button";
+  c.addEventListener("click", closeSheet);
+  p.appendChild(go); p.appendChild(c);
+  ov.addEventListener("click", function (e) { if (e.target === ov) closeSheet(); });
+  ov.appendChild(p);
+  document.body.appendChild(ov);
+}
+function learnSettings(wrap) {
+  var parts = subHead("Einstellungen");
+  wrap.appendChild(parts[0]); wrap.appendChild(parts[1]);
+  var lim = sect("Pro Tag", "Das Limit für neue Karten gilt für alle Decks zusammen. Wer täglich 20 neue Karten lernt, hat nach einem Monat rund 600 Karten im Kopf.");
+  lim.ul.appendChild(stepRow("Neue Karten", null, [5, 10, 15, 20, 30, 50, 100], cfg.newPerDay, String, function (v) { cfg.newPerDay = v; saveCfg(); }));
+  lim.ul.appendChild(stepRow("Wiederholungen (max.)", null, [50, 100, 200, 500, 999], cfg.revPerDay, String, function (v) { cfg.revPerDay = v; saveCfg(); }));
+  wrap.appendChild(lim);
+
+  var ca = sect("Karten");
+  ca.ul.appendChild(segRow("Richtung", "gilt für die eingebauten Decks", [["es", "ES → DE"], ["de", "DE → ES"], ["mix", "Gemischt"]], cfg.dir, function (v) { cfg.dir = v; invalidateDefs(); saveCfg(); }));
+  ca.ul.appendChild(switchRow("Antwort tippen", "Bei Deutsch → Spanisch und Konjugation", cfg.type, function (v) { cfg.type = v; saveCfg(); }));
+  ca.ul.appendChild(switchRow("Spanisch vorlesen", "Beim Aufdecken der Antwort", cfg.speak, function (v) { cfg.speak = v; saveCfg(); if (v) speak("Hola"); }));
+  wrap.appendChild(ca);
+
+  var wd = sect("Wiederholung", "Lernschritte gelten für neue und vergessene Karten, bevor sie in den Tagesrhythmus wechseln. Der Faktor streckt oder staucht alle Abstände.");
+  wd.ul.appendChild(segRow("Lernschritte", null, [["short", "1 Min"], ["std", "1 · 10 Min"], ["long", "1 · 10 · 60"]], cfg.steps, function (v) { cfg.steps = v; saveCfg(); }));
+  wd.ul.appendChild(segRow("Abstände", null, [[0.8, "Kürzer"], [1, "Normal"], [1.2, "Länger"]], cfg.ivm, function (v) { cfg.ivm = v; saveCfg(); }));
+  wrap.appendChild(wd);
+
+  var last = SRS.meta.lastBackup ? new Date(SRS.meta.lastBackup).toLocaleDateString("de-DE") : "noch nie";
+  var da = sect("Daten", "Dein Fortschritt liegt nur in diesem Browser. Sichere ihn ab und zu, vor allem vor einem Gerätewechsel. Letzte Sicherung: " + last + ".");
+  da.ul.appendChild(actRow("Als Datei sichern", function () {
+    SRS.meta.lastBackup = nowMs(); saveSrs();
+    var ok = downloadText("spanisch-sicherung-" + new Date().toISOString().slice(0, 10) + ".json", backupText());
+    toast(ok ? "Sicherung wird geladen" : "Download nicht möglich – nutze „Kopieren“");
+  }));
+  da.ul.appendChild(actRow("Sicherung kopieren", function () {
+    var txt = backupText();
+    copyText(txt, function () { SRS.meta.lastBackup = nowMs(); saveSrs(); toast("Kopiert. In Notizen einfügen."); });
+  }));
+  da.ul.appendChild(actRow("Sicherung einspielen", restoreSheet));
+  da.ul.appendChild(actRow("Gesamten Lernfortschritt löschen", function () {
+    confirmSheet("Alles löschen?", "Fortschritt, Statistik und importierte Decks werden entfernt. Das lässt sich nicht rückgängig machen.", "Alles löschen", function () {
+      SRS.cards = {}; SRS.days = {}; SRS.buried = { day: -1, sibs: {} }; DECKS = [];
+      invalidateDefs(); dirtySrs = dirtyDecks = true; flush(); toast("Gelöscht"); goSub("home");
+    });
+  }, true));
+  wrap.appendChild(da);
+}
+
+/* ----- Anki-Import ----- */
+var SEPS = { tab: "\t", comma: ",", semicolon: ";", space: " ", pipe: "|", colon: ":" };
+function parseDelim(text, sep) {
+  var rows = [], row = [], f = "", q = false, i = 0, n = text.length;
+  while (i < n) {
+    var ch = text.charAt(i);
+    if (q) {
+      if (ch === '"') {
+        if (text.charAt(i + 1) === '"') { f += '"'; i += 2; continue; }
+        q = false; i++; continue;
+      }
+      f += ch; i++; continue;
+    }
+    if (ch === '"' && f === "") { q = true; i++; continue; }
+    if (ch === sep) { row.push(f); f = ""; i++; continue; }
+    if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text.charAt(i + 1) === "\n") i++;
+      row.push(f); rows.push(row); row = []; f = ""; i++; continue;
+    }
+    f += ch; i++;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(function (r) { return !(r.length === 1 && r[0].trim() === ""); });
+}
+function parseAnki(raw) {
+  var text = raw.replace(/^﻿/, "");
+  var meta = { sep: null, html: null, tags: -1, guid: -1, notetype: -1, deck: -1 };
+  var pos = 0, lines = text.split("\n");
+  for (var i = 0; i < lines.length; i++) {
+    var ln = lines[i].replace(/\r$/, "");
+    if (ln.charAt(0) !== "#") break;
+    pos += lines[i].length + 1;
+    var m = /^#\s*([a-z ]+?)\s*:\s*(.*)$/i.exec(ln);
+    if (!m) continue;
+    var key = m[1].toLowerCase(), val = m[2].trim();
+    if (key === "separator") {
+      var lv = val.toLowerCase();
+      meta.sep = SEPS[lv] !== undefined ? SEPS[lv] : (val.length === 1 ? val : null);
+    } else if (key === "html") meta.html = val.toLowerCase() === "true";
+    else if (key === "tags column") meta.tags = parseInt(val, 10) - 1;
+    else if (key === "guid column") meta.guid = parseInt(val, 10) - 1;
+    else if (key === "notetype column") meta.notetype = parseInt(val, 10) - 1;
+    else if (key === "deck column") meta.deck = parseInt(val, 10) - 1;
+  }
+  var body = text.slice(pos);
+  if (!meta.sep) {
+    var sample = body.split("\n").filter(function (l) { return l.trim(); }).slice(0, 20);
+    var best = null, bestScore = 0;
+    ["\t", ";", ",", "|"].forEach(function (s) {
+      var cnt = sample.map(function (l) { return l.split(s).length - 1; });
+      var withS = cnt.filter(function (x) { return x > 0; }).length;
+      var score = withS / Math.max(1, sample.length) + (s === "\t" ? 0.2 : 0);
+      if (withS && score > bestScore) { bestScore = score; best = s; }
+    });
+    meta.sep = best || "\t";
+  }
+  meta.rows = parseDelim(body, meta.sep);
+  return meta;
+}
+var HEADW = /^(front|back|vorderseite|rückseite|rueckseite|frage|antwort|question|answer|term|definition|wort|spanisch|deutsch|spanish|german|english|englisch|español|espanol|notiz|notizen|notes?|tags?|extra|text|vokabel|übersetzung|uebersetzung|translation)$/i;
+function cleanText(s) {
+  if (!s) return "";
+  if (/<[a-z!\/]|&[a-z#0-9]+;|\[sound:/i.test(s)) {
+    s = s.replace(/\[sound:[^\]]*\]/g, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(div|p|li|tr|h\d)>/gi, "\n").replace(/<img[^>]*>/gi, " ");
+    try { s = new DOMParser().parseFromString(s, "text/html").body.textContent || ""; } catch (e) {}
+  }
+  return s.replace(/ /g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function special(meta, ci) { return ci === meta.tags || ci === meta.guid || ci === meta.notetype || ci === meta.deck; }
+function setupImport(text, fname) {
+  var meta = parseAnki(text);
+  var rows = meta.rows, cols = 0;
+  rows.forEach(function (r) { if (r.length > cols) cols = r.length; });
+  if (!rows.length || cols < 1) return { err: "Keine Karten erkannt. Prüfe die Datei." };
+  var free = [];
+  for (var c = 0; c < cols; c++) if (!special(meta, c)) free.push(c);
+  var first = rows[0].map(function (x) { return cleanText(x); });
+  var header = first.length >= 2 && HEADW.test(first[free[0]] || "") && HEADW.test(first[free[1]] || "");
+  var name = (fname || "Importiertes Deck").replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").trim() || "Importiertes Deck";
+  return { meta: meta, rows: rows, cols: cols, free: free, front: free[0], back: free.length > 1 ? free[1] : -1, note: -1, header: header, name: name, reverse: false, typed: false };
+}
+function buildImport(im) {
+  var out = [], seen = {}, dup = 0, empty = 0, cloze = 0, start = im.header ? 1 : 0;
+  for (var i = start; i < im.rows.length; i++) {
+    var r = im.rows[i];
+    var f = cleanText(r[im.front]), b = im.back >= 0 ? cleanText(r[im.back]) : "", n = im.note >= 0 ? cleanText(r[im.note]) : "";
+    var isCloze = clozeParts(f).length > 0;
+    if (!f || (!b && !isCloze)) { empty++; continue; }
+    var key = f + "\u0001" + b;
+    if (seen[key]) { dup++; continue; }
+    seen[key] = 1;
+    if (isCloze) cloze++;
+    out.push([f, b, n]);
+  }
+  return { cards: out, dup: dup, empty: empty, cloze: cloze };
+}
+function learnImport(wrap) {
+  var parts = subHead("Anki-Deck importieren");
+  wrap.appendChild(parts[0]); wrap.appendChild(parts[1]);
+  var im = L.imp;
+  if (!im) {
+    var intro = sect(null, "In Anki: Deck wählen, Datei → Exportieren, Format „Notizen als Text“ (.txt). Auch CSV und TSV aus Excel oder Quizlet funktionieren. Reine Anki-Pakete (.apkg) kann ich nicht lesen.");
+    var fileLi = el("li", "srow col");
+    var lab = el("label", "filebtn", "Datei auswählen");
+    var file = el("input");
+    file.type = "file";
+    file.accept = ".txt,.csv,.tsv,.tab,text/plain,text/csv,text/tab-separated-values";
+    lab.appendChild(file);
+    fileLi.appendChild(lab);
+    intro.ul.appendChild(fileLi);
+    wrap.appendChild(intro);
+    var pasteS = sect("Oder Text einfügen");
+    var pl = el("li", "srow col");
+    var ta = el("textarea", "qta");
+    ta.placeholder = "Eine Karte pro Zeile: Vorderseite, Tab oder Semikolon, Rückseite";
+    pl.appendChild(ta);
+    var pb = el("button", "cta sec", "Weiter");
+    pb.type = "button";
+    pb.style.marginTop = "8px";
+    pb.addEventListener("click", function () { tryImport(ta.value, "Eingefügte Karten"); });
+    pl.appendChild(pb);
+    pasteS.ul.appendChild(pl);
+    wrap.appendChild(pasteS);
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0];
+      if (!f) return;
+      if (/\.(apkg|colpkg|zip)$/i.test(f.name)) { toast("Bitte als „Notizen als Text“ exportieren, nicht als .apkg"); return; }
+      var rd = new FileReader();
+      rd.onload = function () { tryImport(String(rd.result || ""), f.name); };
+      rd.onerror = function () { toast("Datei konnte nicht gelesen werden"); };
+      rd.readAsText(f);
+    });
+    return;
+  }
+  var res = buildImport(im);
+  var sum = el("div", "statcard");
+  sum.appendChild(el("div", "stt", plural(res.cards.length, "Karte", "Karten") + " erkannt"));
+  var det = [];
+  if (res.cloze) det.push(plural(res.cloze, "Lückentext", "Lückentexte"));
+  if (res.dup) det.push(res.dup + " doppelt übersprungen");
+  if (res.empty) det.push(plural(res.empty, "unvollständige Zeile", "unvollständige Zeilen") + " übersprungen");
+  sum.appendChild(el("div", "tsub", det.length ? det.join(" · ") : "Alles in Ordnung"));
+  wrap.appendChild(sum);
+
+  var o = sect("Zuordnung");
+  var nameLi = el("li", "srow col");
+  nameLi.appendChild(el("div", "rl", "Deckname"));
+  var ni = el("input", "qinput");
+  ni.type = "text";
+  ni.value = im.name;
+  ni.addEventListener("input", function () { im.name = ni.value; });
+  nameLi.appendChild(ni);
+  o.ul.appendChild(nameLi);
+  function colSel(label, key, optional) {
+    var li = el("li", "srow");
+    li.appendChild(el("div", "rl", label));
+    var sel = el("select", "sel");
+    if (optional) { var o0 = el("option", null, "Keine"); o0.value = "-1"; sel.appendChild(o0); }
+    im.free.forEach(function (ci) {
+      var smp = cleanText((im.rows[im.header ? 1 : 0] || [])[ci] || "").replace(/\s+/g, " ");
+      var op = el("option", null, "Spalte " + (ci + 1) + (smp ? ": " + (smp.length > 18 ? smp.slice(0, 18) + "…" : smp) : ""));
+      op.value = String(ci);
+      sel.appendChild(op);
+    });
+    sel.value = String(im[key]);
+    sel.addEventListener("change", function () { im[key] = parseInt(sel.value, 10); rerender(); });
+    li.appendChild(sel);
+    return li;
+  }
+  o.ul.appendChild(colSel("Vorderseite", "front", false));
+  o.ul.appendChild(colSel("Rückseite", "back", true));
+  o.ul.appendChild(colSel("Notiz", "note", true));
+  o.ul.appendChild(switchRow("Erste Zeile ist Kopfzeile", null, im.header, function (v) { im.header = v; rerender(); }));
+  o.ul.appendChild(switchRow("Auch Rückseite → Vorderseite", "Jede Karte zusätzlich umgekehrt", im.reverse, function (v) { im.reverse = v; }));
+  o.ul.appendChild(switchRow("Antwort tippen", "Rückseite eintippen statt aufdecken", im.typed, function (v) { im.typed = v; }));
+  wrap.appendChild(o);
+
+  var pv = sect("Vorschau");
+  res.cards.slice(0, 5).forEach(function (cd) {
+    var li = el("li", "srow col prev");
+    li.appendChild(el("div", "pl", cd[0].length > 120 ? cd[0].slice(0, 120) + "…" : cd[0]));
+    if (cd[1]) li.appendChild(el("div", "tsub pl", cd[1].length > 120 ? cd[1].slice(0, 120) + "…" : cd[1]));
+    pv.ul.appendChild(li);
+  });
+  if (!res.cards.length) pv.ul.appendChild(srow("Keine gültigen Karten", "Prüfe die Spaltenzuordnung.", null));
+  wrap.appendChild(pv);
+
+  var bar = el("div", "startbar");
+  var row = el("div", "qrow");
+  row.style.marginTop = "0";
+  var cancel = el("button", "qbtn", "Abbrechen");
+  cancel.type = "button";
+  cancel.addEventListener("click", function () { L.imp = null; goSub("home"); });
+  var ok = el("button", "qbtn pri", res.cards.length ? "Importieren (" + res.cards.length + ")" : "Nichts zu importieren");
+  ok.type = "button";
+  ok.disabled = !res.cards.length;
+  ok.addEventListener("click", function () { doImport(im, res); });
+  row.appendChild(cancel); row.appendChild(ok);
+  bar.appendChild(row);
+  wrap.appendChild(bar);
+  document.body.classList.add("settingsview");
+}
+function tryImport(text, fname) {
+  if (!text || !text.trim()) { toast("Keine Daten"); return; }
+  var im = setupImport(text, fname);
+  if (im.err) { toast(im.err); return; }
+  L.imp = im;
+  renderLearn();
+}
+function doImport(im, res) {
+  var id = "d" + nowMs().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  var deck = { id: id, name: (im.name || "").trim() || "Importiertes Deck", cards: res.cards, reverse: !!im.reverse, typed: !!im.typed, on: true, added: nowMs() };
+  DECKS.push(deck);
+  try { localStorage.setItem(KEY_DECKS, JSON.stringify(DECKS)); }
+  catch (e) { DECKS.pop(); toast("Zu groß für den Speicher des Browsers"); return; }
+  dirtyDecks = false;
+  invalidateDefs();
+  L.imp = null;
+  toast(plural(res.cards.length, "Karte", "Karten") + " importiert");
+  goSub("home");
+}
+
+var LS_LEG = "spanisch-peru-lernen-legacy";
+var lcfg = { dir: "mix", count: "10", topics: {}, verbs: { kennen: true, praesens: true, past: false }, vos: false, vfmt: "satz" };
+var LQ = null;
+
+function legLoadCfg() {
+  try {
+    var r = JSON.parse(localStorage.getItem(LS_LEG) || "null");
+    if (r) {
+      if (r.dir) lcfg.dir = r.dir;
+      if (r.count) lcfg.count = r.count;
+      if (r.topics) lcfg.topics = r.topics;
+      if (r.verbs) { for (var k in r.verbs) { lcfg.verbs[k] = !!r.verbs[k]; } }
+      if (r.vos !== undefined) lcfg.vos = !!r.vos;
+      if (r.vfmt) lcfg.vfmt = r.vfmt;
+    }
+  } catch (e) {}
+  DATA.forEach(function (c) { if (lcfg.topics[c.id] === undefined) lcfg.topics[c.id] = true; });
+}
+function legSaveCfg() {
+  try { localStorage.setItem(LS_LEG, JSON.stringify(lcfg)); } catch (e) {}
+}
+
+function lpersons() { return lcfg.vos ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 5]; }
+
+function lconjBox(cj, inf) {
+  var box = el("div", "qconj");
+  var labels = inf === "gustar"
+    ? ["a mí", "a ti", "a él / ella / usted", "a nosotros", "a vosotros · Spanien", "a ellos / ellas / ustedes"]
+    : ["yo", "tú", "él / ella / usted", "nosotros", "vosotros · Spanien", "ellos / ellas / ustedes"];
+  [["Gegenwart", cj.pres], ["Vergangenheit", cj.past]].forEach(function (T) {
+    if (!T[1]) return;
+    if (T[0] === "Vergangenheit" && cj.pres && !lcfg.verbs.past) return;
+    box.appendChild(el("div", "qlabel", "Konjugation · " + T[0]));
+    var grid = el("div", "conj");
+    [0, 1, 2, 3, 4, 5].forEach(function (i) {
+      var c = el("div", i === 4 ? "cell spain" : "cell");
+      c.appendChild(el("span", "pr", labels[i]));
+      c.appendChild(el("span", "fm", T[1][i]));
+      grid.appendChild(c);
+    });
+    box.appendChild(grid);
+  });
+  return box;
+}
+
+function legPool() {
+  var pool = [], seen = {};
+  function key(x) { return x.toLowerCase().replace(/[.¿?¡!…]/g, "").trim(); }
+  if (lcfg.verbs.kennen) verbVocab().forEach(function (c) { seen[key(c.es)] = 1; pool.push(c); });
+  DATA.forEach(function (cat) {
+    if (!lcfg.topics[cat.id] || cat.quiz === false || cat.type === "verbs") return;
+    cat.items.forEach(function (it) {
+      var k = key(it[0]);
+      if (seen[k]) return;
+      seen[k] = 1;
+      pool.push({ t: "card", es: it[0], de: it[1], note: it[3] });
+    });
+  });
+  [["praesens", "verben", "Gegenwart"], ["past", "verben_v", "Vergangenheit"]].forEach(function (L) {
+    if (!lcfg.verbs[L[0]]) return;
+    catById(L[1]).items.forEach(function (v) {
+      lpersons().forEach(function (i) { pool.push({ t: "conj", v: v, i: i, tense: L[2] }); });
+    });
+  });
+  return pool;
+}
+function legCards() {
+  var pool = shuffle(legPool());
+  var n = lcfg.count === "all" ? pool.length : Math.min(parseInt(lcfg.count, 10), pool.length);
+  return pool.slice(0, n);
+}
+
+
+var legOpen = {};
+function legSettings0() {
+  LQ = null;
+  document.body.classList.remove("quizzing");
+  document.body.classList.add("settingsview");
+  viewLearn.textContent = "";
+  var wrap = el("div", "learn");
+  var cta = el("button", "cta");
+  cta.type = "button";
+  var syncers = [];
+
+  function updateStart() {
+    var total = legPool().length;
+    var n = lcfg.count === "all" ? total : Math.min(parseInt(lcfg.count, 10), total);
+    cta.disabled = total === 0;
+    cta.textContent = total === 0 ? "Thema wählen" : "Starten · " + n + (n === 1 ? " Karte" : " Karten");
+  }
+  function sync() {
+    syncers.forEach(function (f) { f(); });
+    updateStart();
+  }
+  function swEl() {
+    var x = el("span", "sw");
+    x.setAttribute("aria-hidden", "true");
+    return x;
+  }
+  function chkRow(ul, label, sub, count, get, set) {
+    var li = el("li", "topic");
+    var b = el("button", "trow");
+    b.type = "button";
+    b.setAttribute("role", "checkbox");
+    var chk = el("span", "chk");
+    chk.innerHTML = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>';
+    b.appendChild(chk);
+    var tl = el("span", "tl");
+    tl.appendChild(el("span", null, label));
+    if (sub) tl.appendChild(el("span", "tsub", sub));
+    b.appendChild(tl);
+    var tc = el("span", "tc");
+    b.appendChild(tc);
+    b.addEventListener("click", function () { set(!get()); legSaveCfg(); sync(); });
+    li.appendChild(b);
+    ul.appendChild(li);
+    syncers.push(function () {
+      b.setAttribute("aria-checked", String(!!get()));
+      tc.textContent = count ? String(count()) : "";
+    });
+  }
+  /* Kategorie: eingeklappt, Schalter im Kopf, Unterpunkte als Häkchen */
+  var CH = '<svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';
+  function group(ul, id, title, defs, after) {
+    var li = el("li", "grp");
+    var head = el("div", "ghd");
+    var hb = el("button", "gbtn");
+    hb.type = "button";
+    var chev = el("span", "gchev");
+    chev.innerHTML = CH;
+    hb.appendChild(chev);
+    var tl = el("span", "tl");
+    tl.appendChild(el("span", null, title));
+    var sum = el("span", "tsub");
+    tl.appendChild(sum);
+    hb.appendChild(tl);
+    head.appendChild(hb);
+    var gb = el("button", "hsw");
+    gb.type = "button";
+    gb.setAttribute("role", "switch");
+    gb.setAttribute("aria-label", title + ": alles an oder aus");
+    gb.appendChild(swEl());
+    head.appendChild(gb);
+    li.appendChild(head);
+
+    var body = el("div", "gbody");
+    var inner = el("ul", "gsub");
+    defs.forEach(function (d) { chkRow(inner, d.label, d.sub, d.count, d.get, d.set); });
+    if (after) after(inner, body);
+    body.insertBefore(inner, body.firstChild);
+    li.appendChild(body);
+    ul.appendChild(li);
+
+    function applyOpen() {
+      var o = legOpen[id] !== false;
+      li.classList.toggle("open", o);
+      body.hidden = !o;
+      hb.setAttribute("aria-expanded", String(o));
+    }
+    hb.addEventListener("click", function () { legOpen[id] = legOpen[id] === false; applyOpen(); });
+    gb.addEventListener("click", function () {
+      var on = !defs.some(function (d) { return !!d.get(); });
+      defs.forEach(function (d) { d.set(on ? d.def !== false : false); });
+      legSaveCfg();
+      sync();
+    });
+    applyOpen();
+    syncers.push(function () {
+      var n = defs.filter(function (d) { return !!d.get(); }).length;
+      gb.setAttribute("aria-checked", String(n > 0));
+      sum.textContent = n === 0 ? "Aus" : (n === defs.length ? (n === 1 ? "An" : "Alles an") : n + " von " + defs.length + " an");
+    });
+  }
+
+  /* 1. Richtung und Anzahl */
+  var s1 = el("section");
+  s1.appendChild(el("h2", null, "Richtung"));
+  s1.appendChild(seg([["de-es", "DE → ES"], ["es-de", "ES → DE"], ["mix", "Gemischt"]], lcfg.dir, "Richtung", function (v) { lcfg.dir = v; legSaveCfg(); }));
+  wrap.appendChild(s1);
+
+  var s2 = el("section");
+  s2.appendChild(el("h2", null, "Anzahl Karten"));
+  s2.appendChild(seg([["10", "10"], ["20", "20"], ["all", "Alle"]], lcfg.count, "Anzahl", function (v) { lcfg.count = v; legSaveCfg(); updateStart(); }));
+  wrap.appendChild(s2);
+
+  /* 2. Inhalte: Kategorien eingeklappt */
+  var st = el("section");
+  st.appendChild(el("h2", null, "Inhalte"));
+  var gul = el("ul");
+  var ez = catById("erzaehlen");
+  group(gul, "verben", "Verben", [
+    { label: "Verben kennen", sub: "Infinitiv und Bedeutung", count: function () { return verbVocab().length; },
+      get: function () { return lcfg.verbs.kennen; }, set: function (v) { lcfg.verbs.kennen = v; } },
+    { label: "Gegenwart", sub: "Verbform in einen Satz einsetzen", count: function () { return catById("verben").items.length * lpersons().length; },
+      get: function () { return lcfg.verbs.praesens; }, set: function (v) { lcfg.verbs.praesens = v; } },
+    { label: "Vergangenheit", sub: "Schwerer. Erst, wenn Gegenwart sitzt", count: function () { return catById("verben_v").items.length * lpersons().length; },
+      def: false, get: function () { return lcfg.verbs.past; }, set: function (v) { lcfg.verbs.past = v; } },
+    { label: "Sätze zur Vergangenheit", sub: "Fertige Sätze zum Erzählen", count: function () { return ez.items.length; },
+      get: function () { return !!lcfg.topics.erzaehlen; }, set: function (v) { lcfg.topics.erzaehlen = v; } }
+  ], function (inner, body) {
+    chkRow(inner, "vosotros abfragen", "Nur Spanien. In Südamerika: ustedes", null,
+      function () { return lcfg.vos; }, function (v) { lcfg.vos = v; });
+    var ex = el("div", "gextra");
+    ex.appendChild(el("h2", "sublabel", "Aufgabe bei Konjugation"));
+    ex.appendChild(seg([["satz", "Satz ergänzen"], ["form", "Nur Verbform"]], lcfg.vfmt, "Aufgabe bei Gegenwart und Vergangenheit", function (v) { lcfg.vfmt = v; legSaveCfg(); }));
+    ex.appendChild(el("p", "hint", "Satz ergänzen: Du siehst einen deutschen Satz und setzt im spanischen Satz die Verbform ein."));
+    body.appendChild(ex);
+  });
+
+  var topicCats = DATA.filter(function (c) { return c.quiz !== false && c.type !== "verbs" && c.id !== "erzaehlen"; });
+  GROUPS.forEach(function (g) {
+    var cats = topicCats.filter(function (c) { return c.group === g.id; });
+    if (!cats.length) return;
+    group(gul, g.id, g.title, cats.map(function (cat) {
+      return { label: cat.title, count: function () { return cat.items.length; },
+        get: function () { return !!lcfg.topics[cat.id]; }, set: function (v) { lcfg.topics[cat.id] = v; } };
+    }));
+  });
+  st.appendChild(gul);
+  wrap.appendChild(st);
+
+  /* feste Start-Leiste unten */
+  cta.addEventListener("click", function () {
+    var cards = legCards();
+    if (cards.length) legStart(cards);
+  });
+  var bar = el("div", "startbar");
+  bar.appendChild(cta);
+  wrap.appendChild(bar);
+  viewLearn.appendChild(wrap);
+  sync();
+}
+
+function legStart(cards) {
+  cards.forEach(function (c) {
+    c.dir = lcfg.dir === "mix" ? (Math.random() < 0.5 ? "de-es" : "es-de") : lcfg.dir;
+    c.miss = false;
+  });
+  LQ = { queue: cards.slice(), total: cards.length, resolved: 0, first: 0, missed: [] };
+  document.body.classList.add("quizzing");
+  legRenderQ();
+}
+
+function legResolve(right) {
+  var c = LQ.queue.shift();
+  if (right) {
+    LQ.resolved++;
+    if (!c.miss) LQ.first++;
+  } else {
+    if (!c.miss) { c.miss = true; LQ.missed.push(c); }
+    c.misses = (c.misses || 0) + 1;
+    /* Abstand: erst nach etwa 8 anderen Karten wieder, bei erneutem Fehler nach 5 */
+    LQ.queue.splice(Math.min(c.misses === 1 ? 8 : 5, LQ.queue.length), 0, c);
+  }
+  legRenderQ();
+}
+
+function legRenderQ() {
+  toTop();
+  document.body.classList.remove("settingsview");
+  viewLearn.textContent = "";
+  var wrap = el("div", "learn");
+  var top = el("div", "qtop");
+  var quit = el("button", "qquit", "Beenden");
+  quit.type = "button";
+  quit.addEventListener("click", legHome);
+  top.appendChild(quit);
+  top.appendChild(el("div", "qcount", LQ.resolved + " / " + LQ.total));
+  wrap.appendChild(top);
+  var prog = el("div", "prog");
+  var fill = el("div", "fill");
+  fill.style.width = Math.round((LQ.resolved / LQ.total) * 100) + "%";
+  prog.appendChild(fill);
+  wrap.appendChild(prog);
+
+  if (!LQ.queue.length) {
+    legResult(wrap);
+    viewLearn.appendChild(wrap);
+    return;
+  }
+  var c = LQ.queue[0];
+  var card = el("div", "qcard");
+  var focusEl = c.t === "conj" && c.dir === "de-es" ? legTyped(card, c) : legFlash(card, c);
+  wrap.appendChild(card);
+  viewLearn.appendChild(wrap);
+  if (focusEl) focusEl.focus({ preventScroll: true });
+}
+
+function legTyped(card, c) {
+  var v = c.v;
+  var target = v[2][c.i];
+  var satz = lcfg.vfmt === "satz";
+  var sent = buildSentence(c);
+  card.appendChild(el("div", "qlabel", (satz ? "Satz ergänzen" : "Verb konjugieren") + " · " + c.tense));
+  card.appendChild(el("div", "qtask", satz
+    ? "Übersetze ins Spanische. Setze nur die fehlende Verbform ein."
+    : "Schreibe die Verbform für die genannte Person."));
+  if (satz) {
+    card.appendChild(el("div", "qbig long", sent.de));
+    card.appendChild(el("div", "qgap", sent.gap));
+    card.appendChild(el("div", "qperson", v[0] + " · " + v[1]));
+  } else {
+    card.appendChild(el("div", "qbig", v[0]));
+    card.appendChild(el("div", "qsub", v[1]));
+    card.appendChild(el("div", "qperson", personDe(c) + tenseLabel(c)));
+  }
+
+  var input = el("input", "qinput");
+  input.type = "text";
+  input.setAttribute("autocapitalize", "off");
+  input.setAttribute("autocorrect", "off");
+  input.setAttribute("autocomplete", "off");
+  input.setAttribute("spellcheck", "false");
+  input.setAttribute("enterkeyhint", "done");
+  input.setAttribute("aria-label", "Verbform");
+  card.appendChild(input);
+
+  var acc = el("div", "accents");
+  ["á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡"].forEach(function (ch) {
+    var b = el("button", null, ch);
+    b.type = "button";
+    b.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () {
+      var a = input.selectionStart, z = input.selectionEnd;
+      if (a == null) { a = z = input.value.length; }
+      input.value = input.value.slice(0, a) + ch + input.value.slice(z);
+      input.setSelectionRange(a + 1, a + 1);
+      input.focus({ preventScroll: true });
+    });
+    acc.appendChild(b);
+  });
+  card.appendChild(acc);
+
+  var row = el("div", "qrow");
+  var skip = el("button", "qbtn", "Weiß nicht");
+  skip.type = "button";
+  var ok = el("button", "qbtn pri", "Prüfen");
+  ok.type = "button";
+  row.appendChild(skip);
+  row.appendChild(ok);
+  card.appendChild(row);
+
+  var done = false;
+  function finish(result) {
+    if (done) return;
+    done = true;
+    input.readOnly = true;
+    input.blur();
+    acc.hidden = true;
+    var full = satz ? sent.es : (v[0] === "gustar" ? target : PRON_ES[c.i].split(" / ")[0] + " " + target);
+    var res = el("div", "qres " + (result === "wrong" ? "bad" : "good"));
+    res.setAttribute("role", "status");
+    res.appendChild(el("strong", null, result === "wrong" ? "Falsch. " : "Richtig. "));
+    res.appendChild(document.createTextNode(
+      result === "accent" ? "Mit Akzent: " + full : (result === "wrong" ? "Richtig wäre: " : "") + full
+    ));
+    card.insertBefore(res, row);
+    card.insertBefore(lconjBox(cardConj(c), v[0]), row);
+    row.textContent = "";
+    var next = el("button", "qbtn pri", "Weiter");
+    next.type = "button";
+    next.addEventListener("click", function () { legResolve(result !== "wrong"); });
+    row.appendChild(next);
+    next.focus({ preventScroll: true });
+  }
+  ok.addEventListener("click", function () {
+    if (!input.value.trim()) return;
+    finish(grade(input.value, target));
+  });
+  skip.addEventListener("click", function () { finish("wrong"); });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && input.value.trim()) { e.preventDefault(); finish(grade(input.value, target)); }
+  });
+  return input;
+}
+
+function legFlash(card, c) {
+  var dEs = c.dir === "de-es";
+  var label, task, prompt, ans = [];
+  if (c.t === "card") {
+    label = dEs ? "Deutsch → Spanisch" : "Spanisch → Deutsch";
+    task = dEs ? "Übersetze ins Spanische." : "Übersetze ins Deutsche.";
+    prompt = dEs ? c.de : c.es;
+    var a = dEs ? c.es : c.de;
+    ans.push(["qbig" + (a.length > 28 ? " long" : ""), a]);
+    if (c.note) ans.push(["qsub", c.note]);
+    if (c.conj) ans.push(["__conj", c.conj]);
+  } else {
+    var v = c.v, form = v[2][c.i];
+    if (lcfg.vfmt === "satz") {
+      var sent = buildSentence(c);
+      label = "Spanisch → Deutsch · " + c.tense;
+      task = "Übersetze den Satz ins Deutsche.";
+      prompt = sent.es;
+      ans.push(["qbig long", sent.de]);
+      ans.push(["qsub", form + " = " + v[0] + " (" + v[1] + ") · " + personDe(c)]);
+      ans.push(["__conj", cardConj(c)]);
+    } else {
+      label = "Spanisch → Deutsch · Konjugation · " + c.tense;
+      task = "Welches Verb ist das, und welche Person?";
+      prompt = form;
+      ans.push(["qbig", v[0]]);
+      ans.push(["qsub", v[1]]);
+      ans.push(["qperson", (v[0] === "gustar" ? personDe(c) : PRON_DE[c.i] + " (" + PRON_ES[c.i] + ")") + tenseLabel(c)]);
+      ans.push(["__conj", cardConj(c)]);
+    }
+  }
+  card.appendChild(el("div", "qlabel", label));
+  card.appendChild(el("div", "qtask", task));
+  card.appendChild(el("div", "qbig" + (prompt.length > 28 ? " long" : ""), prompt));
+
+  var row = el("div", "qrow");
+  var show = el("button", "qbtn pri", "Antwort zeigen");
+  show.type = "button";
+  row.appendChild(show);
+  card.appendChild(row);
+
+  show.addEventListener("click", function () {
+    var box = el("div", "qans");
+    ans.forEach(function (x) {
+      box.appendChild(x[0] === "__conj" ? lconjBox(x[1], c.t === "conj" ? c.v[0] : c.es) : el("div", x[0], x[1]));
+    });
+    card.insertBefore(box, row);
+    row.textContent = "";
+    var again = el("button", "qbtn", "Nochmal");
+    again.type = "button";
+    var got = el("button", "qbtn pri", "Gewusst");
+    got.type = "button";
+    again.addEventListener("click", function () { legResolve(false); });
+    got.addEventListener("click", function () { legResolve(true); });
+    row.appendChild(again);
+    row.appendChild(got);
+    got.focus({ preventScroll: true });
+  });
+  return null;
+}
+
+function legMissed(c) {
+  if (c.t === "card") return [c.es, c.de];
+  if (lcfg.vfmt === "satz") {
+    var st = buildSentence(c);
+    return [st.es, st.de];
+  }
+  var form = c.v[0] === "gustar" ? c.v[2][c.i] : PRON_ES[c.i].split(" / ")[0] + " " + c.v[2][c.i];
+  return [form, c.v[0] + " · " + personDe(c) + tenseLabel(c)];
+}
+
+function legResult(wrap) {
+  var sc = el("div", "score");
+  sc.appendChild(el("div", "qbig", LQ.first + " von " + LQ.total));
+  sc.appendChild(el("div", "qsub", "beim ersten Mal gewusst"));
+  wrap.appendChild(sc);
+  if (LQ.missed.length) {
+    var sec = el("section");
+    sec.appendChild(el("h2", null, "Nochmal ansehen"));
+    var ul = el("ul");
+    LQ.missed.forEach(function (c) {
+      var t = legMissed(c);
+      var li = el("li");
+      var d = el("div");
+      d.appendChild(el("div", "es", t[0]));
+      d.appendChild(el("div", "de", t[1]));
+      li.appendChild(d);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    wrap.appendChild(sec);
+    var rep = el("button", "cta", "Fehler wiederholen");
+    rep.type = "button";
+    rep.addEventListener("click", function () { legStart(shuffle(LQ.missed.slice())); });
+    wrap.appendChild(rep);
+  }
+  var again = el("button", LQ.missed.length ? "cta sec" : "cta", "Neue Runde");
+  again.type = "button";
+  again.addEventListener("click", legHome);
+  wrap.appendChild(again);
+}
+
+
+function legHome() {
+  legSettings0();
+  var w = viewLearn.firstChild;
+  if (w) w.insertBefore(modeSwitch(), w.firstChild);
+}
+function legInit() {
+  try {
+    if (!localStorage.getItem(LS_LEG)) {
+      var r = JSON.parse(localStorage.getItem("spanisch-peru-lernen") || "null");
+      if (r && r.count !== undefined) localStorage.setItem(LS_LEG, JSON.stringify(r));
+    }
+  } catch (e) {}
+  legLoadCfg();
+}
+
+Array.prototype.forEach.call(modeBtns, function (b) {
+  b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+});
+legInit();
+loadCfg();
+loadStore();
+updateNavH();
+window.addEventListener("resize", updateNavH);
+window.addEventListener("load", updateNavH);
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  });
+}
+</script>
+</body>
+</html>
