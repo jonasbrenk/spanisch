@@ -331,6 +331,17 @@ li.verb.open .gchev { transform: rotate(90deg); }
 li .say { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -2px -10px -2px 0; border: 0; border-radius: 50%; background: none; color: var(--accent); cursor: pointer; transition: transform 0.25s var(--ease), opacity 0.2s ease; }
 .say .ic { width: 19px; height: 19px; }
 .say:active { transform: scale(0.88); opacity: 0.6; }
+.star { flex: none; display: flex; align-items: center; justify-content: center; width: 38px; height: 44px; padding: 0; border: 0; background: none; color: var(--text-2); cursor: pointer; transition: transform 0.25s var(--ease); }
+.star .ic { width: 20px; height: 20px; opacity: 0.5; }
+.star.on { color: #e0a100; }
+.star.on .ic, .favbtn > .ic:first-child { fill: currentColor; opacity: 1; }
+.star:active { transform: scale(0.8); }
+.star:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
+.sres .star { align-self: center; margin-right: -6px; }
+.editing .rowend .star { display: none; }
+.allbtn.favbtn { margin: 0 0 12px; }
+.allbtn.favbtn > .ic:first-child { color: #e0a100; }
+#list > .cta { margin-top: 16px; }
 .rowend { flex: none; display: flex; align-items: center; gap: 6px; align-self: center; }
 li.flash { animation: flash 1.6s ease-out; }
 @keyframes flash { 0%, 45% { background: var(--accent-soft); } 100% { background: transparent; } }
@@ -563,6 +574,7 @@ body:not(.quizzing) .startbar > * { pointer-events: auto; }
 .hlabel { font-size: 14px; font-weight: 500; color: var(--text-2); }
 .hnum { margin: 4px 0 10px; font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .hero .cta { margin-top: 18px; }
+.hero .cta.sec { margin-top: 8px; }
 .hero .bigicon { margin: 0 auto 10px; }
 .hsub { margin-top: 12px; font-size: 14px; color: var(--text-2); }
 .warnbox { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; text-align: left; }
@@ -1472,6 +1484,7 @@ var GROUPS = [
 
 /* Linien-Icons, überwiegend aus Lucide (ISC-Lizenz, lucide.dev) */
 var ICONS = {
+  star: '<path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z"/>',
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
@@ -1724,6 +1737,7 @@ function buildSection(cat, rows, showHead) {
       if (it[2]) tags.appendChild(el("span", "tag", it[2]));
       var end = el("div", "rowend");
       if (tags.childNodes.length) end.appendChild(tags);
+      end.appendChild(starBtn(cat, it));
       if (canSay(cat, it)) end.appendChild(sayBtn(it[0]));
       if (cat.id === "eigene") {
         var ed = el("button", "say");
@@ -1807,6 +1821,10 @@ function renderList() {
   list.textContent = "";
   var v = view.v, title = APP_TITLE, parentLabel = "Themen";
   if (v === "home") {
+    var fb = allButton(starred().length, { v: "stars" }, "Favoriten");
+    fb.classList.add("favbtn");
+    fb.insertBefore(icon("star").firstChild, fb.firstChild);
+    list.appendChild(fb);
     var grid = el("div", "tiles");
     GROUPS.forEach(function (g) {
       if (g.id === "eigene") return;
@@ -1853,6 +1871,9 @@ function renderList() {
     });
     list.appendChild(ul);
     list.appendChild(allButton(countItems(cats), { v: "gall", g: g.id }));
+  } else if (v === "stars") {
+    title = "Favoriten";
+    renderStars();
   } else if (v === "trash") {
     title = "Papierkorb";
     renderBin();
@@ -1873,7 +1894,7 @@ function renderList() {
     }
   }
   if (view.s) parentLabel = "Suche";
-  var rows = v === "trash" ? [] : list.querySelectorAll("section > ul > li");
+  var rows = v === "trash" || v === "stars" ? [] : list.querySelectorAll("section > ul > li");
   if (!rows.length) editMode = false;
   editBtn.hidden = !rows.length;
   editBtn.textContent = editMode ? "Fertig" : "Bearbeiten";
@@ -1965,7 +1986,12 @@ function ownSheet(it, query) {
     /* Gleicher spanischer Text: ersetzen statt doppelt führen */
     var at = it ? OWN.indexOf(it) : -1;
     OWN.forEach(function (x, i) { if (at === -1 && normKey(x[0]) === normKey(a)) at = i; });
-    if (at === -1) OWN.unshift(row); else OWN[at] = row;
+    if (at === -1) OWN.unshift(row);
+    else {
+      var own = catByIdL("eigene"), sk = STARS.indexOf(itemKey(own, OWN[at]));
+      if (sk !== -1) { STARS[sk] = itemKey(own, row); saveStars(); }
+      OWN[at] = row;
+    }
     closeSheet();
     ownChanged("Gespeichert");
   });
@@ -2067,6 +2093,67 @@ function renderBin() {
     });
   }, true));
   list.appendChild(act);
+}
+/* ---------- Favoriten: nur auf diesem Gerät ---------- */
+var KEY_STAR = "spanisch-peru-favoriten";
+var STARS = [];
+function setStars(a) { STARS = (Array.isArray(a) ? a : []).filter(function (k) { return typeof k === "string"; }); }
+try { setStars(JSON.parse(localStorage.getItem(KEY_STAR) || "[]")); } catch (e) {}
+function saveStars() {
+  invalidateDefs();
+  try { localStorage.setItem(KEY_STAR, JSON.stringify(STARS)); } catch (e) { toast("Speichern ist hier nicht möglich"); }
+}
+function isStar(cat, it) { return STARS.indexOf(itemKey(cat, it)) !== -1; }
+/* Zuletzt markierte zuerst. Einträge im Papierkorb fehlen, bis sie zurück sind. */
+function starred() {
+  var by = {};
+  DATA.forEach(function (c) {
+    if (c.type !== "verbs") c.items.forEach(function (it) { var k = itemKey(c, it); if (!by[k]) by[k] = { cat: c, it: it }; });
+  });
+  return STARS.map(function (k) { return by[k]; }).filter(Boolean);
+}
+function starBtn(cat, it) {
+  var b = el("button", "star"), k = itemKey(cat, it);
+  b.type = "button";
+  b.appendChild(icon("star").firstChild);
+  function show() {
+    var on = STARS.indexOf(k) !== -1;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+  }
+  b.setAttribute("aria-label", "Favorit: " + it[0]);
+  b.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var at = STARS.indexOf(k);
+    if (at === -1) STARS.unshift(k); else STARS.splice(at, 1);
+    saveStars();
+    show();
+    if (at !== -1 && mode === "lookup" && view.v === "stars") {
+      refresh();
+      toast("Entfernt", "Rückgängig", function () { STARS.splice(at, 0, k); saveStars(); refresh(); });
+    }
+  });
+  show();
+  return b;
+}
+function dueFav() { var c = scan(["fav"], nowMs()).counts; return c.n + c.l + c.d; }
+function learnFav() { setMode("learn"); startStudy(["fav"]); }
+function renderStars() {
+  var rows = starred(), sec = sect();
+  if (!rows.length) { list.appendChild(el("p", "hint", "Noch keine Favoriten.")); return; }
+  sec.className = "nohead";
+  rows.forEach(function (x) {
+    var li = buildSection(x.cat, [x.it], false).querySelector("li");
+    li.item = null;
+    sec.ul.appendChild(li);
+  });
+  list.appendChild(sec);
+  if (dueFav()) {
+    var go = el("button", "cta", "Favoriten lernen");
+    go.type = "button";
+    go.addEventListener("click", learnFav);
+    list.appendChild(go);
+  }
 }
 /* Zeile einklappen, dann löschen */
 function dropRow(li) {
@@ -2245,6 +2332,7 @@ function hitRow(h) {
   b.appendChild(el("span", "scat", h.cat.title));
   b.addEventListener("click", function () { openHit(h.cat, h.i); });
   li.appendChild(b);
+  if (h.cat.type !== "verbs") li.appendChild(starBtn(h.cat, h.it));
   if (canSay(h.cat, h.it)) li.appendChild(sayBtn(h.it[0]));
   return li;
 }
@@ -2398,6 +2486,13 @@ function buildSentence(c) {
 
 function persons() { return cfg.vos ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 5]; }
 function catById(id) { return DATA.filter(function (c) { return c.id === id; })[0]; }
+/* Verben, die nur in der Vergangenheitstabelle stehen: für die Vokabelkarte Gegenwart zeigen */
+var PRES_EXTRA = {
+  vivir: [["vivo", "vives", "vive", "vivimos", "vivís", "viven"], "Vivo en Alemania. = Ich wohne in Deutschland."],
+  visitar: [["visito", "visitas", "visita", "visitamos", "visitáis", "visitan"], "Visito el museo. = Ich besuche das Museum."],
+  llegar: [["llego", "llegas", "llega", "llegamos", "llegáis", "llegan"], "Llego mañana. = Ich komme morgen an."],
+  ver: [["veo", "ves", "ve", "vemos", "veis", "ven"], "Veo el mercado. = Ich sehe den Markt."]
+};
 function verbVocab() {
   var seen = {}, out = [];
   var pres = {}, past = {};
@@ -2405,9 +2500,10 @@ function verbVocab() {
   catById("verben_v").items.forEach(function (v) { past[v[0]] = v[2]; });
   ["verben", "verben_v"].forEach(function (id) {
     catById(id).items.forEach(function (v) {
-      if (v[0] === "ir / ser" || seen[v[0]]) return;
+      if (v[0] === "ir / ser" || v[0] === "haber" || seen[v[0]]) return;
       seen[v[0]] = true;
-      out.push({ t: "card", es: v[0], de: v[1], note: v[3] + " = " + v[4], conj: { pres: pres[v[0]] || null, past: past[v[0]] || null } });
+      var x = PRES_EXTRA[v[0]];
+      out.push({ t: "card", es: v[0], de: v[1], note: x ? x[1] : v[3] + " = " + v[4], conj: { pres: x ? x[0] : pres[v[0]], past: past[v[0]] || null } });
     });
   });
   return out;
@@ -2554,8 +2650,9 @@ function dayEndMs(day) {
 function dayDate(day) { return new Date(dayEndMs(day - 1) + 60000); }
 
 function loadCfg() {
+  var r = null;
   try {
-    var r = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    r = JSON.parse(localStorage.getItem(LS_KEY) || "null");
     if (r) {
       var dm = { "de-es": "de", "es-de": "es", "mix": "mix", "both": "mix", "de": "de", "es": "es" };
       if (r.dir && dm[r.dir]) cfg.dir = dm[r.dir];
@@ -2571,6 +2668,12 @@ function loadCfg() {
   } catch (e) { storageOK = false; }
   DATA.forEach(function (c) { if (cfg.topics[c.id] === undefined) cfg.topics[c.id] = true; });
   GROUPS.forEach(function (g) { if (cfg.deckOn[g.id] === undefined) cfg.deckOn[g.id] = g.id !== "schimpfen"; });
+  pastOnce(r);
+}
+/* Vergangenheitssätze waren früher vorab an und mischten sich unter die Grundformen: einmalig an die Konjugation angleichen */
+function pastOnce(saved) {
+  if (!saved || !saved.past1) cfg.topics.erzaehlen = cfg.verbs.past;
+  cfg.past1 = true;
 }
 function loadStore() {
   try {
@@ -2735,17 +2838,17 @@ function clozeRender(text, n, reveal) {
 }
 function buildDefs() {
   var defs = [], seen = {};
-  function addVocab(deck, es, de, note, conj) {
+  function addVocab(deck, es, de, note, conj, past) {
     var k = normKey(es);
-    if (seen[k]) return;
-    seen[k] = 1;
+    if (seen[k]) return seen[k];
     var d = cfg.dir === "es" || cfg.dir === "de" ? cfg.dir : "mix";
-    defs.push({ id: "w:" + k + "#" + (d === "mix" ? "m" : d), sib: "w:" + k, deck: deck, kind: "vocab", d: d, es: es, de: de, note: note || "", conj: conj || null });
+    defs.push(seen[k] = { id: "w:" + k + "#" + (d === "mix" ? "m" : d), sib: "w:" + k, deck: deck, kind: "vocab", d: d, es: es, de: de, note: note || "", conj: conj || null, past: !!past });
+    return seen[k];
   }
   builtinDecks().forEach(function (deck) {
     if (deck.id === "verben") {
       if (cfg.verbs.kennen) verbVocab().forEach(function (v) { addVocab("verben", v.es, v.de, v.note, v.conj); });
-      if (cfg.topics.erzaehlen) catById("erzaehlen").items.forEach(function (it) { addVocab("verben", it[0], it[1], it[3]); });
+      if (cfg.topics.erzaehlen) catById("erzaehlen").items.forEach(function (it) { addVocab("verben", it[0], it[1], it[3], null, true); });
       [["praesens", "verben", "Gegenwart"], ["past", "verben_v", "Vergangenheit"]].forEach(function (L) {
         if (!cfg.verbs[L[0]]) return;
         catById(L[1]).items.forEach(function (v) {
@@ -2775,11 +2878,14 @@ function buildDefs() {
       if (d.reverse) defs.push({ id: base + "#r", sib: base, deck: d.id, kind: "imp", front: b, back: f, note: note, typed: !!d.typed });
     });
   });
+  /* Favoriten: vorhandene Karten mitbenutzen, abgewählte Themen ergänzen */
+  var fav = starred().map(function (x) { return addVocab("fav", x.it[0], x.it[1], x.it[3], null, x.cat.id === "erzaehlen"); });
   DEFS = defs; DEFBY = {}; DEFID = {};
   defs.forEach(function (df) {
     (DEFBY[df.deck] || (DEFBY[df.deck] = [])).push(df);
     DEFID[df.id] = df;
   });
+  DEFBY.fav = fav.filter(function (d, i) { return fav.indexOf(d) === i; });
 }
 function persons6() { return cfg.vos ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 5]; }
 function getDefs() { if (!DEFS) buildDefs(); return DEFS; }
@@ -3149,6 +3255,12 @@ function learnHome(wrap) {
     });
     hero.appendChild(cta);
   }
+  if (starred().length && dueFav()) {
+    var fv = el("button", "cta sec", "Favoriten lernen");
+    fv.type = "button";
+    fv.addEventListener("click", learnFav);
+    hero.appendChild(fv);
+  }
   wrap.appendChild(hero);
 
   var ds = sect("Decks");
@@ -3377,11 +3489,13 @@ function renderStudy() {
   var def = cur.def, f = faces(def), typed = isTyped(def);
   var card = el("div", "qcard" + (S.fresh ? " pop" : ""));
   var cs = cardStatus(cur.c), sr = el("div", "cstat " + cs.k), lv = el("span", "lvl");
-  sr.appendChild(el("span", null, cs.t + (def.kind === "conj" ? " · " + def.tense : "")));
+  sr.appendChild(el("span", null, cs.t + (def.kind === "conj" ? " · " + def.tense : (def.past ? " · Vergangenheit" : ""))));
   lv.setAttribute("role", "img");
   lv.setAttribute("aria-label", "Stufe " + cs.lv + " von 4");
   for (var q = 1; q <= 4; q++) lv.appendChild(el("i", q <= cs.lv ? "on" : ""));
   sr.appendChild(lv);
+  var src = def.kind === "vocab" ? findItem(def.es, def.de) : null;
+  if (src) sr.appendChild(starBtn(src.cat, src.it));
   card.appendChild(sr);
   if (f.speak && (def.kind !== "conj" || S.shown)) {
     var sp = el("button", "spk");
@@ -3781,7 +3895,7 @@ function learnDeck(wrap) {
 }
 
 /* ----- Einstellungen ----- */
-function backupObj() { return { app: "spanisch-peru", v: 1, saved: nowMs(), cfg: cfg, srs: SRS, decks: DECKS, own: OWN, bin: BIN }; }
+function backupObj() { return { app: "spanisch-peru", v: 1, saved: nowMs(), cfg: cfg, srs: SRS, decks: DECKS, own: OWN, bin: BIN, stars: STARS }; }
 function backupText() { return JSON.stringify(backupObj()); }
 function downloadText(name, text) {
   try {
@@ -3813,12 +3927,13 @@ function restoreBackup(txt) {
   var o;
   try { o = JSON.parse(txt); } catch (e) { return false; }
   if (!o || o.app !== "spanisch-peru" || !o.srs || !o.srs.cards) return false;
-  if (o.cfg) { for (var k in o.cfg) cfg[k] = o.cfg[k]; }
+  if (o.cfg) { for (var k in o.cfg) cfg[k] = o.cfg[k]; pastOnce(o.cfg); }
   SRS.cards = o.srs.cards; SRS.days = o.srs.days || {}; SRS.buried = o.srs.buried || { day: -1, sibs: {} };
   SRS.meta = o.srs.meta || { start: nowMs(), lastBackup: 0 };
   DECKS = o.decks || [];
   if (o.own) { setOwn(o.own); saveOwn(); }
   if (o.bin) { BIN = o.bin; binSave(); }
+  if (o.stars) { setStars(o.stars); saveStars(); }
   invalidateDefs();
   dirtyCfg = dirtySrs = dirtyDecks = true;
   flush();
