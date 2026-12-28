@@ -1,5 +1,5 @@
 /* Service Worker: legt alle Dateien beim ersten Besuch ab, danach läuft alles ohne Netz. */
-var CACHE = "spanisch-peru-2145f08c";
+var CACHE = "spanisch-peru-342ccf9e";
 var FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
