@@ -304,7 +304,7 @@ li.verb { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px
 }
 .empty {
   display: none;
-  margin: 56px 16px 0;
+  margin: 36px 16px 0;
   text-align: center;
   color: var(--text-2);
   font-size: 17px;
@@ -315,6 +315,8 @@ li.verb { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px
 .trweb { margin-top: 22px; font-size: 14px; }
 .trweb span { display: flex; justify-content: center; gap: 12px; }
 .trweb a { padding: 12px; color: var(--accent); font-size: 15px; text-decoration: none; }
+.emptys.aihint { margin: 28px 0 12px; }
+.trweb:not([hidden]) + .aihint { margin-top: 16px; }
 .empty .trbtn { display: flex; align-items: center; justify-content: center; max-width: 360px; margin: 10px auto 0; text-decoration: none; }
 
 [hidden] { display: none !important; }
@@ -623,6 +625,8 @@ button, .filebtn { touch-action: manipulation; -webkit-user-select: none; user-s
     <div id="trWeb" class="trweb" hidden>Oder im Browser:
       <span><a id="trWebDe" target="_blank" rel="noopener">DE → ES</a><a id="trWebEs" target="_blank" rel="noopener">ES → DE</a></span>
     </div>
+    <div class="emptys aihint">Bedeutung und Verwendung erklären lassen:</div>
+    <a id="askAi" class="cta sec trbtn" target="_blank" rel="noopener">KI fragen</a>
   </div>
 </div>
 <div id="viewLearn" hidden></div>
@@ -1536,6 +1540,9 @@ function buildSection(cat, rows, showHead) {
   return sec;
 }
 
+function aiUrl(text) {
+  return "https://claude.ai/new?q=" + encodeURIComponent('Was heißt "' + text.trim() + '" und wie nutzt man es? Es geht um Spanisch in Südamerika.');
+}
 function translateUrl(from, to, text) {
   return "https://translate.google.com/?sl=" + from + "&tl=" + to + "&op=translate&text=" + encodeURIComponent(text.trim());
 }
@@ -1615,6 +1622,7 @@ function renderList() {
     if (!shown) {
       setTranslate("De", "de", "es");
       setTranslate("Es", "es", "de");
+      document.getElementById("askAi").href = aiUrl(state.q);
     }
   } else if (v === "home") {
     var total = 0;
