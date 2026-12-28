@@ -2880,6 +2880,10 @@ function buildDefs() {
   });
   /* Favoriten: vorhandene Karten mitbenutzen, abgewählte Themen ergänzen */
   var fav = starred().map(function (x) { return addVocab("fav", x.it[0], x.it[1], x.it[3], null, x.cat.id === "erzaehlen"); });
+  /* Konjugation kennt die Vokabelkarte ihrer Grundform ("ir / ser" hat zwei) */
+  defs.forEach(function (df) {
+    if (df.kind === "conj") df.base = df.v[0].split(" / ").map(function (x) { return seen[normKey(x)]; }).filter(Boolean);
+  });
   DEFS = defs; DEFBY = {}; DEFID = {};
   defs.forEach(function (df) {
     (DEFBY[df.deck] || (DEFBY[df.deck] = [])).push(df);
@@ -2939,6 +2943,21 @@ function earliest(list) {
   list.forEach(function (x) { if (x.c.due < b.c.due) b = x; });
   return b;
 }
+/* Neue Karten eines Decks der Reihe nach. Ist eine Grundform gelernt, kommen zuerst ihre Lückensätze,
+   Lückensätze unbekannter Verben erst, wenn sonst nichts mehr neu ist. */
+function nextNew(list) {
+  function rank(df) {
+    if (df.kind !== "conj") return 1;
+    var known = df.base.some(function (b) { var c = SRS.cards[b.id]; return c && c.s === 2; });
+    return known ? 0 : 2;
+  }
+  var best = list[0], br = rank(best);
+  for (var i = 1; i < list.length && br > 0; i++) {
+    var k = rank(list[i]);
+    if (k < br) { best = list[i]; br = k; }
+  }
+  return best;
+}
 function pickNext(res, sess) {
   if (res.learnDue.length) return earliest(res.learnDue);
   var nN = res.counts.n, nR = res.counts.d;
@@ -2948,7 +2967,7 @@ function pickNext(res, sess) {
       var order = [];
       res.newc.forEach(function (df) { if (order.indexOf(df.deck) === -1) order.push(df.deck); });
       var want = order[(sess ? sess.rr++ : 0) % order.length];
-      for (var i = 0; i < res.newc.length; i++) if (res.newc[i].deck === want) return { def: res.newc[i], c: null };
+      return { def: nextNew(res.newc.filter(function (df) { return df.deck === want; })), c: null };
     }
     var r = res.rev[Math.floor(Math.random() * res.rev.length)];
     return r;
