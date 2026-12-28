@@ -3875,10 +3875,36 @@ window.addEventListener("load", updateNavH);
 </script>
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
-    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-  });
+  /* Updates: beim Start und beim Zurückholen aus dem Hintergrund suchen. Neu geladen wird nur,
+     wenn gerade nichts läuft und seit dem Öffnen noch nichts angetippt wurde, sonst beim nächsten Wechsel. */
+  (function () {
+    var sw = navigator.serviceWorker, reg = null;
+    var hadOld = !!sw.controller, ready = false, touched = false, reloading = false;
+    function busy() { return !!S || !!LQ || L.sub === "imp" || !!document.getElementById("sheet"); }
+    function tryReload() {
+      if (!ready || reloading || busy() || (touched && !document.hidden)) return;
+      reloading = true;
+      flush();
+      location.reload();
+    }
+    sw.addEventListener("controllerchange", function () {
+      if (!hadOld) { hadOld = true; return; } /* Erstinstallation */
+      ready = true;
+      tryReload();
+    });
+    ["pointerdown", "keydown"].forEach(function (t) { document.addEventListener(t, function () { touched = true; }, { passive: true }); });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        touched = false;
+        if (reg) reg.update().catch(function () {});
+      }
+      tryReload();
+    });
+    window.addEventListener("load", function () {
+      sw.register("sw.js", { updateViaCache: "none" }).then(function (r) { reg = r; return r.update(); }).catch(function () {});
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    });
+  })();
 }
 </script>
 </body>
