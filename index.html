@@ -312,6 +312,9 @@ li.verb { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px
 .empty.on { display: block; animation: fadein 0.2s ease-out; }
 .emptyt { color: var(--text); font-size: 20px; font-weight: 600; }
 .emptys { margin: 6px 0 20px; font-size: 15px; }
+.trweb { margin-top: 22px; font-size: 14px; }
+.trweb span { display: flex; justify-content: center; gap: 12px; }
+.trweb a { padding: 12px; color: var(--accent); font-size: 15px; text-decoration: none; }
 .empty .trbtn { display: flex; align-items: center; justify-content: center; max-width: 360px; margin: 10px auto 0; text-decoration: none; }
 
 [hidden] { display: none !important; }
@@ -617,6 +620,9 @@ button, .filebtn { touch-action: manipulation; -webkit-user-select: none; user-s
     <div class="emptys">Mit Google Übersetzer nachschlagen:</div>
     <a id="trDe" class="cta trbtn" target="_blank" rel="noopener">Deutsch → Spanisch</a>
     <a id="trEs" class="cta sec trbtn" target="_blank" rel="noopener">Spanisch → Deutsch</a>
+    <div id="trWeb" class="trweb" hidden>Oder im Browser:
+      <span><a id="trWebDe" target="_blank" rel="noopener">DE → ES</a><a id="trWebEs" target="_blank" rel="noopener">ES → DE</a></span>
+    </div>
   </div>
 </div>
 <div id="viewLearn" hidden></div>
@@ -1533,6 +1539,42 @@ function buildSection(cat, rows, showHead) {
 function translateUrl(from, to, text) {
   return "https://translate.google.com/?sl=" + from + "&tl=" + to + "&op=translate&text=" + encodeURIComponent(text.trim());
 }
+/* iPhone und iPad: erst die Google-Übersetzer-App versuchen, sonst die Website. Ob die App da ist,
+   verrät iOS nicht: Bleibt die Seite nach dem Aufruf sichtbar, ging sie nicht auf.
+   Der App-Link ist von Google nicht dokumentiert. */
+var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+var trTimer = null;
+function setTranslate(id, from, to) {
+  var a = document.getElementById("tr" + id);
+  a.href = translateUrl(from, to, state.q);
+  if (!IS_IOS) return;
+  document.getElementById("trWeb" + id).href = a.href;
+  document.getElementById("trWeb").hidden = false;
+  var app = "googletranslate://?sl=" + from + "&tl=" + to + "&text=" + encodeURIComponent(state.q.trim());
+  a.onclick = function (e) {
+    e.preventDefault();
+    openAppOr(app, a.href);
+  };
+}
+function openAppOr(app, web) {
+  var start = Date.now();
+  clearTimeout(trTimer);
+  function stop() {
+    clearTimeout(trTimer);
+    window.removeEventListener("blur", stop);
+    window.removeEventListener("pagehide", stop);
+    document.removeEventListener("visibilitychange", stop);
+  }
+  window.addEventListener("blur", stop);
+  window.addEventListener("pagehide", stop);
+  document.addEventListener("visibilitychange", stop);
+  trTimer = setTimeout(function () {
+    stop();
+    /* Kommt der Timer stark verspätet, war die Seite pausiert, also ging die App auf */
+    if (!document.hidden && Date.now() - start < 3000) location.href = web;
+  }, 1500);
+  location.href = app;
+}
 function renderList() {
   list.textContent = "";
   var q = norm(state.q.trim());
@@ -1571,8 +1613,8 @@ function renderList() {
     });
     emptyEl.classList.toggle("on", shown === 0);
     if (!shown) {
-      document.getElementById("trDe").href = translateUrl("de", "es", state.q);
-      document.getElementById("trEs").href = translateUrl("es", "de", state.q);
+      setTranslate("De", "de", "es");
+      setTranslate("Es", "es", "de");
     }
   } else if (v === "home") {
     var total = 0;
