@@ -531,16 +531,11 @@ body:not(.quizzing) .startbar > * { pointer-events: auto; }
 .hero { margin-top: 16px; padding: 20px 16px 18px; border-radius: 18px; background: var(--cell); text-align: center; }
 .hlabel { font-size: 14px; font-weight: 500; color: var(--text-2); }
 .hnum { margin: 4px 0 10px; font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.hchips { display: flex; gap: 8px; justify-content: center; }
-.hchip { flex: 1; max-width: 110px; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; border-radius: 12px; background: var(--field); }
-.hchip b { font-size: 22px; font-variant-numeric: tabular-nums; }
-.hchip span { font-size: 12px; color: var(--text-2); }
-.hchip.cn b { color: var(--blue); } .hchip.cl b { color: var(--warn); } .hchip.cd b { color: var(--good); }
 .hero .cta { margin-top: 18px; }
+.hero .bigicon { margin: 0 auto 10px; }
 .hsub { margin-top: 12px; font-size: 14px; color: var(--text-2); }
-.warnbox, .tipbox { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; text-align: left; }
+.warnbox { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; text-align: left; }
 .warnbox { background: var(--warn-soft); color: var(--warn); }
-.tipbox { background: var(--blue-soft); color: var(--blue); cursor: pointer; }
 .srow { align-items: center; }
 .srow.col { flex-direction: column; align-items: stretch; gap: 8px; }
 .srow .tl { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -549,18 +544,12 @@ body:not(.quizzing) .startbar > * { pointer-events: auto; }
 .srow .trow { min-height: 40px; }
 .foot { margin: 8px 16px 0; font-size: 13px; line-height: 1.35; color: var(--text-2); }
 .foot.in { margin: 10px 0 0; }
-.deckrow { padding: 0 6px 0 0; align-items: center; min-height: 64px; gap: 6px; }
-.deckrow.off .dico, .deckrow.off .dname { opacity: 0.45; }
-.deckmain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 0 8px 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.deckmain:active { opacity: 0.6; }
-.deckmain:focus-visible, .navb:focus-visible, .dgear:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
-.deckmain .tl { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dstat { flex: none; color: var(--text-2); font-size: 15px; font-variant-numeric: tabular-nums; }
+.srow.off .dico, .srow.off .rl { opacity: 0.45; }
+.navb:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
 .dico { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
 .dico .ic { width: 18px; height: 18px; }
-.dname { font-weight: 600; }
-.dcnt { display: flex; gap: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
-.dgear { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; min-height: 44px; border: 0; background: none; color: var(--text-2); cursor: pointer; }
-.dgear svg, .dchev svg { width: 8px; height: 14px; opacity: 0.7; }
+.dchev svg { width: 8px; height: 14px; opacity: 0.7; }
 .srow.nav { padding: 0; }
 .navb { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 16px; border: 0; background: none; color: inherit; font: inherit; font-size: 17px; text-align: left; cursor: pointer; }
 .navb:active { opacity: 0.6; }
@@ -675,8 +664,8 @@ button, .filebtn { touch-action: manipulation; -webkit-user-select: none; user-s
 .tile, .allbtn, .cta, .qbtn, .rb, .sheetb, .stepper button, .accents button, .spk, .filebtn { transition: transform 0.25s var(--ease), opacity 0.2s ease; }
 .tile:active, .allbtn:active, .cta:active:not(:disabled), .qbtn:active, .rb:active, .sheetb:active, .filebtn:active { transform: scale(0.97); }
 .stepper button:active:not(:disabled), .accents button:active, .spk:active { transform: scale(0.9); }
-.backbtn, .link, .qquit, .qmenu, .dgear, .navrow, .navb, .deckmain { transition: opacity 0.2s ease; }
-.backbtn:active, .link:active, .qquit:active, .qmenu:active, .dgear:active { opacity: 0.5; }
+.backbtn, .link, .qquit, .qmenu, .navrow, .navb { transition: opacity 0.2s ease; }
+.backbtn:active, .link:active, .qquit:active, .qmenu:active { opacity: 0.5; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -2856,13 +2845,6 @@ function fmtMin(ms) {
 }
 function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 function rerender() { var y = appEl.scrollTop; renderLearn(); appEl.scrollTop = y; }
-/* Erst den Schalter zu Ende gleiten lassen, dann neu aufbauen */
-var rerenderT = null;
-function rerenderSoon() {
-  var page = viewLearn.firstChild;
-  clearTimeout(rerenderT);
-  rerenderT = setTimeout(function () { if (viewLearn.firstChild === page) rerender(); }, 220);
-}
 function goSub(sub, deck) {
   if (L.sub === "home") L.y = appEl.scrollTop;
   L.sub = sub;
@@ -2877,15 +2859,6 @@ function streakDays(today) {
   while (SRS.days[d] && SRS.days[d].r > 0) { n++; d--; }
   return n;
 }
-function cntSpans(c) {
-  var box = el("span", "dcnt");
-  [["cn", c.n, "neu"], ["cl", c.l, "lernen"], ["cd", c.d, "fällig"]].forEach(function (x) {
-    box.appendChild(el("span", x[0] + (x[1] ? "" : " z"), x[1] + " " + x[2]));
-  });
-  return box;
-}
-
-/* ----- Verteiler ----- */
 function modeSwitch() {
   var d = el("div", "lmode");
   d.appendChild(seg([["new", "Anki-Modus"], ["legacy", "Klassisch"]], cfg.learnUI, "Lernmodus", setLearnUI));
@@ -2923,94 +2896,50 @@ function renderLearn() {
 }
 
 /* ----- Heute ----- */
+/* Startseite: nur was heute ansteht, die Decks und zwei Wege weiter. Alles andere steht in den Einstellungen. */
 function learnHome(wrap) {
   var now = nowMs(), res = scan(null, now), c = res.counts, tot = c.n + c.l + c.d;
-  var rec = SRS.days[res.today] || { r: 0, ms: 0 };
-  wrap.appendChild(modeSwitch());
-  var hero = el("div", "hero");
-  hero.appendChild(el("div", "hlabel", "Heute fällig"));
-  hero.appendChild(el("div", "hnum", String(tot)));
-  var chips = el("div", "hchips");
-  [["cn", "Neu", c.n], ["cl", "Lernen", c.l], ["cd", "Wiederholen", c.d]].forEach(function (x) {
-    var ch = el("div", "hchip " + x[0] + (x[2] ? "" : " z"));
-    ch.appendChild(el("b", null, String(x[2])));
-    ch.appendChild(el("span", null, x[1]));
-    chips.appendChild(ch);
-  });
-  hero.appendChild(chips);
-  var st = streakDays(res.today);
-  var line = rec.r > 0
-    ? plural(rec.r, "Karte", "Karten") + " heute · " + fmtMin(rec.ms) + (st > 1 ? " · " + st + " Tage in Folge" : "")
-    : (st > 0 ? "Serie: " + st + (st === 1 ? " Tag" : " Tage") + " – heute noch dranbleiben" : "Noch nichts gelernt heute");
-  hero.appendChild(el("div", "hsub", line));
-  wrap.appendChild(hero);
+  var rec = SRS.days[res.today] || { r: 0, ms: 0 }, st = streakDays(res.today);
+  if (!storageOK) wrap.appendChild(el("div", "warnbox", "Speichern ist in diesem Browser nicht möglich. Dein Fortschritt geht beim Schließen verloren."));
 
-  if (!storageOK) {
-    wrap.appendChild(el("div", "warnbox", "Speichern ist in diesem Browser nicht möglich. Dein Fortschritt geht beim Schließen verloren."));
-  } else if (SRS.meta && Object.keys(SRS.days).length >= 3 && nowMs() - (SRS.meta.lastBackup || 0) > 14 * 86400000) {
-    var tip = el("button", "tipbox", "Tipp: Sichere deinen Fortschritt (Einstellungen → Daten).");
-    tip.type = "button";
-    tip.addEventListener("click", function () { goSub("settings"); });
-    wrap.appendChild(tip);
+  var hero = el("div", "hero"), more10 = !tot && res.newc.length > res.counts.n;
+  if (tot) {
+    hero.appendChild(el("div", "hnum", String(tot)));
+    hero.appendChild(el("div", "hlabel", tot === 1 ? "Karte für heute" : "Karten für heute"));
+  } else {
+    hero.appendChild(icon("check", "bigicon"));
+    hero.appendChild(el("div", "dtitle", "Fertig für heute"));
   }
-
+  var info = [];
+  if (rec.r) info.push(rec.r + " geschafft", fmtMin(rec.ms));
+  if (st > 1) info.push(st + " Tage in Folge");
+  if (info.length) hero.appendChild(el("div", "hsub", info.join(" · ")));
+  if (tot || more10) {
+    var cta = el("button", "cta", tot ? "Jetzt lernen" : "Noch 10 neue Karten");
+    cta.type = "button";
+    cta.addEventListener("click", function () {
+      if (more10) { dayRec(res.today).x = (dayRec(res.today).x || 0) + 10; saveSrs(); }
+      startStudy(null);
+    });
+    hero.appendChild(cta);
+  }
+  wrap.appendChild(hero);
 
   var ds = sect("Decks");
   allDecks().forEach(function (deck) {
-    var on = deckActive(deck);
-    var cc = scan([deck.id], now).counts;
-    var li = el("li", "deckrow" + (on ? "" : " off"));
-    var main = el("button", "deckmain");
-    main.type = "button";
-    main.appendChild(icon(deck.icon, "dico"));
-    var t = el("span", "tl");
-    t.appendChild(el("span", "dname", deck.name));
-    if (on) t.appendChild(cntSpans(cc));
-    else t.appendChild(el("span", "tsub", "Pausiert"));
-    main.appendChild(t);
-    main.addEventListener("click", function () { startStudy([deck.id]); });
-    li.appendChild(main);
-    li.appendChild(toggle(on, function (v) {
-      if (deck.kind === "builtin") cfg.deckOn[deck.id] = v; else deck.d.on = v;
-      if (deck.kind === "builtin") saveCfg(); else saveDecks();
-      rerenderSoon();
-    }));
-    var g = el("button", "dgear");
-    g.type = "button";
-    g.setAttribute("aria-label", "Deck-Optionen: " + deck.name);
-    g.innerHTML = CHEV;
-    g.addEventListener("click", function () { goSub("deck", deck.id); });
-    li.appendChild(g);
+    var on = deckActive(deck), cc = on ? scan([deck.id], now).counts : null, due = on ? cc.l + cc.d : 0;
+    var li = navRow(deck.icon, deck.name, null, function () { goSub("deck", deck.id); });
+    if (!on) li.classList.add("off");
+    var tx = on ? (due ? due + " fällig" : "") : "Aus";
+    if (tx) li.firstChild.insertBefore(el("span", "dstat", tx), li.firstChild.lastChild);
     ds.ul.appendChild(li);
   });
   wrap.appendChild(ds);
 
-  var dsec = el("section");
-  dsec.appendChild(el("h2", null, "Abfragerichtung"));
-  dsec.appendChild(seg([["es", "ES → DE"], ["de", "DE → ES"], ["mix", "Gemischt"]], cfg.dir, "Abfragerichtung", function (v) { cfg.dir = v; invalidateDefs(); saveCfg(); rerender(); }));
-  dsec.appendChild(el("p", "foot", "Gemischt: jedes Wort wird zufällig in einer der beiden Richtungen gefragt. Gilt für die eingebauten Decks."));
-  wrap.appendChild(dsec);
-
   var more = sect("Mehr");
-  more.ul.appendChild(navRow("stats", "Statistik", "Vorschau, Reifegrad, Serie", function () { goSub("stats"); }));
-  more.ul.appendChild(navRow("import", "Anki-Deck importieren", "CSV, TSV oder TXT aus Anki", function () { L.imp = null; goSub("imp"); }));
-  more.ul.appendChild(navRow("settings", "Einstellungen", "Limits, Richtung, Sicherung", function () { goSub("settings"); }));
-  more.ul.appendChild(navRow("help", "So funktioniert das Lernen", "Die vier Bewertungen erklärt", showHelp));
+  more.ul.appendChild(navRow("stats", "Statistik", null, function () { goSub("stats"); }));
+  more.ul.appendChild(navRow("settings", "Einstellungen", null, function () { goSub("settings"); }));
   wrap.appendChild(more);
-
-  var cta = el("button", "cta");
-  cta.type = "button";
-  if (tot > 0) {
-    cta.textContent = "Lernen · " + tot + (tot === 1 ? " Karte" : " Karten");
-    cta.addEventListener("click", function () { startStudy(null); });
-  } else if (res.newc.length > res.counts.n) {
-    cta.textContent = "Noch 10 neue Karten lernen";
-    cta.addEventListener("click", function () { dayRec(res.today).x = (dayRec(res.today).x || 0) + 10; saveSrs(); startStudy(null); });
-  } else {
-    cta.textContent = "Alles erledigt";
-    cta.disabled = true;
-  }
-  hero.appendChild(cta);
 }
 function showHelp() {
   openSheet("So funktioniert das Lernen", [], "Jede Karte kommt nach einem Abstand wieder. Je besser du sie kennst, desto größer der Abstand.\n\nNochmal: nicht gewusst. Kommt gleich wieder.\nSchwer: gewusst, aber mühsam. Kleiner Schritt.\nGut: gewusst. Normaler Abstand.\nEinfach: völlig klar. Großer Abstand.\n\nUnter jedem Knopf siehst du, wann die Karte wiederkommt. Ehrlich bewerten ist wichtig: Wer immer „Gut“ drückt, vergisst später mehr.");
@@ -3515,6 +3444,11 @@ function learnDeck(wrap) {
   go.style.marginTop = "16px";
   go.addEventListener("click", function () { startStudy([deck.id]); });
   wrap.appendChild(go);
+  var act = sect(null, "Ausgeschaltete Decks kommen beim täglichen Lernen nicht vor.");
+  act.ul.appendChild(switchRow("Täglich mitlernen", null, deckActive(deck), function (v) {
+    if (deck.kind === "builtin") { cfg.deckOn[deck.id] = v; saveCfg(); } else { deck.d.on = v; saveDecks(); }
+  }));
+  wrap.appendChild(act);
 
   if (deck.kind === "builtin") {
     if (deck.id === "verben") {
@@ -3677,6 +3611,12 @@ function learnSettings(wrap) {
   wd.ul.appendChild(segRow("Lernschritte", null, [["short", "1 Min"], ["std", "1 · 10 Min"], ["long", "1 · 10 · 60"]], cfg.steps, function (v) { cfg.steps = v; saveCfg(); }));
   wd.ul.appendChild(segRow("Abstände", null, [[0.8, "Kürzer"], [1, "Normal"], [1.2, "Länger"]], cfg.ivm, function (v) { cfg.ivm = v; saveCfg(); }));
   wrap.appendChild(wd);
+
+  var mo = sect("Mehr");
+  mo.ul.appendChild(navRow("help", "So funktioniert das Lernen", null, showHelp));
+  mo.ul.appendChild(navRow("import", "Anki-Deck importieren", null, function () { L.imp = null; goSub("imp"); }));
+  mo.ul.appendChild(navRow("verben", "Zum klassischen Modus", "Runde mit 10 oder 20 Karten, ohne Tagesplan", function () { L.sub = "home"; setLearnUI("legacy"); toTop(); }));
+  wrap.appendChild(mo);
 
   var last = SRS.meta.lastBackup ? new Date(SRS.meta.lastBackup).toLocaleDateString("de-DE") : "noch nie";
   var da = sect("Daten", "Dein Fortschritt liegt nur in diesem Browser. Sichere ihn ab und zu, vor allem vor einem Gerätewechsel. Letzte Sicherung: " + last + ".");
