@@ -348,7 +348,7 @@ mark { border-radius: 4px; background: var(--accent-soft); color: var(--accent);
 .empty.after .emptyt { font-size: 17px; }
 .empty.after .emptys, .empty.after .trweb { display: none; }
 .empty.after.on { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.empty.after .emptyt, .empty.after #askAi { grid-column: 1 / -1; }
+.empty.after .emptyt, .empty.after #askAi, .empty.after #addOwn { grid-column: 1 / -1; }
 .empty.after .trbtn { width: 100%; max-width: none; min-height: 48px; margin: 0; background: var(--field); color: var(--text); font-size: 15px; }
 .conj {
   display: grid;
@@ -638,6 +638,15 @@ body:not(.quizzing) .lhead { position: sticky; top: var(--safe-top); z-index: 10
 .sheetov.out { pointer-events: none; animation: fadein 0.22s ease-in reverse forwards; }
 .sheetov.out .sheet { animation: slidedown 0.22s ease-in forwards; }
 .sheet input[type=file] { width: 100%; margin: 4px 0 10px; font: inherit; color: var(--text); }
+.field { display: block; margin: 0 4px 12px; font-size: 14px; font-weight: 500; color: var(--text-2); }
+.field input { display: block; width: 100%; height: 52px; margin-top: 6px; padding: 0 14px; border: 1.5px solid transparent; border-radius: 14px; background: var(--cell); color: var(--text); font: inherit; font-size: 18px; font-weight: 400; -webkit-appearance: none; appearance: none; transition: border-color 0.2s ease; }
+.field input:focus { outline: none; border-color: var(--accent); }
+.field input::placeholder { color: var(--text-2); opacity: 0.7; }
+.field input.miss, .field input.miss:focus { border-color: var(--bad); }
+.swaprow { display: flex; justify-content: flex-end; margin: -4px 8px 6px; }
+.swaprow .link { min-height: 32px; }
+.sheetb.pri { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.allbtn .ic { width: 20px; height: 20px; color: var(--accent); opacity: 1; }
 .sheett { padding: 6px 6px 4px; font-size: 17px; font-weight: 700; text-align: center; }
 .sheetn { padding: 0 6px 10px; font-size: 14px; line-height: 1.4; color: var(--text-2); white-space: pre-line; text-align: left; }
 .sheetb { display: block; width: 100%; min-height: 52px; margin-top: 8px; border: 0; border-radius: 12px; background: var(--cell); color: var(--text); font: inherit; font-size: 17px; cursor: pointer; }
@@ -712,6 +721,8 @@ button, .filebtn { touch-action: manipulation; -webkit-user-select: none; user-s
     </div>
     <div class="emptys aihint">Bedeutung und Verwendung erklären lassen:</div>
     <a id="askAi" class="cta sec trbtn" target="_blank" rel="noopener">KI fragen</a>
+    <div class="emptys aihint">Du kennst die Übersetzung schon?</div>
+    <button id="addOwn" class="cta sec trbtn" type="button">Übersetzung hinzufügen</button>
   </div>
 </div>
 <div id="viewLearn" hidden></div>
@@ -839,6 +850,7 @@ var DATA = [
     ["hacer una chancha", "zusammenlegen (Gruppenkasse)", null, "Hacemos una chancha para el viaje."],
     ["bacán", "cool, klasse", null, "Peru, Chile. Wie chévere."]
   ]},
+  { id: "eigene", title: "Eigene Wörter", items: [] },
   { id: "begruessung", title: "Begrüßung & Smalltalk", items: [
     ["¿Cómo estás?", "Wie geht's?", null, "unter Gleichaltrigen, du"],
     ["¿Cómo está usted?", "Wie geht es Ihnen?", null, "höflich, Sie"],
@@ -1423,7 +1435,8 @@ var GROUPS = [
   { id: "zeit", title: "Zahlen & Zeit", cats: ["zahlen", "ordnung", "uhrzeit", "wochentage", "monate", "datum", "tage", "tageszeit", "wann"] },
   { id: "notfall", title: "Notfall", cats: ["notfall"] },
   { id: "lernhilfen", title: "Lernhilfen", cats: ["fallen", "muster", "erkennbar"] },
-  { id: "schimpfen", title: "Schimpfen", cats: ["wut", "beleidigung", "lustig", "wehren"] }
+  { id: "schimpfen", title: "Schimpfen", cats: ["wut", "beleidigung", "lustig", "wehren"] },
+  { id: "eigene", title: "Eigene Wörter", cats: ["eigene"] }
 ];
 (function () {
   var byId = {};
@@ -1438,6 +1451,8 @@ var GROUPS = [
 
 /* Linien-Icons, überwiegend aus Lucide (ISC-Lizenz, lucide.dev) */
 var ICONS = {
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
   lookup: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   learn: '<path d="M22 10 12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
@@ -1471,7 +1486,8 @@ var GMETA = {
   zeit: ["zeit", "Zahlen, Uhrzeit, Datum"],
   notfall: ["notfall", "Hilfe und Gesundheit"],
   lernhilfen: ["lernhilfen", "Fallen und Muster"],
-  schimpfen: ["schimpfen", "Wut, Beleidigungen, Humor"]
+  schimpfen: ["schimpfen", "Wut, Beleidigungen, Humor"],
+  eigene: ["edit", "Selbst eingetragen"]
 };
 var APP_TITLE = "Spanisch in Südamerika", lookupTitle = APP_TITLE;
 var state = { q: "" };
@@ -1615,7 +1631,7 @@ function sayBtn(text) {
 function canSay(cat, it) { return cat.quiz !== false && it[0].indexOf(" + ") === -1; }
 document.addEventListener("click", function (e) {
   var b = e.target.closest && e.target.closest(".say");
-  if (b) speak(b.getAttribute("data-say"));
+  if (b && b.hasAttribute("data-say")) speak(b.getAttribute("data-say"));
 });
 function buildSection(cat, rows, showHead) {
   var sec = el("section");
@@ -1683,6 +1699,14 @@ function buildSection(cat, rows, showHead) {
       var end = el("div", "rowend");
       if (tags.childNodes.length) end.appendChild(tags);
       if (canSay(cat, it)) end.appendChild(sayBtn(it[0]));
+      if (cat.id === "eigene") {
+        var ed = el("button", "say");
+        ed.type = "button";
+        ed.setAttribute("aria-label", "Bearbeiten: " + it[0]);
+        ed.appendChild(icon("edit").firstChild);
+        ed.addEventListener("click", function () { ownSheet(it, ""); });
+        end.appendChild(ed);
+      }
       if (end.childNodes.length) li.appendChild(end);
     }
     ul.appendChild(li);
@@ -1734,10 +1758,10 @@ function openAppOr(app, web) {
   }, 1500);
   location.href = app;
 }
-function allButton(total, target) {
+function allButton(total, target, label) {
   var b = el("button", "allbtn");
   b.type = "button";
-  b.appendChild(el("span", "nl", "Alles als Liste"));
+  b.appendChild(el("span", "nl", label || "Alles als Liste"));
   b.appendChild(el("span", "nc", String(total)));
   b.insertAdjacentHTML("beforeend", CHEV);
   b.addEventListener("click", function () { setView(target, true); });
@@ -1759,6 +1783,7 @@ function renderList() {
   if (v === "home") {
     var grid = el("div", "tiles");
     GROUPS.forEach(function (g) {
+      if (g.id === "eigene") return;
       var b = el("button", "tile");
       b.type = "button";
       b.appendChild(icon(GMETA[g.id][0], "ticon"));
@@ -1770,10 +1795,12 @@ function renderList() {
       grid.appendChild(b);
     });
     list.appendChild(grid);
+    list.appendChild(allButton(OWN.length, { v: "cat", c: "eigene" }, "Eigene Wörter"));
     list.appendChild(allButton(countItems(DATA), { v: "all" }));
   } else if (v === "all") {
     title = "Alle Wörter";
     GROUPS.forEach(function (g) {
+      if (!countItems(groupCats(g))) return;
       list.appendChild(el("h3", "gtitle", g.title));
       appendCats(groupCats(g));
     });
@@ -1802,7 +1829,16 @@ function renderList() {
     var cat = catByIdL(view.c), pg = groupById(cat.group);
     title = cat.title;
     if (groupCats(pg).length > 1) parentLabel = pg.title;
-    list.appendChild(buildSection(cat, cat.items, false));
+    if (cat.items.length) list.appendChild(buildSection(cat, cat.items, false));
+    if (cat.id === "eigene") {
+      if (!OWN.length) list.appendChild(el("p", "hint", "Hier stehen Wörter und Sätze, die du selbst einträgst. Sie bleiben auf diesem Gerät gespeichert und kommen auch in der Suche und beim Lernen vor."));
+      var add = el("button", "allbtn");
+      add.type = "button";
+      add.appendChild(icon("plus").firstChild);
+      add.appendChild(el("span", "nl", "Übersetzung hinzufügen"));
+      add.addEventListener("click", function () { ownSheet(null, ""); });
+      list.appendChild(add);
+    }
   }
   if (view.s) parentLabel = "Suche";
   lookupTitle = title;
@@ -1813,6 +1849,111 @@ function renderList() {
     setTitle(title);
   }
 }
+
+/* ---------- Eigene Wörter: nur auf diesem Gerät gespeichert ---------- */
+var KEY_OWN = "spanisch-peru-eigene";
+var OWN = catByIdL("eigene").items;
+/* OWN ist die Liste des Themas selbst, deshalb nur den Inhalt tauschen */
+function setOwn(rows) {
+  OWN.length = 0;
+  (Array.isArray(rows) ? rows : []).forEach(function (x) {
+    if (x && typeof x[0] === "string" && typeof x[1] === "string") OWN.push([x[0], x[1], null, typeof x[3] === "string" ? x[3] : ""]);
+  });
+}
+try { setOwn(JSON.parse(localStorage.getItem(KEY_OWN) || "[]")); } catch (e) {}
+function saveOwn() {
+  invalidateDefs();
+  try { localStorage.setItem(KEY_OWN, JSON.stringify(OWN)); return true; } catch (e) { return false; }
+}
+function ownChanged(msg) {
+  toast(saveOwn() ? msg : "Speichern ist hier nicht möglich");
+  if (mode === "search") renderSearch();
+  else if (mode === "lookup") { var y = appEl.scrollTop; renderList(); appEl.scrollTop = y; }
+}
+function looksSpanish(t) { return /[ñ¿¡áéíóú]/i.test(t) || /^(el|la|los|las|un|una|me|te|se|qué|no|yo|muy|estoy|soy) /i.test(t); }
+function ownSheet(it, query) {
+  closeSheet();
+  query = query.trim();
+  var ov = el("div", "sheetov"), p = el("form", "sheet");
+  ov.id = "sheet";
+  p.setAttribute("role", "dialog");
+  p.setAttribute("aria-label", "Eigene Übersetzung");
+  p.appendChild(el("div", "sheett", it ? "Eintrag bearbeiten" : "Eigene Übersetzung"));
+  function field(label, value, ph, lang) {
+    var l = el("label", "field", label), i = el("input");
+    i.type = "text";
+    i.value = value;
+    i.placeholder = ph;
+    i.setAttribute("lang", lang);
+    i.setAttribute("autocomplete", "off");
+    i.setAttribute("enterkeyhint", "done");
+    if (lang === "es") { i.setAttribute("autocapitalize", "off"); i.setAttribute("autocorrect", "off"); i.setAttribute("spellcheck", "false"); }
+    i.addEventListener("input", function () { i.classList.remove("miss"); });
+    l.appendChild(i);
+    p.appendChild(l);
+    return i;
+  }
+  var isEs = looksSpanish(query);
+  var es = field("Spanisch", it ? it[0] : (isEs ? query : ""), "z. B. la maleta", "es");
+  var de = field("Deutsch", it ? it[1] : (isEs ? "" : query), "z. B. der Koffer", "de");
+  var sr = el("div", "swaprow"), sw = el("button", "link", "Spanisch und Deutsch tauschen");
+  sw.type = "button";
+  sw.addEventListener("click", function () { var t = es.value; es.value = de.value; de.value = t; });
+  sr.appendChild(sw);
+  p.appendChild(sr);
+  var note = field("Notiz (optional)", it ? it[3] : "", "z. B. ein Beispielsatz", "de");
+  function btn(label, cls, type, fn) {
+    var b = el("button", "sheetb " + cls, label);
+    b.type = type;
+    if (fn) b.addEventListener("click", fn);
+    p.appendChild(b);
+  }
+  btn("Speichern", "pri", "submit");
+  if (it) btn("Löschen", "danger", "button", function () {
+    confirmSheet("Eintrag löschen?", "„" + it[0] + "“ wird von diesem Gerät entfernt.", "Löschen", function () {
+      OWN.splice(OWN.indexOf(it), 1);
+      ownChanged("Gelöscht");
+    });
+  });
+  btn("Abbrechen", "cancel", "button", closeSheet);
+  p.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var a = es.value.trim(), b = de.value.trim();
+    if (!a || !b) {
+      es.classList.toggle("miss", !a);
+      de.classList.toggle("miss", !b);
+      (a ? de : es).focus();
+      return;
+    }
+    var row = [a, b, null, note.value.trim()];
+    /* Gleicher spanischer Text: ersetzen statt doppelt führen */
+    var at = it ? OWN.indexOf(it) : -1;
+    OWN.forEach(function (x, i) { if (at === -1 && normKey(x[0]) === normKey(a)) at = i; });
+    if (at === -1) OWN.unshift(row); else OWN[at] = row;
+    closeSheet();
+    ownChanged("Gespeichert");
+  });
+  ov.addEventListener("click", function (e) { if (e.target === ov) closeSheet(); });
+  ov.appendChild(p);
+  document.body.appendChild(ov);
+  liftOverKeyboard(ov);
+  if (!it) (isEs || !query ? (query ? de : es) : es).focus({ preventScroll: true });
+}
+/* iOS legt die Tastatur über fixierte Elemente: Blatt um ihre Höhe anheben */
+function liftOverKeyboard(ov) {
+  var vv = window.visualViewport;
+  if (!vv) return;
+  function fitIn() {
+    if (!ov.isConnected) { vv.removeEventListener("resize", fitIn); vv.removeEventListener("scroll", fitIn); return; }
+    ov.style.top = vv.offsetTop + "px";
+    ov.style.bottom = "auto";
+    ov.style.height = vv.height + "px";
+    ov.firstChild.style.maxHeight = Math.round(vv.height * 0.94) + "px";
+  }
+  vv.addEventListener("resize", fitIn);
+  vv.addEventListener("scroll", fitIn);
+}
+document.getElementById("addOwn").addEventListener("click", function () { ownSheet(null, state.q); });
 
 /* ---------- Suche ---------- */
 var KEY_RECENT = "spanisch-peru-suche";
@@ -2360,7 +2501,7 @@ function invalidateDefs() { DEFS = null; }
 function normKey(x) { return x.toLowerCase().replace(/[.¿?¡!…]/g, "").trim(); }
 function builtinDecks() {
   return GROUPS.filter(function (g) {
-    return groupCats(g).some(function (c) { return c.quiz !== false; });
+    return groupCats(g).some(function (c) { return c.quiz !== false && c.items.length; });
   }).map(function (g) {
     return { id: g.id, name: g.title, icon: GMETA[g.id][0], desc: GMETA[g.id][1], kind: "builtin" };
   });
@@ -2964,20 +3105,40 @@ function gradeAny(typed, target) {
   });
   return best;
 }
+/* Vorlesen mit den Stimmen des Geräts. Manche Browser bieten zusätzlich Online-Stimmen an:
+   Ohne Netz nur Gerätestimmen nehmen, und klappt eine Stimme nicht, die nächste versuchen. */
+function spanishVoices() {
+  var order = ["es-PE", "es-MX", "es-US", "es-CO", "es-AR", "es-ES"], all = window.speechSynthesis.getVoices();
+  function rank(v) { var k = order.indexOf(v.lang.replace("_", "-")); return k < 0 ? order.length : k; }
+  return {
+    known: all.length > 0,
+    list: all.filter(function (v) { return v.lang && v.lang.slice(0, 2) === "es" && (navigator.onLine !== false || v.localService !== false); })
+      .sort(function (a, b) { return rank(a) - rank(b); })
+  };
+}
 function speak(text) {
-  try {
-    var u = new SpeechSynthesisUtterance(text);
-    var vs = window.speechSynthesis.getVoices(), v = null;
-    ["es-PE", "es-MX", "es-US", "es-CO", "es-AR", "es-ES"].forEach(function (l) {
-      if (!v) v = vs.filter(function (x) { return x.lang && x.lang.replace("_", "-") === l; })[0] || null;
-    });
-    if (!v) v = vs.filter(function (x) { return x.lang && x.lang.slice(0, 2) === "es"; })[0] || null;
+  var syn = window.speechSynthesis;
+  if (!syn || !window.SpeechSynthesisUtterance) { toast("Vorlesen geht in diesem Browser nicht"); return; }
+  var vs = spanishVoices();
+  if (vs.known && !vs.list.length) {
+    toast(navigator.onLine === false ? "Offline ist keine spanische Stimme auf dem Gerät" : "Keine spanische Stimme auf dem Gerät. Du kannst sie in den Bedienungshilfen laden.");
+    return;
+  }
+  /* Nach einem Fehler nur noch Gerätestimmen */
+  var tries = vs.list.slice(0, 1).concat(vs.list.slice(1).filter(function (v) { return v.localService !== false; }).slice(0, 2));
+  function say(k) {
+    var u = new SpeechSynthesisUtterance(text), v = tries[k];
     u.lang = v ? v.lang : "es-ES";
     if (v) u.voice = v;
     u.rate = 0.9;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
+    u.onerror = function (e) {
+      if (e.error === "canceled" || e.error === "interrupted") return;
+      if (k + 1 < tries.length) say(k + 1);
+      else toast("Vorlesen hat nicht geklappt");
+    };
+    syn.speak(u);
+  }
+  try { syn.cancel(); say(0); } catch (e) {}
 }
 function reveal() {
   if (!S || !S.cur || S.shown) return;
@@ -3415,7 +3576,7 @@ function learnDeck(wrap) {
 }
 
 /* ----- Einstellungen ----- */
-function backupObj() { return { app: "spanisch-peru", v: 1, saved: nowMs(), cfg: cfg, srs: SRS, decks: DECKS }; }
+function backupObj() { return { app: "spanisch-peru", v: 1, saved: nowMs(), cfg: cfg, srs: SRS, decks: DECKS, own: OWN }; }
 function backupText() { return JSON.stringify(backupObj()); }
 function downloadText(name, text) {
   try {
@@ -3451,6 +3612,7 @@ function restoreBackup(txt) {
   SRS.cards = o.srs.cards; SRS.days = o.srs.days || {}; SRS.buried = o.srs.buried || { day: -1, sibs: {} };
   SRS.meta = o.srs.meta || { start: nowMs(), lastBackup: 0 };
   DECKS = o.decks || [];
+  if (o.own) { setOwn(o.own); saveOwn(); }
   invalidateDefs();
   dirtyCfg = dirtySrs = dirtyDecks = true;
   flush();
@@ -3968,7 +4130,7 @@ function legSettings0() {
     body.appendChild(ex);
   });
 
-  var topicCats = DATA.filter(function (c) { return c.quiz !== false && c.type !== "verbs" && c.id !== "erzaehlen"; });
+  var topicCats = DATA.filter(function (c) { return c.quiz !== false && c.items.length && c.type !== "verbs" && c.id !== "erzaehlen"; });
   GROUPS.forEach(function (g) {
     var cats = topicCats.filter(function (c) { return c.group === g.id; });
     if (!cats.length) return;
