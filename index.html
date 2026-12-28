@@ -309,7 +309,10 @@ li.verb { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px
   color: var(--text-2);
   font-size: 17px;
 }
-.empty.on { display: block; }
+.empty.on { display: block; animation: fadein 0.2s ease-out; }
+.emptyt { color: var(--text); font-size: 20px; font-weight: 600; }
+.emptys { margin: 6px 0 20px; font-size: 15px; }
+.empty .trbtn { display: flex; align-items: center; justify-content: center; max-width: 360px; margin: 10px auto 0; text-decoration: none; }
 
 [hidden] { display: none !important; }
 .seg { position: relative; display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--field); }
@@ -609,7 +612,12 @@ button, .filebtn { touch-action: manipulation; -webkit-user-select: none; user-s
 
 <div id="viewLookup">
   <main id="list"></main>
-  <p id="empty" class="empty">Nichts gefunden</p>
+  <div id="empty" class="empty">
+    <div class="emptyt">Nichts gefunden</div>
+    <div class="emptys">Mit Google Übersetzer nachschlagen:</div>
+    <a id="trDe" class="cta trbtn" target="_blank" rel="noopener">Deutsch → Spanisch</a>
+    <a id="trEs" class="cta sec trbtn" target="_blank" rel="noopener">Spanisch → Deutsch</a>
+  </div>
 </div>
 <div id="viewLearn" hidden></div>
 </div>
@@ -1522,6 +1530,9 @@ function buildSection(cat, rows, showHead) {
   return sec;
 }
 
+function translateUrl(from, to, text) {
+  return "https://translate.google.com/?sl=" + from + "&tl=" + to + "&op=translate&text=" + encodeURIComponent(text.trim());
+}
 function renderList() {
   list.textContent = "";
   var q = norm(state.q.trim());
@@ -1559,6 +1570,10 @@ function renderList() {
       shown += rows.length;
     });
     emptyEl.classList.toggle("on", shown === 0);
+    if (!shown) {
+      document.getElementById("trDe").href = translateUrl("de", "es", state.q);
+      document.getElementById("trEs").href = translateUrl("es", "de", state.q);
+    }
   } else if (v === "home") {
     var total = 0;
     DATA.forEach(function (c) { total += c.items.length; });
