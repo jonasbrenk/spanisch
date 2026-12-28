@@ -1,6 +1,6 @@
-# Spanisch in Peru
+# Spanisch in Südamerika
 
-Offline-capable Spanish learning app for Peru. The site is a static PWA in the
+Offline-capable Spanish learning app for South America. The site is a static PWA in the
 repository root; no build step is required.
 
 ## GitHub Pages

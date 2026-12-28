@@ -6,18 +6,19 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Spanisch Peru">
+<meta name="apple-mobile-web-app-title" content="Spanisch">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<title>Spanisch Cheat Sheet Peru</title>
-<meta name="claude:search" content="Sprachführer und Vokabeltrainer für Spanisch auf Reisen in Peru und Südamerika. Nachschlagen nach Themen wie Sätze, Zahlen, Uhrzeit, Verben und Essen bestellen, oder Lernen mit Karteikarten im Anki-Stil mit Wiederholungsabständen, Tippmodus und Import von Anki-Decks. Optik wie eine iPhone-App, Texte auf Deutsch.">
+<title>Spanisch Cheat Sheet Südamerika</title>
+<meta name="claude:search" content="Sprachführer und Vokabeltrainer für Spanisch auf Reisen in Südamerika. Nachschlagen nach Themen wie Sätze, Zahlen, Uhrzeit, Verben und Essen bestellen, oder Lernen mit Karteikarten im Anki-Stil mit Wiederholungsabständen, Tippmodus und Import von Anki-Decks. Optik wie eine iPhone-App, Texte auf Deutsch.">
 <style>
 /* Layout: iOS-Stil, gruppierte Listen, feste Suche + Kategorie-Chips oben */
 :root {
+  --safe-top: env(safe-area-inset-top);
   --bg: #f2f2f7;
   --cell: #ffffff;
   --text: #1c1c1e;
@@ -78,6 +79,11 @@
   color-scheme: dark;
 }
 
+/* iOS: Der Blur am oberen Rand reicht unter die Statusleiste, daher mehr Abstand */
+@supports (-webkit-touch-callout: none) {
+  :root { --safe-top: calc(env(safe-area-inset-top) + 20px); }
+}
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
@@ -93,7 +99,7 @@ body {
 }
 
 header {
-  padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-left)) 8px max(16px, env(safe-area-inset-left));
+  padding: calc(12px + var(--safe-top)) max(16px, env(safe-area-inset-left)) 8px max(16px, env(safe-area-inset-left));
 }
 h1 {
   margin: 0;
@@ -130,13 +136,13 @@ h1 {
   top: 0;
   left: 0;
   right: 0;
-  height: env(safe-area-inset-top);
+  height: var(--safe-top);
   z-index: 20;
   background: var(--bar);
 }
 .nav {
   position: sticky;
-  top: env(safe-area-inset-top);
+  top: var(--safe-top);
   z-index: 10;
   padding: 8px 0;
   background: var(--bar);
@@ -405,7 +411,7 @@ ul.gsub { border-radius: 0; background: none; }
 .cta.sec { margin-top: 10px; background: var(--field); color: var(--text); }
 .cta:disabled { opacity: 0.4; cursor: default; }
 
-.qtop { display: flex; align-items: center; justify-content: space-between; padding-top: calc(10px + env(safe-area-inset-top)); }
+.qtop { display: flex; align-items: center; justify-content: space-between; padding-top: calc(10px + var(--safe-top)); }
 .qquit { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 17px; cursor: pointer; }
 .qcount { font-size: 15px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .prog { height: 4px; border-radius: 2px; background: var(--field); overflow: hidden; }
@@ -478,7 +484,7 @@ ul.gsub { border-radius: 0; background: none; }
 .navb .tl { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .navb.act { color: var(--accent); min-height: 50px; }
 .navb.act.danger { color: var(--accent); }
-.lhead { padding-top: calc(10px + env(safe-area-inset-top)); margin-left: -8px; }
+.lhead { padding-top: calc(10px + var(--safe-top)); margin-left: -8px; }
 body:not(.quizzing) .lhead { padding-top: 6px; }
 .ltitle { margin: 6px 0 0; padding: 0 4px; font-size: 28px; font-weight: 700; letter-spacing: 0.2px; text-transform: none; color: var(--text); }
 .stepper { display: flex; align-items: center; gap: 4px; }
@@ -564,7 +570,7 @@ body:not(.quizzing) .lhead { padding-top: 6px; }
 <div class="statusbg"></div>
 <div id="app">
 <header>
-  <h1>Spanisch in Peru</h1>
+  <h1>Spanisch in Südamerika</h1>
 </header>
 
 <nav class="nav" id="nav">
@@ -1423,7 +1429,7 @@ function renderList() {
   var q = norm(state.q.trim());
   var shown = 0;
   var v = view.v;
-  var title = "Spanisch in Peru";
+  var title = "Spanisch in Südamerika";
   var parentLabel = "Themen";
 
   if (v === "all") {
