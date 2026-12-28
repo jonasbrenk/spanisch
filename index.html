@@ -168,8 +168,10 @@ h1 {
 body.scrolled .topbar { border-bottom-color: var(--sep); }
 .backbar { display: flex; align-items: center; min-height: 44px; margin-top: var(--safe-top); padding: 0 max(12px, env(safe-area-inset-left)); }
 .backbar .backbtn { position: relative; z-index: 1; max-width: 45%; min-height: 44px; white-space: nowrap; }
-#backLabel { overflow: hidden; text-overflow: ellipsis; }
-.bartitle { position: absolute; left: 27%; right: 27%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; text-align: center; opacity: 0; transform: translateY(6px); transition: opacity 0.2s ease, transform 0.25s var(--ease); }
+#backLabel { overflow: hidden; text-overflow: ellipsis; transition: opacity 0.2s ease, transform 0.25s var(--ease); }
+/* Steht der Titel in der Leiste, bleibt links nur der Pfeil */
+body.titled #backLabel { opacity: 0; transform: translateX(-8px); }
+.bartitle { position: absolute; left: max(27%, 106px); right: max(27%, 106px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; text-align: center; opacity: 0; transform: translateY(6px); transition: opacity 0.2s ease, transform 0.25s var(--ease); }
 body.titled .bartitle { opacity: 1; transform: none; }
 .backbar:not([hidden]) + header { padding-top: 4px; }
 .searchbar { padding: 6px 0 10px; }
