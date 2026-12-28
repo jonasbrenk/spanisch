@@ -105,11 +105,12 @@ header {
 }
 h1 {
   margin: 0;
-  font-size: 30px;
-  line-height: 1.12;
+  font-size: 28px;
+  line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.4px;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .backrow { padding: 0 max(16px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
 .backbtn { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px 0 4px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 17px; cursor: pointer; }
@@ -1340,6 +1341,18 @@ appEl.addEventListener("scroll", function () { document.body.classList.toggle("s
 /* iOS zeigt :active nur, wenn es einen Touch-Listener gibt */
 document.addEventListener("touchstart", function () {}, { passive: true });
 var h1El = document.querySelector("h1");
+/* Titel immer einzeilig: Schrift verkleinern, bis er passt. Unter 20px darf er umbrechen. */
+function setTitle(t) {
+  h1El.textContent = t;
+  fitTitle();
+}
+function fitTitle() {
+  var px = 28;
+  h1El.style.whiteSpace = "nowrap";
+  h1El.style.fontSize = "";
+  while (px > 20 && h1El.scrollWidth > h1El.clientWidth) h1El.style.fontSize = --px + "px";
+  if (h1El.scrollWidth > h1El.clientWidth) h1El.style.whiteSpace = "";
+}
 var searchWrap = document.querySelector(".search");
 var backRow = document.getElementById("backRow");
 var backBtn = document.getElementById("back");
@@ -1483,7 +1496,7 @@ function renderList() {
     parentLabel = groupCats(pg).length > 1 ? pg.title : "Themen";
   }
   lookupTitle = title;
-  h1El.textContent = viewLookup.hidden ? APP_TITLE : title;
+  setTitle(viewLookup.hidden ? APP_TITLE : title);
   searchWrap.hidden = v !== "home";
   backRow.hidden = v === "home";
   backLabel.textContent = parentLabel;
@@ -1751,7 +1764,7 @@ function setMode(m) {
   var same = viewLookup.hidden === (m !== "lookup");
   segSet(document.getElementById("modeSeg"), m === "lookup" ? 0 : 1);
   viewLookup.hidden = m !== "lookup";
-  h1El.textContent = m === "lookup" ? lookupTitle : APP_TITLE;
+  setTitle(m === "lookup" ? lookupTitle : APP_TITLE);
   viewLearn.hidden = m !== "learn";
   lookupBar.hidden = m !== "lookup";
   if (m === "lookup") document.body.classList.remove("settingsview");
@@ -3857,7 +3870,7 @@ legInit();
 loadCfg();
 loadStore();
 updateNavH();
-window.addEventListener("resize", updateNavH);
+window.addEventListener("resize", function () { fitTitle(); updateNavH(); });
 window.addEventListener("load", updateNavH);
 </script>
 <script>
