@@ -340,14 +340,11 @@ li.flash { animation: flash 1.6s ease-out; }
 /* Suche: das Feld ist das Hauptelement. Ohne Eingabe sitzt es groß in der oberen Mitte,
    beim Antippen rückt es nach oben und macht Platz für die Treffer. */
 .searchbar { padding: 8px 0 12px; }
-.searchbar .search input { height: 58px; padding: 0 52px 0 54px; border: 1.5px solid transparent; border-radius: 29px; background: var(--cell); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05); font-size: 19px; transition: border-color 0.2s ease; }
-.searchbar .search input:focus-visible { outline: none; border-color: var(--accent); }
+.searchbar .search input { height: 58px; padding: 0 52px 0 54px; border: 1.5px solid transparent; border-radius: 29px; background: var(--cell); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05); font-size: 19px; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.searchbar .search input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.1), 0 0 0 4px var(--accent-soft); }
 .searchbar .search > svg { left: 20px; width: 22px; height: 22px; color: var(--accent); }
 .searchbar .clear { right: 8px; width: 44px; height: 44px; }
 .searchbar .clear svg { width: 20px; height: 20px; }
-body.searching header { transition: padding 0.38s var(--ease); }
-body.searchidle header { padding-top: calc(var(--safe-top) + 84px); padding-bottom: 14px; text-align: center; }
-body.searchidle .results { padding-top: 22px; }
 .results { transition: padding 0.38s var(--ease); }
 .results { padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
 .results section { margin-top: 18px; }
@@ -2302,21 +2299,13 @@ function renderSearch() {
   setTranslate("Es", "es", "de");
   document.getElementById("askAi").href = aiUrl(state.q);
 }
-function searchTitle() { return document.body.classList.contains("searchidle") ? "Was suchst du?" : "Suche"; }
-/* Nur beim Öffnen des Tabs auf "groß" stellen: ein Sprung beim Verlassen des Felds würde Tipper verfehlen */
-function setIdle(on) {
-  document.body.classList.toggle("searchidle", on);
-  if (mode === "search") setTitle(searchTitle());
-}
 function onQuery() {
-  setIdle(false);
   state.q = input.value;
   showAll = false;
   clearBtn.classList.toggle("on", !!input.value);
   renderSearch();
 }
 input.addEventListener("input", function () { onQuery(); toTop(); });
-input.addEventListener("focus", function () { setIdle(false); });
 input.addEventListener("change", function () { remember(input.value); });
 input.addEventListener("keydown", function (e) { if (e.key === "Enter") input.blur(); });
 clearBtn.addEventListener("click", function () {
@@ -2486,8 +2475,7 @@ function setMode(m) {
   viewLearn.hidden = m !== "learn";
   backRow.hidden = m !== "lookup" || view.v === "home";
   document.body.classList.toggle("searching", m === "search");
-  setIdle(m === "search" && !state.q);
-  setTitle({ lookup: lookupTitle, search: searchTitle(), learn: "Lernen" }[m]);
+  setTitle({ lookup: lookupTitle, search: "Was suchst du?", learn: "Lernen" }[m]);
   if (m === "learn") { if (!S && !LQ) renderLearn(); }
   else document.body.classList.remove("settingsview", "learnsub");
   if (m === "search") renderSearch();
@@ -3283,17 +3271,21 @@ function gradeAny(typed, target) {
   });
   return best;
 }
-/* Vorlesen mit den Stimmen des Geräts. Manche Browser bieten zusätzlich Online-Stimmen an:
-   Ohne Netz nur Gerätestimmen nehmen, und klappt eine Stimme nicht, die nächste versuchen. */
+/* Vorlesen: beste Stimme zuerst (online oder hochwertig), dann nach Land.
+   Ohne Netz, bei Fehlern oder wenn die Online-Stimme hängt, übernimmt eine Gerätestimme. */
 function spanishVoices() {
   var order = ["es-PE", "es-MX", "es-US", "es-CO", "es-AR", "es-ES"], all = window.speechSynthesis.getVoices();
-  function rank(v) { var k = order.indexOf(v.lang.replace("_", "-")); return k < 0 ? order.length : k; }
+  function rank(v) {
+    var k = order.indexOf(v.lang.replace("_", "-"));
+    return (v.localService === false || /enhanced|premium|natural|erweitert/i.test(v.name) ? 0 : 100) + (k < 0 ? order.length : k);
+  }
   return {
     known: all.length > 0,
     list: all.filter(function (v) { return v.lang && v.lang.slice(0, 2) === "es" && (navigator.onLine !== false || v.localService !== false); })
       .sort(function (a, b) { return rank(a) - rank(b); })
   };
 }
+var speakT = null;
 function speak(text) {
   var syn = window.speechSynthesis;
   if (!syn || !window.SpeechSynthesisUtterance) { toast("Vorlesen geht in diesem Browser nicht"); return; }
@@ -3309,11 +3301,18 @@ function speak(text) {
     u.lang = v ? v.lang : "es-ES";
     if (v) u.voice = v;
     u.rate = 0.9;
-    u.onerror = function (e) {
-      if (e.error === "canceled" || e.error === "interrupted") return;
+    clearTimeout(speakT);
+    var over = false;
+    function next() {
+      if (over) return;
+      over = true;
+      clearTimeout(speakT);
       if (k + 1 < tries.length) say(k + 1);
       else toast("Vorlesen hat nicht geklappt");
-    };
+    }
+    u.onstart = function () { if (!over) clearTimeout(speakT); };
+    u.onerror = function (e) { if (e.error !== "canceled" && e.error !== "interrupted") next(); };
+    if (v && v.localService === false && k + 1 < tries.length) speakT = setTimeout(function () { syn.cancel(); next(); }, 2500);
     syn.speak(u);
   }
   try { syn.cancel(); say(0); } catch (e) {}
