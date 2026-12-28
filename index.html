@@ -418,8 +418,6 @@ mark { border-radius: 4px; background: var(--accent-soft); color: var(--accent);
 .trweb { margin-top: 22px; font-size: 14px; }
 .trweb span { display: flex; justify-content: center; gap: 12px; }
 .trweb a { padding: 12px; color: var(--accent); font-size: 15px; text-decoration: none; }
-.emptys.aihint { margin: 28px 0 12px; }
-.trweb:not([hidden]) + .aihint { margin-top: 16px; }
 .empty .trbtn { display: flex; align-items: center; justify-content: center; max-width: 360px; margin: 10px auto 0; text-decoration: none; }
 
 [hidden] { display: none !important; }
@@ -518,24 +516,21 @@ body:not(.quizzing) .startbar > * { pointer-events: auto; }
 .prog.thin { height: 3px; margin-top: 6px; }
 .prog.thin .fill { background: var(--good); }
 .qleft { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.cline { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 10px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-2); }
-.cline span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--c); vertical-align: 1px; }
 .cn { --c: var(--blue); } .cl { --c: var(--warn); } .cd { --c: var(--good); }
-.cstat { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; color: var(--c); }
-.lvl { flex: none; display: flex; gap: 3px; }
+.cstat { display: flex; align-items: center; min-height: 32px; gap: 12px; font-size: 14px; font-weight: 600; color: var(--c); }
+.lvl { flex: none; display: flex; gap: 3px; margin-right: auto; }
 .lvl i { width: 14px; height: 5px; border-radius: 3px; background: var(--field); }
 .lvl i.on { background: var(--c); }
 .qfb { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding: 0 14px; border-radius: 12px; font-size: 14px; }
 .qfb.in { animation: rise 0.3s var(--ease); }
 .qfb b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .qfb span { flex: 1 0 auto; }
-.qfb .link { min-height: 40px; font-size: 14px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.qfb .say { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 40px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.qfb .say .ic { width: 20px; height: 20px; }
 .qfb.r1 { background: var(--bad-soft); color: var(--bad); }
 .qfb.r2 { background: var(--warn-soft); color: var(--warn); }
 .qfb.r3 { background: var(--good-soft); color: var(--good); }
 .qfb.r4 { background: var(--blue-soft); color: var(--blue); }
-.rhint { margin-bottom: 8px; font-size: 13px; color: var(--text-2); text-align: center; }
-.tally { width: 100%; max-width: 360px; margin: 8px 0 4px; padding: 4px 16px 14px; border-radius: 14px; background: var(--cell); text-align: left; }
 .qcard { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; padding: 22px 20px 20px; border-radius: 16px; background: var(--cell); }
 .qlabel { font-size: 14px; font-weight: 500; color: var(--text-2); }
 .qbig { font-size: 30px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; }
@@ -583,8 +578,9 @@ body:not(.quizzing) .startbar > * { pointer-events: auto; }
 .srow .trow { min-height: 40px; }
 .foot { margin: 8px 16px 0; font-size: 13px; line-height: 1.35; color: var(--text-2); }
 .foot.in { margin: 10px 0 0; }
-.dstat { flex: none; color: var(--text-2); font-size: 15px; font-variant-numeric: tabular-nums; }
-.srow.off .dico, .srow.off .rl { opacity: 0.45; }
+.srow.nav.deck { padding-right: 16px; }
+.srow.deck .navb { flex: 1; min-width: 0; }
+.srow.off .dico, .srow.off .tl { opacity: 0.45; }
 .navb:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
 .dico { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
 .dico .ic { width: 18px; height: 18px; }
@@ -632,7 +628,6 @@ body:not(.quizzing) .lhead { position: sticky; top: var(--safe-top); z-index: 10
 .lg .lgn { flex: 1; } .lg .lgv { font-variant-numeric: tabular-nums; color: var(--text-2); }
 .qtop { gap: 8px; }
 .qmenu { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 28px; line-height: 1; cursor: pointer; }
-.qlabelrow { display: flex; align-items: center; justify-content: space-between; min-height: 24px; }
 .spk { min-width: 36px; min-height: 32px; border: 0; border-radius: 8px; background: var(--field); display: flex; align-items: center; justify-content: center; padding: 0; color: var(--accent); cursor: pointer; }
 .pl { white-space: pre-line; }
 .qcard.pop { animation: pop 0.26s var(--ease); }
@@ -664,6 +659,8 @@ body:not(.quizzing) .lhead { position: sticky; top: var(--safe-top); z-index: 10
 .sheetov.out { pointer-events: none; animation: fadein 0.22s ease-in reverse forwards; }
 .sheetov.out .sheet { animation: slidedown 0.22s ease-in forwards; }
 .sheet input[type=file] { width: 100%; margin: 4px 0 10px; font: inherit; color: var(--text); }
+#askAi { margin-top: 24px; }
+.empty.after #askAi { margin-top: 0; }
 .field { display: block; margin: 0 4px 12px; font-size: 14px; font-weight: 500; color: var(--text-2); }
 .field input { display: block; width: 100%; height: 52px; margin-top: 6px; padding: 0 14px; border: 1.5px solid transparent; border-radius: 14px; background: var(--cell); color: var(--text); font: inherit; font-size: 18px; font-weight: 400; -webkit-appearance: none; appearance: none; transition: border-color 0.2s ease; }
 .field input:focus { outline: none; border-color: var(--accent); }
@@ -742,15 +739,13 @@ button, .filebtn { touch-action: manipulation; -webkit-user-select: none; user-s
   <div id="results" class="results"></div>
   <div id="empty" class="empty">
     <div class="emptyt" id="emptyT">Nichts gefunden</div>
-    <div class="emptys">Mit Google Übersetzer nachschlagen:</div>
+    <div class="emptys">Google Übersetzer</div>
     <a id="trDe" class="cta trbtn" target="_blank" rel="noopener">Deutsch → Spanisch</a>
     <a id="trEs" class="cta sec trbtn" target="_blank" rel="noopener">Spanisch → Deutsch</a>
-    <div id="trWeb" class="trweb" hidden>Oder im Browser:
+    <div id="trWeb" class="trweb" hidden>Im Browser
       <span><a id="trWebDe" target="_blank" rel="noopener">DE → ES</a><a id="trWebEs" target="_blank" rel="noopener">ES → DE</a></span>
     </div>
-    <div class="emptys aihint">Bedeutung und Verwendung erklären lassen:</div>
     <a id="askAi" class="cta sec trbtn" target="_blank" rel="noopener">KI fragen</a>
-    <div class="emptys aihint">Du kennst die Übersetzung schon?</div>
     <button id="addOwn" class="cta sec trbtn" type="button">Übersetzung hinzufügen</button>
   </div>
 </div>
@@ -791,7 +786,7 @@ var DATA = [
     ["Necesito ayuda.", "Ich brauche Hilfe."],
     ["¿Me puede ayudar?", "Können Sie mir helfen?"]
   ]},
-  { id: "bausteine", title: "Satzbausteine", hint: "Feste Bausteine, die du nur noch mit Verb oder Nomen füllst. Damit kommst du am weitesten.", items: [
+  { id: "bausteine", title: "Satzbausteine", items: [
     ["tengo ganas de + Infinitiv", "Ich habe Lust, … zu …", null, "Tengo ganas de comer ceviche."],
     ["me da igual", "Das ist mir egal", null, "Cerveza o agua, me da igual."],
     ["acabo de + Infinitiv", "Ich habe gerade …", null, "Acabo de llegar."],
@@ -817,7 +812,7 @@ var DATA = [
     ["tengo frío", "Mir ist kalt."],
     ["tengo calor", "Mir ist warm.", null, "Nicht: estoy caliente (= erregt)"]
   ]},
-  { id: "fuellwoerter", title: "Füllwörter & Gesprächsstarter", hint: "Kleine Wörter, mit denen Spanischsprecher Sätze beginnen und Zeit gewinnen. Wer sie nutzt, klingt sofort natürlicher.", items: [
+  { id: "fuellwoerter", title: "Füllwörter & Gesprächsstarter", items: [
     ["pues…", "na ja…, also…", null, "Pues, no sé."],
     ["bueno…", "also…, na gut…", null, "Zögern oder Themenwechsel. Bueno, vamos."],
     ["o sea…", "ich meine…, das heißt…", null, "Präzisiert das Gesagte. No he hablado con ellos, o sea, no sé."],
@@ -840,7 +835,7 @@ var DATA = [
     ["¿sabes?", "weißt du?", null, "Am Satzende. Es un poco caro, ¿sabes?"],
     ["más o menos", "ungefähr, so lala", null, "¿Cómo estás? – Más o menos."]
   ]},
-  { id: "verbinder", title: "Verbinder & Meinung", hint: "Satzteile, die Gedanken verbinden oder eine Meinung einleiten.", items: [
+  { id: "verbinder", title: "Verbinder & Meinung", items: [
     ["por eso", "deshalb", null, "Tengo sueño, por eso me voy."],
     ["además", "außerdem", null, "Es barato y además es rico."],
     ["aunque", "obwohl, auch wenn", null, "Aunque es caro, vale la pena."],
@@ -865,7 +860,7 @@ var DATA = [
     ["lo que quiero decir es que…", "was ich sagen will, ist, dass…"],
     ["me tengo que ir", "ich muss jetzt los", null, "Lo siento, pero me tengo que ir."]
   ]},
-  { id: "peruanisch", title: "Typisch peruanisch", hint: "Umgangssprache in Peru. Verstehen ist wichtiger als selbst benutzen.", items: [
+  { id: "peruanisch", title: "Typisch peruanisch", items: [
     ["ya", "okay, einverstanden", null, "Je nach Ton auch: Schluss jetzt! oder weiter. ¿Vamos? – Ya."],
     ["ya pues", "na klar, also gut", null, "Ya pues, vamos."],
     ["… pe", "halt, eben (Partikel am Satzende)", null, "Kurz für pues. Sí, pe. No, pe. Claro, pe."],
@@ -906,7 +901,7 @@ var DATA = [
     ["Chau.", "Tschüss."],
     ["¡Que te vaya bien!", "Alles Gute! Mach's gut!"]
   ]},
-  { id: "kennenlernen", title: "Kennenlernen", hint: "Fragen mit tú, also unter Gleichaltrigen. Höflich mit usted: ¿En qué trabaja?", items: [
+  { id: "kennenlernen", title: "Kennenlernen", hint: "Höflich: ¿En qué trabaja?", items: [
     ["¿En qué trabajas?", "Was arbeitest du?", null, "Gleichbedeutend: ¿A qué te dedicas?"],
     ["Trabajo en …", "Ich arbeite in / bei …", null, "Trabajo en una oficina. Trabajo en un hospital."],
     ["¿Trabajas o estudias?", "Arbeitest oder studierst du?"],
@@ -916,7 +911,7 @@ var DATA = [
     ["¿Dónde vives?", "Wo wohnst du?"],
     ["¿Es tu primera vez aquí?", "Bist du zum ersten Mal hier?"]
   ]},
-  { id: "wuensche", title: "Wünsche & Bitten", hint: "tú ist locker, usted ist höflich. Bei Fremden und im Laden ist usted sicherer.", items: [
+  { id: "wuensche", title: "Wünsche & Bitten", hint: "tú ist locker, usted höflich.", items: [
     ["Quiero + Nomen / Infinitiv", "Ich will …, ich möchte …", null, "Quiero agua. Quiero ir al centro."],
     ["Necesito + Nomen / Infinitiv", "Ich brauche …, ich muss …", null, "Necesito un taxi. No necesito bolsa."],
     ["Prefiero…", "Ich bevorzuge …, ich nehme lieber …", null, "Prefiero sin picante."],
@@ -929,7 +924,7 @@ var DATA = [
     ["¿Puedes + Infinitiv?", "Kannst du …?", null, "¿Puedes ayudarme?"],
     ["¿Puede + Infinitiv?", "Können Sie …?", null, "¿Puede esperar un momento?"],
   ]},
-  { id: "wuerde", title: "Ich würde gern …", hint: "me gustaría + Infinitiv = ich würde gern. Die Person steckt im ersten Wort: me, te, le, nos, les gustaría. Das Verb danach bleibt im Infinitiv.", items: [
+  { id: "wuerde", title: "Ich würde gern …", hint: "me gustaría + Infinitiv", items: [
     ["Me gustaría ir a Machu Picchu.", "Ich würde gern nach Machu Picchu fahren."],
     ["Me gustaría reservar una habitación.", "Ich würde gern ein Zimmer reservieren."],
     ["Me gustaría probar algo típico.", "Ich würde gern etwas Typisches probieren."],
@@ -959,7 +954,7 @@ var DATA = [
     ["Estoy de acuerdo.", "Ich bin einverstanden."],
     ["No estoy de acuerdo.", "Ich bin nicht einverstanden."]
   ]},
-  { id: "verben", title: "Gegenwart (Konjugation)", type: "verbs", hint: "Gegenwart. vosotros gilt nur in Spanien, in Lateinamerika sagt man ustedes. In Argentinien und Uruguay gilt oft vos statt tú (vos sos, vos tenés).", items: [
+  { id: "verben", title: "Gegenwart (Konjugation)", type: "verbs", hint: "vosotros nur in Spanien, sonst ustedes.", items: [
     ["ser", "sein (Wesen, Herkunft, Beruf)", ["soy", "eres", "es", "somos", "sois", "son"], "Soy de Alemania.", "Ich komme aus Deutschland.", "ser sagt, was oder wer etwas ist"],
     ["estar", "sein (Ort, Zustand)", ["estoy", "estás", "está", "estamos", "estáis", "están"], "El baño está al fondo.", "Die Toilette ist hinten.", "estar sagt, wo oder wie etwas gerade ist"],
     ["tener", "haben", ["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"], "Tengo hambre.", "Ich habe Hunger.", "Auch: tengo sed (Durst), tengo frío (mir ist kalt)"],
@@ -978,7 +973,7 @@ var DATA = [
     ["decir", "sagen", ["digo", "dices", "dice", "decimos", "decís", "dicen"], "¿Cómo se dice esto en español?", "Wie sagt man das auf Spanisch?", "es decir = das heißt"],
     ["gustar", "gefallen, mögen", ["me gusta", "te gusta", "le gusta", "nos gusta", "os gusta", "les gusta"], "Me gusta el ceviche.", "Ich mag Ceviche.", "Mehrzahl mit -n: Me gustan los mercados."]
   ]},
-  { id: "erzaehlen", title: "Vergangenheit (Sätze)", hint: "Lateinamerika erzählt meist mit der einfachen Form (comí). Spanien nutzt oft he + Partizip (he comido).", items: [
+  { id: "erzaehlen", title: "Vergangenheit (Sätze)", hint: "Südamerika: comí. Spanien oft: he comido.", items: [
     ["Ayer fui al mercado.", "Gestern bin ich zum Markt gegangen."],
     ["Hice una reserva.", "Ich habe reserviert."],
     ["Comí ceviche.", "Ich habe Ceviche gegessen."],
@@ -994,7 +989,7 @@ var DATA = [
     ["Fue genial.", "Es war toll."],
     ["he + Partizip", "Perfekt: ich habe … gemacht", null, "He comido ceviche. Partizip: hablado, comido, vivido. Unregelmäßig: hecho, dicho, visto."]
   ]},
-  { id: "verben_v", title: "Vergangenheit (Konjugation)", type: "verbs", tense: "Vergangenheit", hint: "Einfache Vergangenheit für abgeschlossene Handlungen (gestern, letzte Woche).", items: [
+  { id: "verben_v", title: "Vergangenheit (Konjugation)", type: "verbs", tense: "Vergangenheit", hint: "Für Abgeschlossenes: gestern, letzte Woche.", items: [
     ["hablar", "sprechen", ["hablé", "hablaste", "habló", "hablamos", "hablasteis", "hablaron"], "Ayer hablé con él.", "Gestern habe ich mit ihm gesprochen."],
     ["comer", "essen", ["comí", "comiste", "comió", "comimos", "comisteis", "comieron"], "Comí ceviche.", "Ich habe Ceviche gegessen."],
     ["beber", "trinken", ["bebí", "bebiste", "bebió", "bebimos", "bebisteis", "bebieron"], "Bebí mucha agua.", "Ich habe viel Wasser getrunken."],
@@ -1014,7 +1009,7 @@ var DATA = [
     ["decir", "sagen", ["dije", "dijiste", "dijo", "dijimos", "dijisteis", "dijeron"], "Dijo que sí.", "Er hat ja gesagt."],
     ["haber", "haben (Hilfsverb für Perfekt)", ["he", "has", "ha", "hemos", "habéis", "han"], "He comido ceviche.", "Ich habe Ceviche gegessen.", "he + Partizip: he hablado, he comido"]
   ]},
-  { id: "kleine", title: "Kleine Wörter", hint: "Die häufigsten Wörter. Mit diesen verstehst du den größten Teil jedes Satzes.", items: [
+  { id: "kleine", title: "Kleine Wörter", items: [
     ["porque", "weil", null, "zusammen, ohne Akzent: die Antwort"],
     ["¿por qué?", "warum", null, "getrennt, mit Akzent: die Frage"],
     ["también", "auch", null, "Yo también."],
@@ -1106,7 +1101,7 @@ var DATA = [
     ["la chicha morada", "Getränk aus lila Mais"],
     ["la Inca Kola", "gelbe Limonade, typisch peruanisch"]
   ]},
-  { id: "bestellen", title: "Bestellen & Kaufen", hint: "Mit Fremden usted: Me da, Me regala. Nach dem Wunsch kommt por favor. Du setzt nur Ware und Menge ein.", items: [
+  { id: "bestellen", title: "Bestellen & Kaufen", hint: "Bei Fremden usted: Me da …, por favor.", items: [
     ["Me da…", "Geben Sie mir …", null, "Der Standard im Restaurant, Laden und Markt: Me da una cerveza, por favor."],
     ["¿Me regala…?", "Könnte ich … haben? (wörtlich: schenken)", null, "Peru, sehr gebräuchlich und höflich: ¿Me regala un vaso de agua?"],
     ["¿Me trae…?", "Bringen Sie mir …?", null, "¿Me trae la carta, por favor?"],
@@ -1146,7 +1141,7 @@ var DATA = [
     ["¿Cuánto es?", "Was macht das zusammen?"],
     ["¿Efectivo o tarjeta?", "Bar oder mit Karte?"]
   ]},
-  { id: "markt", title: "Markt & Handeln", hint: "Handeln ist auf Märkten normal, im Supermarkt und Restaurant nicht.", items: [
+  { id: "markt", title: "Markt & Handeln", items: [
     ["¿Cuánto cuesta esto?", "Was kostet das?"],
     ["¿A cómo está el kilo?", "Was kostet das Kilo?"],
     ["Está muy caro.", "Das ist zu teuer."],
@@ -1202,7 +1197,7 @@ var DATA = [
     ["veintiuno · veintidós · veintitrés", "21 · 22 · 23", null, "Ab 31 getrennt: treinta y uno, cuarenta y dos"],
     ["sesenta · setenta · ochenta · noventa", "60 · 70 · 80 · 90"]
   ]},
-  { id: "ordnung", title: "Ordnungszahlen", hint: "Vor männlichen Nomen werden primero und tercero zu primer und tercer.", items: [
+  { id: "ordnung", title: "Ordnungszahlen", hint: "Vor männlichen Nomen: primer, tercer.", items: [
     ["primero / primera", "erster, erste", null, "el primer día, la primera vez"],
     ["segundo / segunda", "zweiter, zweite", null, "el segundo piso"],
     ["tercero / tercera", "dritter, dritte", null, "el tercer piso, la tercera calle"],
@@ -1220,7 +1215,7 @@ var DATA = [
     ["después", "danach"],
     ["por último", "zuletzt"]
   ]},
-  { id: "uhrzeit", title: "Uhrzeit", hint: "Es la una (1 Uhr), aber Son las dos, tres … (ab 2 Uhr). Minuten nach der Stunde: y. Minuten davor: menos.", items: [
+  { id: "uhrzeit", title: "Uhrzeit", hint: "Es la una, aber son las dos. y = nach, menos = vor.", items: [
     ["¿Qué hora es?", "Wie spät ist es?"],
     ["Es la una.", "Es ist ein Uhr (1:00)."],
     ["Son las dos.", "Es ist zwei Uhr (2:00).", null, "Ab zwei Uhr immer: Son las …"],
@@ -1245,7 +1240,7 @@ var DATA = [
     ["abierto", "geöffnet"],
     ["cerrado", "geschlossen"]
   ]},
-  { id: "wochentage", title: "Wochentage", hint: "Wochentage schreibt man klein. el lunes = am Montag, los lunes = montags.", items: [
+  { id: "wochentage", title: "Wochentage", hint: "el lunes = am Montag, los lunes = montags", items: [
     ["lunes", "Montag"],
     ["martes", "Dienstag"],
     ["miércoles", "Mittwoch"],
@@ -1257,7 +1252,7 @@ var DATA = [
     ["el fin de semana", "das Wochenende, am Wochenende"],
     ["de lunes a viernes", "von Montag bis Freitag", null, "Öffnungszeiten"]
   ]},
-  { id: "monate", title: "Monate & Jahreszeiten", hint: "Monate schreibt man klein. Im Januar: en enero.", items: [
+  { id: "monate", title: "Monate & Jahreszeiten", hint: "im Januar = en enero", items: [
     ["enero", "Januar"],
     ["febrero", "Februar"],
     ["marzo", "März"],
@@ -1291,7 +1286,7 @@ var DATA = [
     ["el mes", "der Monat"],
     ["el año", "das Jahr"]
   ]},
-  { id: "tage", title: "Heute, gestern, morgen", hint: "Erst Tage, dann Wochen, Monate und Jahre. Jeweils von der Vergangenheit zur Zukunft.", items: [
+  { id: "tage", title: "Heute, gestern, morgen", items: [
     ["anteayer", "vorgestern"],
     ["ayer", "gestern"],
     ["hoy", "heute"],
@@ -1309,7 +1304,7 @@ var DATA = [
     ["este año", "dieses Jahr"],
     ["el año que viene", "nächstes Jahr"]
   ]},
-  { id: "tageszeit", title: "Tageszeiten", hint: "Von der Nacht bis zur Nacht sortiert.", items: [
+  { id: "tageszeit", title: "Tageszeiten", items: [
     ["la madrugada", "die frühen Morgenstunden", null, "Nachtbusse kommen oft in la madrugada an"],
     ["la mañana", "der Morgen, der Vormittag"],
     ["el mediodía", "der Mittag"],
@@ -1373,7 +1368,7 @@ var DATA = [
     ["¿Tiene algo para el dolor?", "Haben Sie etwas gegen Schmerzen?", null, "algo para + Beschwerde"],
     ["Soy alérgico / alérgica a…", "Ich bin allergisch gegen …"],
   ]},
-  { id: "muster", title: "Wortmuster", quiz: false, hint: "Spanische Endungen passen oft zu Deutsch und Englisch. Nur zum Nachschlagen.", items: [
+  { id: "muster", title: "Wortmuster", quiz: false, items: [
     ["-ción", "= -tion", null, "la información, la estación, la situación"],
     ["-dad", "= -tät / -ty", null, "la actividad, la calidad, la universidad"],
     ["-mente", "= -erweise / -ly", null, "normalmente, directamente, exactamente"],
@@ -1384,7 +1379,7 @@ var DATA = [
     ["es- vor s + Konsonant", "Spanisch stellt ein e davor", null, "Station → estación, studieren → estudiar, speziell → especial"],
     ["ph → f, th → t", "Schreibung wird einfacher", null, "teléfono, farmacia, teatro"]
   ]},
-  { id: "erkennbar", title: "Leicht erkennbar", quiz: false, hint: "Wörter, die du von Deutsch oder Englisch errätst. Achte auf die Schreibung. Nur zum Nachschlagen.", items: [
+  { id: "erkennbar", title: "Leicht erkennbar", quiz: false, items: [
     ["el aeropuerto", "der Flughafen"],
     ["el pasaporte", "der Reisepass"],
     ["la farmacia", "die Apotheke"],
@@ -1406,7 +1401,7 @@ var DATA = [
     ["preferir", "bevorzugen, lieber mögen"],
     ["probar", "probieren"]
   ]},
-  { id: "fallen", title: "Fallen", hint: "Verwechslungen, die Reisenden wirklich passieren.", items: [
+  { id: "fallen", title: "Fallen", items: [
     ["coger", "Spanien: nehmen. In vielen Ländern Lateinamerikas vulgär", null, "Bus nehmen: tomar el bus"],
     ["conocer", "kennen (Orte, Personen)", null, "Conozco Lima."],
     ["saber", "wissen; können (gelernt)", null, "Sé la respuesta. Sé nadar."],
@@ -1416,7 +1411,7 @@ var DATA = [
     ["esperar", "warten; hoffen", null, "Espere un momento. Espero que sí."],
     ["la estación", "der Bahnhof (Zug), nicht Busbahnhof", null, "Busbahnhof: la terminal"]
   ]},
-  { id: "wut", title: "Wut & Ärger", hint: "Nur Ausdrücke, die überall in Südamerika verstanden werden.", items: [
+  { id: "wut", title: "Wut & Ärger", items: [
     ["¡Qué rabia!", "Wie ärgerlich!", null, null, "mild"],
     ["¡Qué fastidio!", "Wie nervig!", null, null, "mild"],
     ["¡Estoy harto / harta!", "Ich hab die Nase voll!", null, null, "mild"],
@@ -1426,7 +1421,7 @@ var DATA = [
     ["¡Mierda!", "Scheiße!", null, null, "derb"],
     ["¡Carajo!", "Verdammt!", null, null, "derb"]
   ]},
-  { id: "beleidigung", title: "Beleidigungen", hint: "Regionale Kraftausdrücke sind bewusst weggelassen.", items: [
+  { id: "beleidigung", title: "Beleidigungen", items: [
     ["tonto / tonta", "Dummkopf", null, null, "mild"],
     ["estúpido / estúpida", "dumm, Dummkopf", null, null, "mild"],
     ["idiota", "Idiot", null, null, "mild"],
@@ -1435,7 +1430,7 @@ var DATA = [
     ["grosero / grosera", "unverschämt, rüpelhaft", null, null, "mild"],
     ["cabrón", "Mistkerl", null, null, "derb"]
   ]},
-  { id: "lustig", title: "Lustige Beleidigungen", hint: "Harmlos und überall verständlich, passend unter Freunden.", items: [
+  { id: "lustig", title: "Lustige Beleidigungen", items: [
     ["¡Burro!", "Esel!"],
     ["¡Payaso!", "Clown!"],
     ["¡Sinvergüenza!", "Frechdachs! Unverschämter!"],
@@ -1869,9 +1864,9 @@ function renderList() {
     title = cat.title;
     if (groupCats(pg).length > 1) parentLabel = pg.title;
     if (cat.items.length) list.appendChild(buildSection(cat, cat.items, false));
-    else if (cat.id !== "eigene") list.appendChild(el("p", "hint", "Alle Einträge dieses Themas liegen im Papierkorb."));
+    else if (cat.id !== "eigene") list.appendChild(el("p", "hint", "Alles im Papierkorb."));
     if (cat.id === "eigene") {
-      if (!OWN.length) list.appendChild(el("p", "hint", "Hier stehen Wörter und Sätze, die du selbst einträgst. Sie bleiben auf diesem Gerät gespeichert und kommen auch in der Suche und beim Lernen vor."));
+      if (!OWN.length) list.appendChild(el("p", "hint", "Noch keine Einträge."));
       var add = el("button", "allbtn");
       add.type = "button";
       add.appendChild(icon("plus").firstChild);
@@ -1942,12 +1937,12 @@ function ownSheet(it, query) {
   var isEs = looksSpanish(query);
   var es = field("Spanisch", it ? it[0] : (isEs ? query : ""), "z. B. la maleta", "es");
   var de = field("Deutsch", it ? it[1] : (isEs ? "" : query), "z. B. der Koffer", "de");
-  var sr = el("div", "swaprow"), sw = el("button", "link", "Spanisch und Deutsch tauschen");
+  var sr = el("div", "swaprow"), sw = el("button", "link", "Tauschen");
   sw.type = "button";
   sw.addEventListener("click", function () { var t = es.value; es.value = de.value; de.value = t; });
   sr.appendChild(sw);
   p.appendChild(sr);
-  var note = field("Notiz (optional)", it ? it[3] : "", "z. B. ein Beispielsatz", "de");
+  var note = field("Notiz", it ? it[3] : "", "optional", "de");
   function btn(label, cls, type, fn) {
     var b = el("button", "sheetb " + cls, label);
     b.type = type;
@@ -2036,7 +2031,7 @@ function binItem(cat, it) {
   BIN.unshift(row);
   binSave();
   refresh();
-  toast("In den Papierkorb gelegt", "Rückgängig", function () { unbin([row]); });
+  toast("Gelöscht", "Rückgängig", function () { unbin([row]); });
 }
 function unbin(rows) {
   rows.forEach(function (x) { if (x.own) OWN.unshift(x.own); });
@@ -2048,7 +2043,7 @@ function unbin(rows) {
 function renderBin() {
   var rows = binRows();
   if (!rows.length) { list.appendChild(el("p", "hint", "Der Papierkorb ist leer.")); return; }
-  var sec = sect(null, "Diese Einträge kommen in Themen, Suche und Lernen nicht mehr vor. Dein Lernstand bleibt erhalten, falls du sie zurückholst.");
+  var sec = sect();
   rows.forEach(function (x) {
     var li = el("li"), d = el("div"), b = el("button", "say");
     d.appendChild(el("div", "es", x.es));
@@ -2067,7 +2062,7 @@ function renderBin() {
   var act = sect();
   act.ul.appendChild(actRow("Alle wiederherstellen", function () { unbin(binRows()); toast("Alles wiederhergestellt"); }));
   act.ul.appendChild(actRow("Papierkorb leeren", function () {
-    confirmSheet("Papierkorb leeren?", plural(binRows().length, "Eintrag verschwindet", "Einträge verschwinden") + " dauerhaft. Das lässt sich nicht rückgängig machen.", "Leeren", function () {
+    confirmSheet("Papierkorb leeren?", plural(binRows().length, "Eintrag wird", "Einträge werden") + " endgültig gelöscht.", "Leeren", function () {
       BIN = BIN.filter(function (x) { return !x.own; });
       BIN.forEach(function (x) { x.gone = true; });
       binSave();
@@ -2696,20 +2691,10 @@ function whenText(c, now) {
 }
 /* Status einer Karte: Text, Farbe und Stufe 0 bis 4 */
 function cardStatus(c) {
-  if (!c || c.s === 0) return { t: "Neue Karte", k: "cn", lv: 0 };
-  if (c.s === 1) {
-    var n = (STEPS[cfg.steps] || STEPS.std).length;
-    return { t: "Im Lernen · Schritt " + Math.min(c.st + 1, n) + " von " + n, k: "cl", lv: 1 };
-  }
-  if (c.s === 3) return { t: "Vergessen, wird aufgefrischt", k: "cl", lv: 1 };
-  return { t: "Wiederholung · nach " + (c.iv === 1 ? "1 Tag" : c.iv + " Tagen"), k: "cd", lv: c.iv >= 21 ? 4 : (c.iv >= 7 ? 3 : 2) };
-}
-function countLine(c) {
-  var box = el("div", "cline");
-  [["cn", c.n, "neu"], ["cl", c.l, "im Lernen"], ["cd", c.d, c.d === 1 ? "Wiederholung" : "Wiederholungen"]].forEach(function (x) {
-    if (x[1]) box.appendChild(el("span", x[0], x[1] + " " + x[2]));
-  });
-  return box;
+  if (!c || c.s === 0) return { t: "Neu", k: "cn", lv: 0 };
+  if (c.s === 1) return { t: "Im Lernen", k: "cl", lv: 1 };
+  if (c.s === 3) return { t: "Auffrischen", k: "cl", lv: 1 };
+  return { t: "Wiederholung", k: "cd", lv: c.iv >= 21 ? 4 : (c.iv >= 7 ? 3 : 2) };
 }
 function progBar(pct, cls) {
   var p = el("div", "prog" + (cls ? " " + cls : "")), f = el("div", "fill");
@@ -3148,6 +3133,7 @@ function renderLearn() {
 
 /* ----- Heute ----- */
 /* Startseite: nur was heute ansteht, die Decks und zwei Wege weiter. Alles andere steht in den Einstellungen. */
+var deckT = null;
 function learnHome(wrap) {
   var now = nowMs(), res = scan(null, now), c = res.counts, tot = c.n + c.l + c.d;
   var rec = SRS.days[res.today] || { r: 0, ms: 0 }, st = streakDays(res.today);
@@ -3158,7 +3144,6 @@ function learnHome(wrap) {
     hero.appendChild(el("div", "hnum", String(tot)));
     hero.appendChild(el("div", "hlabel", (tot === 1 ? "Karte" : "Karten") + (rec.r ? " noch heute" : " für heute")));
     if (rec.r) hero.appendChild(progBar(Math.round(rec.r / (rec.r + tot) * 100), "big"));
-    hero.appendChild(countLine(c));
   } else {
     hero.appendChild(icon("check", "bigicon"));
     hero.appendChild(el("div", "dtitle", "Fertig für heute"));
@@ -3182,11 +3167,20 @@ function learnHome(wrap) {
   allDecks().forEach(function (deck) {
     var on = deckActive(deck), cc = on ? scan([deck.id], now).counts : null, due = on ? cc.l + cc.d : 0;
     var dc = deckCounts(deck.id), known = dc.young + dc.mature, all = known + dc.nw + dc.learn;
-    var li = navRow(deck.icon, deck.name, on ? known + " von " + all + " gelernt" : null, function () { goSub("deck", deck.id); });
-    if (on) li.querySelector(".tl").appendChild(progBar(all ? known / all * 100 : 0, "thin"));
+    var li = navRow(deck.icon, deck.name, known + " / " + all + (due ? " · " + due + " fällig" : ""), function () { goSub("deck", deck.id); });
+    li.querySelector(".tl").appendChild(progBar(all ? known / all * 100 : 0, "thin"));
     if (!on) li.classList.add("off");
-    var tx = on ? (due ? due + " fällig" : "") : "Aus";
-    if (tx) li.firstChild.insertBefore(el("span", "dstat", tx), li.firstChild.lastChild);
+    li.querySelector(".dchev").remove();
+    li.classList.add("deck");
+    var tg = toggle(on, function (v) {
+      if (deck.kind === "builtin") { cfg.deckOn[deck.id] = v; saveCfg(); } else { deck.d.on = v; saveDecks(); }
+      li.classList.toggle("off", !v);
+      /* Erst den Schalter zu Ende gleiten lassen, dann die Tageszahl erneuern */
+      clearTimeout(deckT);
+      deckT = setTimeout(function () { if (mode === "learn" && L.sub === "home" && !document.body.classList.contains("quizzing")) rerender(); }, 300);
+    });
+    tg.setAttribute("aria-label", deck.name);
+    li.appendChild(tg);
     ds.ul.appendChild(li);
   });
   wrap.appendChild(ds);
@@ -3197,13 +3191,13 @@ function learnHome(wrap) {
   wrap.appendChild(more);
 }
 function showHelp() {
-  openSheet("So funktioniert das Lernen", [], "Jede Karte kommt nach einem Abstand wieder. Je besser du sie kennst, desto größer der Abstand.\n\nNochmal: nicht gewusst. Kommt gleich wieder.\nSchwer: gewusst, aber mühsam. Kleiner Schritt.\nGut: gewusst. Normaler Abstand.\nEinfach: völlig klar. Großer Abstand.\n\nUnter jedem Knopf siehst du, wann die Karte wiederkommt. Ehrlich bewerten ist wichtig: Wer immer „Gut“ drückt, vergisst später mehr.");
+  openSheet("Bewertung", [], "Nochmal: nicht gewusst\nSchwer: mit Mühe gewusst\nGut: gewusst\nEinfach: sofort gewusst\n\nJe besser, desto später kommt die Karte wieder.");
 }
 
 /* ----- Lernsitzung ----- */
 function startStudy(ids) {
   flush();
-  S = { ids: ids, sess: { rr: 0 }, last: null, tally: [0, 0, 0, 0], cur: null, shown: false, undo: [], done: 0, tCard: 0, typed: null, tmr: null, force: false, pending: null, fresh: true };
+  S = { ids: ids, sess: { rr: 0 }, last: null, wrong: 0, cur: null, shown: false, undo: [], done: 0, tCard: 0, typed: null, tmr: null, force: false, pending: null, fresh: true };
   document.body.classList.add("quizzing", "settingsview");
   nextCard();
 }
@@ -3364,15 +3358,16 @@ function renderStudy() {
   S.pct = pct;
   prog.appendChild(fill);
   wrap.appendChild(prog);
-  if (cur) wrap.appendChild(countLine(cn));
   if (S.last) {
     /* Was die letzte Bewertung bewirkt hat */
     var fb = el("div", "qfb r" + S.last.r + (S.fresh ? " in" : ""));
     fb.setAttribute("role", "status");
     fb.appendChild(el("b", null, S.last.word));
     fb.appendChild(el("span", null, S.last.txt));
-    var ub = el("button", "link", "Rückgängig");
+    var ub = el("button", "say");
     ub.type = "button";
+    ub.setAttribute("aria-label", "Rückgängig");
+    ub.appendChild(icon("undo").firstChild);
     ub.addEventListener("click", undo);
     fb.appendChild(ub);
     wrap.appendChild(fb);
@@ -3383,23 +3378,20 @@ function renderStudy() {
   var def = cur.def, f = faces(def), typed = isTyped(def);
   var card = el("div", "qcard" + (S.fresh ? " pop" : ""));
   var cs = cardStatus(cur.c), sr = el("div", "cstat " + cs.k), lv = el("span", "lvl");
-  sr.appendChild(el("span", null, cs.t));
+  sr.appendChild(el("span", null, cs.t + (def.kind === "conj" ? " · " + def.tense : "")));
   lv.setAttribute("role", "img");
   lv.setAttribute("aria-label", "Stufe " + cs.lv + " von 4");
   for (var q = 1; q <= 4; q++) lv.appendChild(el("i", q <= cs.lv ? "on" : ""));
   sr.appendChild(lv);
   card.appendChild(sr);
-  var lab = el("div", "qlabelrow");
-  lab.appendChild(el("div", "qlabel", f.label));
   if (f.speak && (def.kind !== "conj" || S.shown)) {
     var sp = el("button", "spk");
     sp.appendChild(icon("speaker"));
     sp.type = "button";
     sp.setAttribute("aria-label", "Vorlesen");
     sp.addEventListener("click", function (e) { e.stopPropagation(); speak(f.speak); });
-    lab.appendChild(sp);
+    sr.appendChild(sp);
   }
-  card.appendChild(lab);
   card.appendChild(el("div", (def.kind === "imp" ? "qbig pl" : "qbig") + (f.long ? " long" : ""), f.front));
   if (f.chip) card.appendChild(el("div", "qperson", f.chip));
   if (f.sub) card.appendChild(el("div", "qsub", f.sub));
@@ -3469,7 +3461,6 @@ function renderStudy() {
     }
   } else {
     var sug = S.typed ? { ok: 3, accent: 2, wrong: 1 }[S.typed.res] : 0;
-    bar.appendChild(el("div", "rhint", "Wie gut gewusst? Darunter: nächste Abfrage"));
     var rates = el("div", "rates");
     [["Nochmal", 1], ["Schwer", 2], ["Gut", 3], ["Einfach", 4]].forEach(function (x) {
       var b = el("button", "rb r" + x[1] + (sug === x[1] ? " sug" : ""));
@@ -3507,11 +3498,11 @@ function rate(r) {
   S.undo.push(snap);
   if (S.undo.length > 40) S.undo.shift();
   S.done++;
-  S.tally[r - 1]++;
+  if (r === 1) S.wrong++;
   S.last = {
     r: r,
     word: faces(def).front,
-    txt: nc.sp ? "pausiert nach " + LEECH + " Fehlern" : (nc.s === 2 && (!old || old.s !== 2) ? "gelernt · " : "wieder ") + whenText(nc, now)
+    txt: nc.sp ? "pausiert" : whenText(nc, now)
   };
   saveSrs();
   nextCard();
@@ -3526,7 +3517,7 @@ function undo() {
     if (u.hadBury) SRS.buried.sibs[u.sib] = u.bury; else delete SRS.buried.sibs[u.sib];
   }
   S.done = u.done;
-  S.tally[u.r - 1]--;
+  if (u.r === 1) S.wrong--;
   S.last = null;
   S.pending = u.id;
   saveSrs();
@@ -3563,35 +3554,13 @@ function cardMark(what) {
   toast(what === "bu" ? "Bis morgen zurückgestellt" : "Karte pausiert");
   nextCard();
 }
-function tallyBox() {
-  var box = el("div", "tally"), stack = el("div", "stack"), leg = el("div", "legend");
-  [["Nochmal", "--bad"], ["Schwer", "--warn"], ["Gut", "--good"], ["Einfach", "--blue"]].forEach(function (x, i) {
-    var n = S.tally[i], row = el("div", "lg"), dot = el("span", "dot");
-    dot.style.background = "var(" + x[1] + ")";
-    if (n) {
-      var seg = el("i");
-      seg.style.width = n / S.done * 100 + "%";
-      seg.style.background = "var(" + x[1] + ")";
-      stack.appendChild(seg);
-    }
-    row.appendChild(dot);
-    row.appendChild(el("span", "lgn", x[0]));
-    row.appendChild(el("span", "lgv", String(n)));
-    leg.appendChild(row);
-  });
-  box.appendChild(stack);
-  box.appendChild(leg);
-  return box;
-}
 function renderWait(wrap) {
   var res = S.res, box = el("div", "donebox");
   if (res.learnLater.length) {
     box.appendChild(icon("zeit", "bigicon"));
     box.appendChild(el("div", "dtitle", "Kurze Pause"));
-    box.appendChild(el("div", "dsub", plural(res.learnLater.length, "Karte wartet", "Karten warten") + " noch. Weiter geht es in"));
     var cd = el("div", "countdown", "");
     box.appendChild(cd);
-    box.appendChild(el("div", "dsub small", "Etwas Abstand hilft beim Merken."));
     var go = el("button", "cta", "Jetzt weiterlernen");
     go.type = "button";
     go.addEventListener("click", function () { S.force = true; nextCard(); });
@@ -3613,15 +3582,14 @@ function renderWait(wrap) {
     var rec = SRS.days[res.today] || { r: 0, ms: 0, ag: 0 };
     var empty = S.done === 0;
     box.appendChild(icon("check", "bigicon"));
-    box.appendChild(el("div", "dtitle", empty ? "Heute nichts fällig" : "Geschafft für heute"));
+    box.appendChild(el("div", "dtitle", empty ? "Nichts fällig" : "Geschafft"));
     if (!empty) {
-      var ok = S.done - S.tally[0];
-      box.appendChild(el("div", "dsub", plural(S.done, "Antwort", "Antworten") + " in dieser Runde, " + Math.round(ok / S.done * 100) + " % gewusst"));
-      box.appendChild(tallyBox());
+      var ok = S.done - S.wrong;
+      box.appendChild(el("div", "dsub", plural(S.done, "Antwort", "Antworten") + " · " + Math.round(ok / S.done * 100) + " % gewusst"));
     }
     var tomorrow = 0;
     Object.keys(SRS.cards).forEach(function (id) { var c = SRS.cards[id]; if (!c.sp && c.s === 2 && c.due === res.today + 1) tomorrow++; });
-    box.appendChild(el("div", "dsub small", "Morgen fällig: " + plural(tomorrow, "Wiederholung", "Wiederholungen")));
+    if (tomorrow) box.appendChild(el("div", "dsub", "Morgen: " + plural(tomorrow, "Karte", "Karten")));
     if (res.newc.length > res.counts.n) {
       var more = el("button", "cta", "Noch 10 neue Karten");
       more.type = "button";
@@ -3687,20 +3655,20 @@ function learnStats(wrap) {
   tile(ret, "Behalten (30 Tage)");
   wrap.appendChild(tiles);
 
-  var c1 = statCard("Fällig in den nächsten 14 Tagen", "Wiederholungen pro Tag");
+  var c1 = statCard("Nächste 14 Tage");
   var labels = [];
   for (var i = 0; i < 14; i++) labels.push(WD[dayDate(today + i).getDay()]);
   c1.appendChild(bars(st.fc, labels, "fc"));
   c1.querySelector(".blabels span").className = "today";
   wrap.appendChild(c1);
 
-  var c2 = statCard("Letzte 14 Tage", "Beantwortete Karten pro Tag");
+  var c2 = statCard("Letzte 14 Tage");
   var l2 = [];
   for (var j = 13; j >= 0; j--) l2.push(WD[dayDate(today - j).getDay()]);
   c2.appendChild(bars(st.hist, l2, "hist"));
   wrap.appendChild(c2);
 
-  var c3 = statCard("Kartenbestand", plural(st.total, "Karte", "Karten") + " in aktiven Einstellungen");
+  var c3 = statCard(plural(st.total, "Karte", "Karten"));
   var stack = el("div", "stack");
   var segs = [["Neu", st.nw, "var(--blue)"], ["Im Lernen", st.learn, "var(--warn)"], ["Gelernt", st.young, "var(--good-lite)"], ["Sitzt fest", st.mature, "var(--good)"], ["Pausiert", st.susp, "var(--text-2)"]];
   segs.forEach(function (s) {
@@ -3722,7 +3690,6 @@ function learnStats(wrap) {
     leg.appendChild(r);
   });
   c3.appendChild(leg);
-  c3.appendChild(el("p", "foot in", "Gelernt: Abstand unter 21 Tagen. Sitzt fest: ab 21 Tagen."));
   wrap.appendChild(c3);
 }
 
@@ -3754,23 +3721,18 @@ function learnDeck(wrap) {
   go.style.marginTop = "16px";
   go.addEventListener("click", function () { startStudy([deck.id]); });
   wrap.appendChild(go);
-  var act = sect(null, "Ausgeschaltete Decks kommen beim täglichen Lernen nicht vor.");
-  act.ul.appendChild(switchRow("Täglich mitlernen", null, deckActive(deck), function (v) {
-    if (deck.kind === "builtin") { cfg.deckOn[deck.id] = v; saveCfg(); } else { deck.d.on = v; saveDecks(); }
-  }));
-  wrap.appendChild(act);
 
   if (deck.kind === "builtin") {
     if (deck.id === "verben") {
       var vs = sect("Inhalt");
       vs.ul.appendChild(chkRow("Vokabeln: Bedeutung der Verben", null, cfg.verbs.kennen, function (v) { cfg.verbs.kennen = v; changed(); }));
-      vs.ul.appendChild(chkRow("Konjugation Gegenwart", "pro Person ein Satz oder eine Form", cfg.verbs.praesens, function (v) { cfg.verbs.praesens = v; changed(); }));
+      vs.ul.appendChild(chkRow("Konjugation Gegenwart", null, cfg.verbs.praesens, function (v) { cfg.verbs.praesens = v; changed(); }));
       vs.ul.appendChild(chkRow("Konjugation Vergangenheit", null, cfg.verbs.past, function (v) { cfg.verbs.past = v; changed(); }));
-      vs.ul.appendChild(chkRow("Vergangenheit in Sätzen", "Beispielsätze zum Merken", cfg.topics.erzaehlen, function (v) { cfg.topics.erzaehlen = v; changed(); }));
+      vs.ul.appendChild(chkRow("Vergangenheit in Sätzen", null, cfg.topics.erzaehlen, function (v) { cfg.topics.erzaehlen = v; changed(); }));
       wrap.appendChild(vs);
       var vo = sect("Konjugation");
       vo.ul.appendChild(segRow("Aufgabe", null, [["satz", "Satz ergänzen"], ["form", "Form nennen"]], cfg.vfmt, function (v) { cfg.vfmt = v; changed(); }));
-      vo.ul.appendChild(switchRow("vosotros abfragen", "Form für Spanien. In Südamerika unüblich.", cfg.vos, function (v) { cfg.vos = v; changed(); }));
+      vo.ul.appendChild(switchRow("vosotros abfragen", "Nur in Spanien üblich", cfg.vos, function (v) { cfg.vos = v; changed(); }));
       wrap.appendChild(vo);
     } else {
       var cs = sect("Inhalt");
@@ -3791,8 +3753,8 @@ function learnDeck(wrap) {
     ni.addEventListener("change", function () { d.name = ni.value.trim() || d.name; saveDecks(); });
     nameLi.appendChild(ni);
     os.ul.appendChild(nameLi);
-    os.ul.appendChild(switchRow("Auch Rückseite → Vorderseite", "Jede Karte zusätzlich in Gegenrichtung", !!d.reverse, function (v) { d.reverse = v; saveDecks(); invalidateDefs(); }));
-    os.ul.appendChild(switchRow("Antwort tippen", "Rückseite eintippen statt aufdecken", !!d.typed, function (v) { d.typed = v; saveDecks(); invalidateDefs(); }));
+    os.ul.appendChild(switchRow("Auch Rückseite → Vorderseite", null, !!d.reverse, function (v) { d.reverse = v; saveDecks(); invalidateDefs(); }));
+    os.ul.appendChild(switchRow("Antwort tippen", null, !!d.typed, function (v) { d.typed = v; saveDecks(); invalidateDefs(); }));
     wrap.appendChild(os);
   }
   function changed() { invalidateDefs(); if (deck.kind === "builtin") saveCfg(); }
@@ -3803,7 +3765,7 @@ function learnDeck(wrap) {
     saveSrs(); toast("Karten aktiviert"); rerender();
   }));
   ac.ul.appendChild(actRow("Fortschritt zurücksetzen", function () {
-    confirmSheet("Fortschritt zurücksetzen?", "Alle Karten dieses Decks gelten wieder als neu. Das lässt sich nicht rückgängig machen.", "Zurücksetzen", function () {
+    confirmSheet("Fortschritt zurücksetzen?", "Alle Karten gelten wieder als neu.", "Zurücksetzen", function () {
       defsOf(deck.id).forEach(function (df) { delete SRS.cards[df.id]; });
       saveSrs(); toast("Zurückgesetzt"); rerender();
     });
@@ -3907,30 +3869,30 @@ function restoreSheet() {
 function learnSettings(wrap) {
   var parts = subHead("Einstellungen");
   wrap.appendChild(parts[0]); wrap.appendChild(parts[1]);
-  var lim = sect("Pro Tag", "Das Limit für neue Karten gilt für alle Decks zusammen. Wer täglich 20 neue Karten lernt, hat nach einem Monat rund 600 Karten im Kopf.");
+  var lim = sect("Pro Tag");
   lim.ul.appendChild(stepRow("Neue Karten", null, [5, 10, 15, 20, 30, 50, 100], cfg.newPerDay, String, function (v) { cfg.newPerDay = v; saveCfg(); }));
-  lim.ul.appendChild(stepRow("Wiederholungen (max.)", null, [50, 100, 200, 500, 999], cfg.revPerDay, String, function (v) { cfg.revPerDay = v; saveCfg(); }));
+  lim.ul.appendChild(stepRow("Wiederholungen", null, [50, 100, 200, 500, 999], cfg.revPerDay, String, function (v) { cfg.revPerDay = v; saveCfg(); }));
   wrap.appendChild(lim);
 
   var ca = sect("Karten");
-  ca.ul.appendChild(segRow("Richtung", "gilt für die eingebauten Decks", [["es", "ES → DE"], ["de", "DE → ES"], ["mix", "Gemischt"]], cfg.dir, function (v) { cfg.dir = v; invalidateDefs(); saveCfg(); }));
-  ca.ul.appendChild(switchRow("Antwort tippen", "Bei Deutsch → Spanisch und Konjugation", cfg.type, function (v) { cfg.type = v; saveCfg(); }));
-  ca.ul.appendChild(switchRow("Spanisch vorlesen", "Beim Aufdecken der Antwort", cfg.speak, function (v) { cfg.speak = v; saveCfg(); if (v) speak("Hola"); }));
+  ca.ul.appendChild(segRow("Richtung", null, [["es", "ES → DE"], ["de", "DE → ES"], ["mix", "Gemischt"]], cfg.dir, function (v) { cfg.dir = v; invalidateDefs(); saveCfg(); }));
+  ca.ul.appendChild(switchRow("Antwort tippen", null, cfg.type, function (v) { cfg.type = v; saveCfg(); }));
+  ca.ul.appendChild(switchRow("Spanisch vorlesen", null, cfg.speak, function (v) { cfg.speak = v; saveCfg(); if (v) speak("Hola"); }));
   wrap.appendChild(ca);
 
-  var wd = sect("Wiederholung", "Lernschritte gelten für neue und vergessene Karten, bevor sie in den Tagesrhythmus wechseln. Der Faktor streckt oder staucht alle Abstände.");
+  var wd = sect("Wiederholung");
   wd.ul.appendChild(segRow("Lernschritte", null, [["short", "1 Min"], ["std", "1 · 10 Min"], ["long", "1 · 10 · 60"]], cfg.steps, function (v) { cfg.steps = v; saveCfg(); }));
   wd.ul.appendChild(segRow("Abstände", null, [[0.8, "Kürzer"], [1, "Normal"], [1.2, "Länger"]], cfg.ivm, function (v) { cfg.ivm = v; saveCfg(); }));
   wrap.appendChild(wd);
 
   var mo = sect("Mehr");
-  mo.ul.appendChild(navRow("help", "So funktioniert das Lernen", null, showHelp));
+  mo.ul.appendChild(navRow("help", "Bewertung erklärt", null, showHelp));
   mo.ul.appendChild(navRow("import", "Anki-Deck importieren", null, function () { L.imp = null; goSub("imp"); }));
-  mo.ul.appendChild(navRow("verben", "Zum klassischen Modus", "Runde mit 10 oder 20 Karten, ohne Tagesplan", function () { L.sub = "home"; setLearnUI("legacy"); toTop(); }));
+  mo.ul.appendChild(navRow("verben", "Klassischer Modus", null, function () { L.sub = "home"; setLearnUI("legacy"); toTop(); }));
   wrap.appendChild(mo);
 
   var last = SRS.meta.lastBackup ? new Date(SRS.meta.lastBackup).toLocaleDateString("de-DE") : "noch nie";
-  var da = sect("Daten", "Dein Fortschritt liegt nur in diesem Browser. Sichere ihn ab und zu, vor allem vor einem Gerätewechsel. Letzte Sicherung: " + last + ".");
+  var da = sect("Daten", "Nur auf diesem Gerät. Letzte Sicherung: " + last);
   da.ul.appendChild(actRow("Als Datei sichern", function () {
     SRS.meta.lastBackup = nowMs(); saveSrs();
     var ok = downloadText("spanisch-sicherung-" + new Date().toISOString().slice(0, 10) + ".json", backupText());
@@ -3942,7 +3904,7 @@ function learnSettings(wrap) {
   }));
   da.ul.appendChild(actRow("Sicherung einspielen", restoreSheet));
   da.ul.appendChild(actRow("Gesamten Lernfortschritt löschen", function () {
-    confirmSheet("Alles löschen?", "Fortschritt, Statistik und importierte Decks werden entfernt. Das lässt sich nicht rückgängig machen.", "Alles löschen", function () {
+    confirmSheet("Alles löschen?", "Fortschritt, Statistik und importierte Decks. Endgültig.", "Alles löschen", function () {
       SRS.cards = {}; SRS.days = {}; SRS.buried = { day: -1, sibs: {} }; DECKS = [];
       invalidateDefs(); dirtySrs = dirtyDecks = true; flush(); toast("Gelöscht"); goSub("home");
     });
@@ -4051,7 +4013,7 @@ function learnImport(wrap) {
   wrap.appendChild(parts[0]); wrap.appendChild(parts[1]);
   var im = L.imp;
   if (!im) {
-    var intro = sect(null, "In Anki: Deck wählen, Datei → Exportieren, Format „Notizen als Text“ (.txt). Auch CSV und TSV aus Excel oder Quizlet funktionieren. Reine Anki-Pakete (.apkg) kann ich nicht lesen.");
+    var intro = sect(null, "In Anki als „Notizen als Text“ exportieren. Auch CSV und TSV gehen, .apkg nicht.");
     var fileLi = el("li", "srow col");
     var lab = el("label", "filebtn", "Datei auswählen");
     var file = el("input");
@@ -4123,8 +4085,8 @@ function learnImport(wrap) {
   o.ul.appendChild(colSel("Rückseite", "back", true));
   o.ul.appendChild(colSel("Notiz", "note", true));
   o.ul.appendChild(switchRow("Erste Zeile ist Kopfzeile", null, im.header, function (v) { im.header = v; rerender(); }));
-  o.ul.appendChild(switchRow("Auch Rückseite → Vorderseite", "Jede Karte zusätzlich umgekehrt", im.reverse, function (v) { im.reverse = v; }));
-  o.ul.appendChild(switchRow("Antwort tippen", "Rückseite eintippen statt aufdecken", im.typed, function (v) { im.typed = v; }));
+  o.ul.appendChild(switchRow("Auch Rückseite → Vorderseite", null, im.reverse, function (v) { im.reverse = v; }));
+  o.ul.appendChild(switchRow("Antwort tippen", null, im.typed, function (v) { im.typed = v; }));
   wrap.appendChild(o);
 
   var pv = sect("Vorschau");
