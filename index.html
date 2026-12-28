@@ -319,7 +319,18 @@ li.flash { animation: flash 1.6s ease-out; }
 .ex { display: flex; align-items: center; gap: 12px; }
 .ex > div:first-child { flex: 1; min-width: 0; }
 
-/* Suche */
+/* Suche: das Feld ist das Hauptelement. Ohne Eingabe sitzt es groß in der oberen Mitte,
+   beim Antippen rückt es nach oben und macht Platz für die Treffer. */
+.searchbar { padding: 8px 0 12px; }
+.searchbar .search input { height: 58px; padding: 0 52px 0 54px; border: 1.5px solid transparent; border-radius: 29px; background: var(--cell); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05); font-size: 19px; transition: border-color 0.2s ease; }
+.searchbar .search input:focus-visible { outline: none; border-color: var(--accent); }
+.searchbar .search > svg { left: 20px; width: 22px; height: 22px; color: var(--accent); }
+.searchbar .clear { right: 8px; width: 44px; height: 44px; }
+.searchbar .clear svg { width: 20px; height: 20px; }
+body.searching header { transition: padding 0.38s var(--ease); }
+body.searchidle header { padding-top: calc(var(--safe-top) + 84px); padding-bottom: 14px; text-align: center; }
+body.searchidle .results { padding-top: 22px; }
+.results { transition: padding 0.38s var(--ease); }
 .results { padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
 .results section { margin-top: 18px; }
 .results section:first-child { margin-top: 8px; }
@@ -1939,13 +1950,21 @@ function renderSearch() {
   setTranslate("Es", "es", "de");
   document.getElementById("askAi").href = aiUrl(state.q);
 }
+function searchTitle() { return document.body.classList.contains("searchidle") ? "Was suchst du?" : "Suche"; }
+/* Nur beim Öffnen des Tabs auf "groß" stellen: ein Sprung beim Verlassen des Felds würde Tipper verfehlen */
+function setIdle(on) {
+  document.body.classList.toggle("searchidle", on);
+  if (mode === "search") setTitle(searchTitle());
+}
 function onQuery() {
+  setIdle(false);
   state.q = input.value;
   showAll = false;
   clearBtn.classList.toggle("on", !!input.value);
   renderSearch();
 }
 input.addEventListener("input", function () { onQuery(); toTop(); });
+input.addEventListener("focus", function () { setIdle(false); });
 input.addEventListener("change", function () { remember(input.value); });
 input.addEventListener("keydown", function (e) { if (e.key === "Enter") input.blur(); });
 clearBtn.addEventListener("click", function () {
@@ -2114,7 +2133,9 @@ function setMode(m) {
   viewSearch.hidden = searchBar.hidden = m !== "search";
   viewLearn.hidden = m !== "learn";
   backRow.hidden = m !== "lookup" || view.v === "home";
-  setTitle({ lookup: lookupTitle, search: "Suche", learn: "Lernen" }[m]);
+  document.body.classList.toggle("searching", m === "search");
+  setIdle(m === "search" && !state.q);
+  setTitle({ lookup: lookupTitle, search: searchTitle(), learn: "Lernen" }[m]);
   if (m === "learn") { if (!S && !LQ) renderLearn(); }
   else document.body.classList.remove("settingsview", "learnsub");
   if (m === "search") renderSearch();
@@ -2125,7 +2146,6 @@ function setMode(m) {
 function tapTab(m) {
   if (m !== mode) {
     setMode(m);
-    if (m === "search" && !state.q) input.focus({ preventScroll: true });
     return;
   }
   if (m === "search") input.focus({ preventScroll: true });
