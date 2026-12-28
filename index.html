@@ -755,6 +755,30 @@ var DATA = [
     ["¿Puedes + Infinitiv?", "Kannst du …?", null, "¿Puedes ayudarme?"],
     ["¿Puede + Infinitiv?", "Können Sie …?", null, "¿Puede esperar un momento?"],
   ]},
+  { id: "wuerde", title: "Ich würde gern …", hint: "me gustaría + Infinitiv = ich würde gern. Die Person steckt im ersten Wort: me, te, le, nos, les gustaría. Das Verb danach bleibt im Infinitiv.", items: [
+    ["Me gustaría ir a Machu Picchu.", "Ich würde gern nach Machu Picchu fahren."],
+    ["Me gustaría reservar una habitación.", "Ich würde gern ein Zimmer reservieren."],
+    ["Me gustaría probar algo típico.", "Ich würde gern etwas Typisches probieren."],
+    ["Me gustaría aprender más español.", "Ich würde gern mehr Spanisch lernen."],
+    ["Me gustaría quedarme una noche más.", "Ich würde gern noch eine Nacht bleiben."],
+    ["Me gustaría cambiar dinero.", "Ich würde gern Geld wechseln."],
+    ["Me gustaría conocerte mejor.", "Ich würde dich gern besser kennenlernen.", null, "unter Gleichaltrigen, du"],
+    ["No me gustaría llegar tarde.", "Ich würde ungern zu spät kommen."],
+    ["Nos gustaría sentarnos afuera.", "Wir würden gern draußen sitzen."],
+    ["Nos gustaría pagar por separado.", "Wir würden gern getrennt zahlen."],
+    ["¿Te gustaría ir a tomar algo?", "Hättest du Lust, etwas trinken zu gehen?", null, "unter Gleichaltrigen, du"],
+    ["¿Te gustaría venir con nosotros?", "Würdest du gern mit uns kommen?", null, "unter Gleichaltrigen, du"],
+    ["¿Qué te gustaría hacer hoy?", "Was würdest du heute gern machen?", null, "unter Gleichaltrigen, du"],
+    ["¿Le gustaría sentarse?", "Möchten Sie sich setzen?", null, "höflich, usted"],
+    ["Me encantaría.", "Sehr gern! Das würde ich liebend gern.", null, "Antwort auf eine Einladung"],
+    ["Me encantaría volver a Perú.", "Ich würde liebend gern nach Peru zurückkommen."],
+    ["Me gustaría, pero no puedo.", "Ich würde gern, aber ich kann nicht.", null, "höflich absagen"],
+    ["Preferiría ir mañana.", "Ich würde lieber morgen gehen."],
+    ["Quisiera hacer una pregunta.", "Ich würde gern etwas fragen.", null, "sehr höflich"],
+    ["¿Podría ayudarme, por favor?", "Könnten Sie mir bitte helfen?", null, "höflich, usted"],
+    ["¿Podría hablar más despacio?", "Könnten Sie langsamer sprechen?", null, "höflich, usted"],
+    ["¿Sería posible cambiar la fecha?", "Wäre es möglich, das Datum zu ändern?"]
+  ]},
   { id: "verstehen", title: "Verstehen & Nachfragen", items: [
     ["¿Cómo?", "Wie bitte?", null, "Auch: ¿Perdón?"],
     ["¿Qué quieres decir?", "Was meinst du?"],
@@ -1272,7 +1296,7 @@ var DATA = [
 ];
 
 var GROUPS = [
-  { id: "sprechen", title: "Sprechen", cats: ["begruessung", "saetze", "wuensche", "verstehen", "bausteine", "fuellwoerter", "verbinder", "peruanisch", "kleine", "alltag"] },
+  { id: "sprechen", title: "Sprechen", cats: ["begruessung", "saetze", "wuensche", "wuerde", "verstehen", "bausteine", "fuellwoerter", "verbinder", "peruanisch", "kleine", "alltag"] },
   { id: "verben", title: "Verben", cats: ["verben", "verben_v", "erzaehlen"] },
   { id: "essen", title: "Essen & Bestellen", cats: ["bestellen", "bestellhoeren", "essen", "getraenke", "speisen", "kueche"] },
   { id: "reisen", title: "Unterwegs & Geld", cats: ["unterwegs", "wo", "markt", "geld"] },
