@@ -344,6 +344,7 @@ li .say { flex: none; display: flex; align-items: center; justify-content: cente
 .allbtn.favbtn { margin: 0 0 12px; }
 .allbtn.favbtn > .ic:first-child { color: #e0a100; }
 #list > .cta { margin-top: 16px; }
+.version { margin: 20px 0 0; font-size: 12px; text-align: center; color: var(--text-2); }
 .rowend { flex: none; display: flex; align-items: center; gap: 6px; align-self: center; }
 li.flash { animation: flash 1.6s ease-out; }
 @keyframes flash { 0%, 45% { background: var(--accent-soft); } 100% { background: transparent; } }
@@ -1526,6 +1527,8 @@ var GMETA = {
   schimpfen: ["schimpfen", "Wut, Beleidigungen, Humor"],
   eigene: ["edit", "Selbst eingetragen"]
 };
+/* Bei jeder Veröffentlichung um 1 erhöhen, zusammen mit CACHE in sw.js */
+var VERSION = 27;
 var APP_TITLE = "Spanisch in Südamerika", lookupTitle = APP_TITLE;
 var state = { q: "" };
 var view = { v: "home" };
@@ -1843,6 +1846,7 @@ function renderList() {
     list.appendChild(allButton(OWN.length, { v: "cat", c: "eigene" }, "Eigene Wörter"));
     list.appendChild(allButton(countItems(DATA), { v: "all" }));
     if (binRows().length) list.appendChild(allButton(binRows().length, { v: "trash" }, "Papierkorb"));
+    list.appendChild(el("p", "version", "Version " + VERSION));
   } else if (v === "all") {
     title = "Alle Wörter";
     GROUPS.forEach(function (g) {
@@ -4783,6 +4787,15 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     });
   })();
 }
+/* Nach einem Update einmal kurz melden */
+(function () {
+  try {
+    var old = localStorage.getItem("spanisch-peru-version");
+    if (old === String(VERSION)) return;
+    localStorage.setItem("spanisch-peru-version", VERSION);
+    if (old) toast("Aktualisiert auf Version " + VERSION);
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
