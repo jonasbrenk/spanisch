@@ -664,7 +664,6 @@ body:not(.quizzing) .lhead { position: sticky; top: var(--safe-top); z-index: 10
 .dtitle { font-size: 26px; font-weight: 700; }
 .dsub { font-size: 16px; color: var(--text-2); }
 .dsub.small { font-size: 14px; }
-.countdown { font-size: 52px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sheetov { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, 0.4); animation: fadein 0.25s ease-out; }
 .sheet { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--bg); animation: slideup 0.38s var(--sheet-ease); }
 .sheetov.out { pointer-events: none; animation: fadein 0.22s ease-in reverse forwards; }
@@ -2707,11 +2706,12 @@ function flush() {
 window.addEventListener("pagehide", flush);
 document.addEventListener("visibilitychange", function () { if (document.hidden) flush(); });
 
-/* ----- Scheduler: Lernschritte, dann SM-2-Intervalle wie Anki ----- */
+/* ----- Scheduler: Lernschritte, dann SM-2-Intervalle wie Anki -----
+   LEARN_AHEAD wie Ankis "Learn ahead limit": Ist sonst nichts offen, kommen Lernkarten bis zu 20 Min früher. */
 var STEPS = { std: [1, 10], short: [1], long: [1, 10, 60] };
 var RELEARN = [10];
 var GRAD_IV = 1, EASY_IV = 4, MAX_IV = 365, MIN_EASE = 1.3;
-var LAPSE_MULT = 0.25, EASY_BONUS = 1.3, HARD_MULT = 1.2, LEARN_AHEAD = 0, LEECH = 8;
+var LAPSE_MULT = 0.25, EASY_BONUS = 1.3, HARD_MULT = 1.2, LEARN_AHEAD = 20 * 60000, LEECH = 8;
 
 function freshCard() { return { s: 0, st: 0, due: 0, iv: 0, ef: 2.5, r: 0, l: 0, lr: 0 }; }
 function cloneCard(c) { var o = {}; for (var k in c) o[k] = c[k]; return o; }
@@ -2933,7 +2933,7 @@ function scan(deckIds, now) {
       if (c.due <= now) res.learnDue.push({ def: def, c: c });
       else if (c.due <= now + LEARN_AHEAD) res.learnAhead.push({ def: def, c: c });
       else if (c.due < endDay) res.learnLater.push({ def: def, c: c });
-      if (c.due < endDay) res.nLearn++;
+      if (c.due <= now + LEARN_AHEAD) res.nLearn++;
     });
   });
   res.learnLater.forEach(function (x) { res.nextLearn = Math.min(res.nextLearn, x.c.due); });
@@ -2974,7 +2974,10 @@ function pickNext(res, sess) {
     var r = res.rev[Math.floor(Math.random() * res.rev.length)];
     return r;
   }
-  if (res.learnAhead.length) return earliest(res.learnAhead);
+  if (res.learnAhead.length) {
+    var others = res.learnAhead.filter(function (x) { return !sess || x.def.id !== sess.last; });
+    return earliest(others.length ? others : res.learnAhead);
+  }
   return null;
 }
 function deckStarted(deckId) {
@@ -3219,7 +3222,6 @@ function setLearnUI(v) {
   cfg.learnUI = v;
   saveCfg();
   flush();
-  if (S) clearInterval(S.tmr);
   S = null;
   LQ = null;
   document.body.classList.remove("quizzing");
@@ -3227,7 +3229,6 @@ function setLearnUI(v) {
   enter(viewLearn.firstChild, "fade");
 }
 function renderLearn() {
-  if (S) { clearInterval(S.tmr); }
   S = null;
   if (cfg.learnUI === "legacy") {
     document.body.classList.remove("learnsub");
@@ -3318,7 +3319,7 @@ function showHelp() {
 /* ----- Lernsitzung ----- */
 function startStudy(ids) {
   flush();
-  S = { ids: ids, sess: { rr: 0 }, last: null, wrong: 0, cur: null, shown: false, undo: [], done: 0, tCard: 0, typed: null, tmr: null, force: false, pending: null, fresh: true };
+  S = { ids: ids, sess: { rr: 0 }, last: null, wrong: 0, cur: null, shown: false, undo: [], done: 0, tCard: 0, typed: null, pending: null, fresh: true };
   document.body.classList.add("quizzing", "settingsview");
   nextCard();
 }
@@ -3327,9 +3328,7 @@ function endStudy() {
   renderLearn();
   enter(viewLearn.firstChild, "fade");
 }
-function earliestAny(list) { return earliest(list); }
 function nextCard() {
-  clearInterval(S.tmr);
   var now = nowMs(), res = scan(S.ids, now), pick = null;
   S.res = res;
   if (S.pending) {
@@ -3338,8 +3337,6 @@ function nextCard() {
     if (df) pick = { def: df, c: SRS.cards[df.id] || null };
   }
   if (!pick) pick = pickNext(res, S.sess);
-  if (!pick && S.force && res.learnLater.length) pick = earliestAny(res.learnLater);
-  if (pick) S.force = false;
   S.cur = pick;
   S.dir = pick && pick.def.kind === "vocab" && pick.def.d === "mix" ? (Math.random() < 0.5 ? "de" : "es") : null;
   S.shown = false;
@@ -3629,6 +3626,7 @@ function rate(r) {
   if (!old || old.s === 0) rec.n++;
   if (old && old.s === 2) { rec.rv++; if (r === 1) rec.rf++; }
   SRS.buried.sibs[def.sib] = def.id;
+  S.sess.last = def.id;
   S.undo.push(snap);
   if (S.undo.length > 40) S.undo.shift();
   S.done++;
@@ -3690,51 +3688,28 @@ function cardMark(what) {
 }
 function renderWait(wrap) {
   var res = S.res, box = el("div", "donebox");
-  if (res.learnLater.length) {
-    box.appendChild(icon("zeit", "bigicon"));
-    box.appendChild(el("div", "dtitle", "Kurze Pause"));
-    var cd = el("div", "countdown", "");
-    box.appendChild(cd);
-    var go = el("button", "cta", "Jetzt weiterlernen");
-    go.type = "button";
-    go.addEventListener("click", function () { S.force = true; nextCard(); });
-    box.appendChild(go);
-    var end = el("button", "cta sec", "Beenden");
-    end.type = "button";
-    end.addEventListener("click", endStudy);
-    box.appendChild(end);
-    var due = res.nextLearn;
-    function tick() {
-      var left = due - nowMs();
-      if (left <= 0) { nextCard(); return; }
-      var s = Math.ceil(left / 1000);
-      cd.textContent = s >= 3600 ? Math.floor(s / 3600) + ":" + ("0" + Math.floor(s % 3600 / 60)).slice(-2) + " Std" : Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2);
-    }
-    tick();
-    S.tmr = setInterval(tick, 1000);
-  } else {
-    var rec = SRS.days[res.today] || { r: 0, ms: 0, ag: 0 };
-    var empty = S.done === 0;
-    box.appendChild(icon("check", "bigicon"));
-    box.appendChild(el("div", "dtitle", empty ? "Nichts fällig" : "Geschafft"));
-    if (!empty) {
-      var ok = S.done - S.wrong;
-      box.appendChild(el("div", "dsub", plural(S.done, "Antwort", "Antworten") + " · " + Math.round(ok / S.done * 100) + " % gewusst"));
-    }
-    var tomorrow = 0;
-    Object.keys(SRS.cards).forEach(function (id) { var c = SRS.cards[id]; if (!c.sp && c.s === 2 && c.due === res.today + 1) tomorrow++; });
-    if (tomorrow) box.appendChild(el("div", "dsub", "Morgen: " + plural(tomorrow, "Karte", "Karten")));
-    if (res.newc.length > res.counts.n) {
-      var more = el("button", "cta", "Noch 10 neue Karten");
-      more.type = "button";
-      more.addEventListener("click", function () { dayRec(res.today).x = (dayRec(res.today).x || 0) + 10; saveSrs(); nextCard(); });
-      box.appendChild(more);
-    }
-    var back = el("button", res.newc.length > res.counts.n ? "cta sec" : "cta", "Fertig");
-    back.type = "button";
-    back.addEventListener("click", endStudy);
-    box.appendChild(back);
+  var rec = SRS.days[res.today] || { r: 0, ms: 0, ag: 0 };
+  var empty = S.done === 0;
+  box.appendChild(icon("check", "bigicon"));
+  box.appendChild(el("div", "dtitle", empty ? "Nichts fällig" : "Geschafft"));
+  if (!empty) {
+    var ok = S.done - S.wrong;
+    box.appendChild(el("div", "dsub", plural(S.done, "Antwort", "Antworten") + " · " + Math.round(ok / S.done * 100) + " % gewusst"));
   }
+  if (res.learnLater.length) box.appendChild(el("div", "dsub", plural(res.learnLater.length, "Karte", "Karten") + " in " + fmtSpan(res.nextLearn - nowMs())));
+  var tomorrow = 0;
+  Object.keys(SRS.cards).forEach(function (id) { var c = SRS.cards[id]; if (!c.sp && c.s === 2 && c.due === res.today + 1) tomorrow++; });
+  if (tomorrow) box.appendChild(el("div", "dsub", "Morgen: " + plural(tomorrow, "Karte", "Karten")));
+  if (res.newc.length > res.counts.n) {
+    var more = el("button", "cta", "Noch 10 neue Karten");
+    more.type = "button";
+    more.addEventListener("click", function () { dayRec(res.today).x = (dayRec(res.today).x || 0) + 10; saveSrs(); nextCard(); });
+    box.appendChild(more);
+  }
+  var back = el("button", res.newc.length > res.counts.n ? "cta sec" : "cta", "Fertig");
+  back.type = "button";
+  back.addEventListener("click", endStudy);
+  box.appendChild(back);
   wrap.appendChild(box);
 }
 document.addEventListener("keydown", function (e) {
