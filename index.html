@@ -1558,7 +1558,7 @@ var GMETA = {
   eigene: ["edit", "Selbst eingetragen"]
 };
 /* Bei jeder Veröffentlichung um 1 erhöhen, zusammen mit CACHE in sw.js */
-var VERSION = 28;
+var VERSION = 29;
 var APP_TITLE = "Spanisch in Südamerika", lookupTitle = APP_TITLE;
 var state = { q: "" };
 var view = { v: "home" };
@@ -3428,51 +3428,48 @@ function gradeAny(typed, target) {
   });
   return best;
 }
-/* Vorlesen: beste Stimme zuerst (online oder hochwertig), dann nach Land.
-   Ohne Netz, bei Fehlern oder wenn die Online-Stimme hängt, übernimmt eine Gerätestimme. */
+/* Vorlesen: Online-Stimme zuerst, sonst nach Land. Fängt eine Stimme nicht an zu sprechen (Fehler, kein Netz
+   oder stumm ohne Meldung), übernimmt die nächste, zuletzt die Standardstimme des Systems. */
 function spanishVoices() {
   var order = ["es-PE", "es-MX", "es-US", "es-CO", "es-AR", "es-ES"], all = window.speechSynthesis.getVoices();
   function rank(v) {
     var k = order.indexOf(v.lang.replace("_", "-"));
-    return (v.localService === false || /enhanced|premium|natural|erweitert/i.test(v.name) ? 0 : 100) + (k < 0 ? order.length : k);
+    return (v.localService === false ? 0 : 100) + (k < 0 ? order.length : k);
   }
   return {
-    known: all.length > 0,
     list: all.filter(function (v) { return v.lang && v.lang.slice(0, 2) === "es" && (navigator.onLine !== false || v.localService !== false); })
       .sort(function (a, b) { return rank(a) - rank(b); })
   };
 }
-var speakT = null;
+var speakT = null, speakU = null, mute = {};
 function speak(text) {
   var syn = window.speechSynthesis;
   if (!syn || !window.SpeechSynthesisUtterance) { toast("Vorlesen geht in diesem Browser nicht"); return; }
-  var vs = spanishVoices();
-  if (vs.known && !vs.list.length) {
-    toast(navigator.onLine === false ? "Offline ist keine spanische Stimme auf dem Gerät" : "Keine spanische Stimme auf dem Gerät. Du kannst sie in den Bedienungshilfen laden.");
-    return;
-  }
-  /* Nach einem Fehler nur noch Gerätestimmen */
-  var tries = vs.list.slice(0, 1).concat(vs.list.slice(1).filter(function (v) { return v.localService !== false; }).slice(0, 2));
+  var list = spanishVoices().list.filter(function (v) { return !mute[v.voiceURI || v.name]; });
+  var tries = list.slice(0, 1).concat(list.slice(1).filter(function (v) { return v.localService !== false; }).slice(0, 1), [null]);
   function say(k) {
-    var u = new SpeechSynthesisUtterance(text), v = tries[k];
+    /* speakU hält die Ansage fest: Safari räumt sie sonst mitten im Sprechen weg */
+    var u = speakU = new SpeechSynthesisUtterance(text), v = tries[k], over = false;
     u.lang = v ? v.lang : "es-ES";
     if (v) u.voice = v;
     u.rate = 0.9;
     clearTimeout(speakT);
-    var over = false;
     function next() {
-      if (over) return;
+      if (over || speakU !== u) return;
       over = true;
       clearTimeout(speakT);
+      if (v && navigator.onLine !== false) mute[v.voiceURI || v.name] = 1;
+      syn.cancel();
       if (k + 1 < tries.length) say(k + 1);
       else toast("Vorlesen hat nicht geklappt");
     }
-    u.onstart = function () { if (!over) clearTimeout(speakT); };
+    u.onstart = u.onend = function () { over = true; if (speakU === u) clearTimeout(speakT); };
     u.onerror = function (e) { if (e.error !== "canceled" && e.error !== "interrupted") next(); };
-    if (v && v.localService === false && k + 1 < tries.length) speakT = setTimeout(function () { syn.cancel(); next(); }, 2500);
+    speakT = setTimeout(next, v && v.localService === false ? 2500 : 1500);
     syn.speak(u);
+    if (syn.paused) syn.resume();
   }
-  try { syn.cancel(); say(0); } catch (e) {}
+  try { syn.cancel(); say(0); } catch (e) { toast("Vorlesen hat nicht geklappt"); }
 }
 function reveal() {
   if (!S || !S.cur || S.shown) return;
